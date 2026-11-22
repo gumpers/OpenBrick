@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Crossed app icon: a single line on ink</title>
+  <!-- docs/BRAND.md, "App icon and mark". The square is full bleed; iOS cuts the corners.
+       scripts/generate-app-icon.py reads these two rectangles, so this file is the source. -->
+  <rect id="ground" width="1024" height="1024" fill="#1A1A18"/>
+  <rect id="line" x="232" y="568" width="560" height="56" fill="#F6F5F1"/>
+</svg>

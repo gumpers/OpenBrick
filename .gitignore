@@ -1,0 +1,66 @@
+# Build / SPM
+.build/
+/out/
+.swiftpm/
+DerivedData/
+Artifacts/
+*.o
+*.dylib
+*.so
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.p8
+*.cer
+*.cert
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.json
+
+# Signing metadata is local; no identity or profile is ever archived.
+Native/Signing/LocalSigning.xcconfig
+Native/StillLocal-*.xcodeproj/
+*.mobileprovision
+*.provisionprofile
+
+# Xcode / macOS
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+.DS_Store
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+# Node (if added later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+dist/
+coverage/
+.next/
+.turbo/
+
+# Local progress ledger (machine-specific; do not commit)
+progress.md
+
+# Python caches from scripts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+Native/StillLocal.xcodeproj/
+
+# Generated measurement output (scripts/photo-key-measure.sh)
+reports/

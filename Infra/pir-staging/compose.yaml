@@ -1,0 +1,70 @@
+name: still-pir-staging
+services:
+  pir:
+    image: still-pir-staging-service:local
+    build:
+      context: ../..
+      dockerfile: Infra/pir-staging/Dockerfile
+    container_name: still-pir-staging-service
+    command: ["--hostname", "0.0.0.0", "--port", "8080", "/etc/pir/service-config.json"]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - type: bind
+        source: ${STILL_PIR_STAGING_DATASET:?Set STILL_PIR_STAGING_DATASET to a processed dataset}
+        target: /srv/dataset
+        read_only: true
+      - type: bind
+        source: ${STILL_PIR_STAGING_CONFIG:?Set STILL_PIR_STAGING_CONFIG to service-config.json}
+        target: /etc/pir/service-config.json
+        read_only: true
+    networks: [pir]
+    expose: ["8080"]
+    ports:
+      - "127.0.0.1:18082:8080"
+    cpus: 4.0
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: "no"
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: still-pir-staging-proxy
+    user: "101:101"
+    depends_on:
+      pir:
+        condition: service_started
+    ports:
+      - "127.0.0.1:18080:8443"
+    volumes:
+      - type: bind
+        source: ${STILL_PIR_STAGING_NGINX_CONF:?Set STILL_PIR_STAGING_NGINX_CONF}
+        target: /etc/nginx/nginx.conf
+        read_only: true
+      - type: bind
+        source: ${STILL_PIR_STAGING_TLS_DIR:?Set STILL_PIR_STAGING_TLS_DIR}
+        target: /etc/nginx/tls
+        read_only: true
+    networks: [pir]
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:uid=101,gid=101,mode=0700
+      - /tmp
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: "no"
+  metrics:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    container_name: still-pir-staging-metrics
+    command: ["--nginx.scrape-uri=http://proxy:8080/stub_status"]
+    depends_on: [proxy]
+    ports:
+      - "127.0.0.1:18081:9113"
+    networks: [pir]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: "no"
+networks:
+  pir:
+    name: still-pir-staging-net

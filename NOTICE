@@ -1,0 +1,21 @@
+OpenBrick
+Copyright (c) 2026 Still contributors
+
+The original source in this repository is licensed under the MIT License; see LICENSE.
+
+This repository also contains third-party material under its own terms:
+
+- Public category data in Sources/StillCore/CategoryData comes from
+  ShadowWhisperer/BlockLists and is separately licensed under the upstream
+  Unlicense. See LICENSES/ShadowWhisperer-Unlicense.txt.
+
+- Vendor/ApplePIR is derived from Apple's pir-service-example and is licensed
+  under the Apache License, Version 2.0. See Vendor/ApplePIR/LICENSE.txt and
+  Vendor/ApplePIR/STILL-CHANGES.md. Its pinned dependencies and their licence
+  texts are indexed in LICENSES/pir-dependencies.json and LICENSES/PIRDependencies/.
+
+- The Bloom filter and hash implementation adapted from Apple's URL filter
+  sample code is under Apple's sample-code terms. See
+  LICENSES/Apple-URLFilter-Sample.txt.
+
+A full list of dependencies and data sources is in LICENSES/DEPENDENCIES.md.

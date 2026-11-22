@@ -1,0 +1,157 @@
+<!--
+title: Support · {{name}}
+description: How to reach a person, what to do if you lose your key, and how to turn the {{name}} lock off.
+path: /support/
+out: support/index.html
+needs: appPages
+mode: preview
+-->
+    <section class="page-head wrap" aria-labelledby="support-page-title">
+      <p class="label">Support</p>
+      <h1 id="support-page-title">Help with the lock and the key.</h1>
+      <p class="lede">Write to <a href="mailto:{{app.supportEmail}}">{{app.supportEmail}}</a>. A person reads it.</p>
+      <p class="quiet">This page is for {{name}} {{app.policyVersion}}, which locks the apps you choose until you tap your key.</p>
+    </section>
+
+    <section class="section wrap" id="lost-key" aria-labelledby="lost-key-title">
+      <p class="label section-label">If you lose your key</p>
+      <div class="section-body">
+        <h2 id="lost-key-title">There&rsquo;s always a way out, and it&rsquo;s in Settings.</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Open Settings, then Screen&nbsp;Time.</h3>
+            <p>This is the iPhone&rsquo;s own Settings app, not {{name}}.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Turn off {{name}}&rsquo;s access.</h3>
+            <p>iOS drops the lock straight away. Your apps open again, and apps can be deleted again.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Make a new key.</h3>
+            <p>Open {{name}} and make a new key while Screen&nbsp;Time access is still off. With nothing locked, it doesn&rsquo;t ask for the old one. Then allow Screen&nbsp;Time again and lock with the new key.</p>
+          </li>
+        </ol>
+        <p class="aside">The wording in Settings can change between versions of iOS. If you can&rsquo;t find the switch, write to us and say which version you have.</p>
+        <p class="aside">{{name}} can&rsquo;t remake a lost key, and neither can we. Each phone makes its own, and there&rsquo;s no master key.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="turn-off" aria-labelledby="turn-off-title">
+      <p class="label section-label">Turning the lock off</p>
+      <div class="section-body">
+        <h2 id="turn-off-title">It takes your key, and nothing else.</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Go and get your key.</h3>
+            <p>The NFC tag or the printed QR code you made in {{name}}. Either one works.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Open {{name}} and tap &ldquo;Turn off with your key&rdquo;.</h3>
+            <p>Tap Cancel if you change your mind. The lock stays on.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Tap the tag or scan the code.</h3>
+            <p>Hold the tag to the top of your iPhone, or point the camera at the QR code. The lock turns off.</p>
+          </li>
+        </ol>
+        <p class="aside">To delete {{name}}, turn the lock off first. While the lock is on, iOS won&rsquo;t delete any app on the phone, and that includes {{name}}.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="not-holding" aria-labelledby="not-holding-title">
+      <p class="label section-label">If the lock isn&rsquo;t holding</p>
+      <div class="section-body prose">
+        <h2 id="not-holding-title">Open {{name}} and read the first line.</h2>
+        <p>If it says Screen&nbsp;Time access was turned off, allow it again. iOS drops the lock whenever that access is off, and {{name}} can&rsquo;t put it back without you.</p>
+        <p>If the lock still doesn&rsquo;t hold, write to <a href="mailto:{{app.supportEmail}}">{{app.supportEmail}}</a>. Say which iPhone and which version of iOS you have, and what {{name}} shows when you open it.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="questions" aria-labelledby="questions-title">
+      <p class="label section-label">Questions</p>
+      <div class="section-body">
+        <h2 id="questions-title">About the key.</h2>
+        <div class="questions">
+          <details>
+            <summary>What can be a key?</summary>
+            <p>An NFC tag, a QR code you print, or both. You make it in {{name}}, and it only works with the phone that made it.</p>
+          </details>
+          <details>
+            <summary>What kind of NFC tag do I need?</summary>
+            <p>A blank, writable tag such as NTAG213, NTAG215 or NTAG216. Most tags sold for phones are one of these. If yours doesn&rsquo;t work, print the QR code instead, and tell us which tag it was.</p>
+          </details>
+          <details>
+            <summary>Can Face&nbsp;ID or my passcode turn the lock off?</summary>
+            <p>No. Only the key does. That&rsquo;s the point of it.</p>
+          </details>
+          <details>
+            <summary>Does a photo of the QR code work?</summary>
+            <p>Yes. A photo or a screenshot of the code is a key. If you keep one on your phone, the lock is only as far away as your camera roll.</p>
+          </details>
+          <details>
+            <summary>Can I have a spare?</summary>
+            <p>Yes. Write the tag and print the code when you make the key. They&rsquo;re the same key in 2 forms. Keep the spare somewhere just as hard to reach.</p>
+          </details>
+          <details>
+            <summary>Can I change my key?</summary>
+            <p>Yes. In {{name}}, choose &ldquo;Make a new key&rdquo;. While the lock is on, it asks for your current key first. The old key keeps working until you&rsquo;ve checked the new one.</p>
+          </details>
+          <details>
+            <summary>I have a new iPhone. Does my key still work?</summary>
+            <p>No. The key&rsquo;s code is kept in the Keychain of the phone that made it. It isn&rsquo;t backed up or synced. Make a new key on the new phone.</p>
+          </details>
+          <details>
+            <summary>Can you unlock my phone for me?</summary>
+            <p>No. There&rsquo;s no account and no master key, so there&rsquo;s nothing we could send you. <a href="#lost-key">Turning off Screen&nbsp;Time access in Settings</a> is the way out.</p>
+          </details>
+        </div>
+
+        <h2 id="screen-time-title">About Screen&nbsp;Time.</h2>
+        <div class="questions">
+          <details>
+            <summary>Why does {{name}} need Screen&nbsp;Time access?</summary>
+            <p>Screen&nbsp;Time is the part of iOS that can lock an app. iOS asks you before {{name}} may use it, and you can turn that access off in Settings at any time.</p>
+          </details>
+          <details>
+            <summary>Can {{name}} see which apps I chose?</summary>
+            <p>No. iOS gives {{name}} a token for each app, not its name. {{name}} only sees how many there are.</p>
+          </details>
+          <details>
+            <summary>Why can&rsquo;t I delete apps while the lock is on?</summary>
+            <p>Deleting {{name}} would be a way round the lock, so while it&rsquo;s on, iOS won&rsquo;t delete any app on the phone. Turn the lock off with your key and apps can be deleted again.</p>
+          </details>
+          <details>
+            <summary>What happens if I turn off Screen&nbsp;Time access?</summary>
+            <p>iOS drops the lock. That&rsquo;s the way out if you lose your key. It&rsquo;s also a way round the lock, and it&rsquo;s better that you know. {{name}} makes the lock a walk away. It doesn&rsquo;t make it impossible.</p>
+          </details>
+          <details>
+            <summary>Is it a parental control?</summary>
+            <p>No. {{name}} is for your own phone. It can&rsquo;t manage anyone else&rsquo;s device, and it doesn&rsquo;t use Family Sharing.</p>
+          </details>
+          <details>
+            <summary>Does it filter what&rsquo;s inside an app?</summary>
+            <p>No. This version locks whole apps. The filter for photos and videos described on the <a href="/">front page</a> is a later version, and it&rsquo;s still in development.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="needs" aria-labelledby="needs-title">
+      <p class="label section-label">What you need</p>
+      <div class="section-body prose">
+        <h2 id="needs-title">An iPhone, and something to make a key from.</h2>
+        <dl class="rows rows-wide">
+          <div><dt>iPhone</dt><dd>With iOS 26 or later. {{name}} doesn&rsquo;t run on iPad.</dd></div>
+          <div><dt>A key</dt><dd>A writable NFC tag such as NTAG213, NTAG215 or NTAG216, or a printer for the QR code.</dd></div>
+          <div><dt>An account</dt><dd>None. There&rsquo;s nothing to sign in to.</dd></div>
+        </dl>
+        <p>{{name}} collects nothing and sends nothing. The <a href="/privacy/app/">app privacy policy</a> says what stays on your phone.</p>
+        <p>{{name}} is made by {{privacy.operator}}.</p>
+      </div>
+    </section>

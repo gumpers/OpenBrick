@@ -1,0 +1,287 @@
+[
+  {
+    "identity": "async-http-client",
+    "source": "https://github.com/swift-server/async-http-client.git",
+    "version": "1.28.0",
+    "revision": "7dc119c7edf3c23f52638faadb89182861dee853",
+    "license_files": [
+      "LICENSES/PIRDependencies/async-http-client-NOTICE.txt",
+      "LICENSES/PIRDependencies/async-http-client-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "compress-nio",
+    "source": "https://github.com/adam-fowler/compress-nio.git",
+    "version": "1.4.2",
+    "revision": "e1caa19077dda4b00441142ef57da3db02acd466",
+    "license_files": [
+      "LICENSES/PIRDependencies/compress-nio-LICENSE"
+    ]
+  },
+  {
+    "identity": "hummingbird",
+    "source": "https://github.com/hummingbird-project/hummingbird",
+    "version": "2.16.0",
+    "revision": "3ae359b1bb1e72378ed43b59fdcd4d44cac5d7a4",
+    "license_files": [
+      "LICENSES/PIRDependencies/hummingbird-LICENSE",
+      "LICENSES/PIRDependencies/hummingbird-NOTICE.txt"
+    ]
+  },
+  {
+    "identity": "hummingbird-compression",
+    "source": "https://github.com/hummingbird-project/hummingbird-compression",
+    "version": "2.0.0",
+    "revision": "947b17b1805f7cc1b83536261abf1e26d3bdfebd",
+    "license_files": [
+      "LICENSES/PIRDependencies/hummingbird-compression-LICENSE"
+    ]
+  },
+  {
+    "identity": "swift-algorithms",
+    "source": "https://github.com/apple/swift-algorithms",
+    "version": "1.2.1",
+    "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-algorithms-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-argument-parser",
+    "source": "https://github.com/apple/swift-argument-parser.git",
+    "version": "1.6.1",
+    "revision": "309a47b2b1d9b5e991f36961c983ecec72275be3",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-argument-parser-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-asn1",
+    "source": "https://github.com/apple/swift-asn1.git",
+    "version": "1.4.0",
+    "revision": "f70225981241859eb4aa1a18a75531d26637c8cc",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-asn1-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-asn1-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-async-algorithms",
+    "source": "https://github.com/apple/swift-async-algorithms.git",
+    "version": "1.0.4",
+    "revision": "042e1c4d9d19748c9c228f8d4ebc97bb1e339b0b",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-async-algorithms-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-atomics",
+    "source": "https://github.com/apple/swift-atomics.git",
+    "version": "1.3.0",
+    "revision": "b601256eab081c0f92f059e12818ac1d4f178ff7",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-atomics-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-certificates",
+    "source": "https://github.com/apple/swift-certificates.git",
+    "version": "1.14.0",
+    "revision": "4b092f15164144c24554e0a75e080a960c5190a6",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-certificates-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-certificates-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-collections",
+    "source": "https://github.com/apple/swift-collections.git",
+    "version": "1.3.0",
+    "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-collections-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-crypto",
+    "source": "https://github.com/apple/swift-crypto.git",
+    "version": "3.15.1",
+    "revision": "95ba0316a9b733e92bb6b071255ff46263bbe7dc",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-crypto-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-crypto-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-distributed-tracing",
+    "source": "https://github.com/apple/swift-distributed-tracing.git",
+    "version": "1.3.0",
+    "revision": "6600888f4cb5bbf1bcac51000f60b2cbd224c91b",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-distributed-tracing-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-docc-plugin",
+    "source": "https://github.com/swiftlang/swift-docc-plugin",
+    "version": "1.4.5",
+    "revision": "3e4f133a77e644a5812911a0513aeb7288b07d06",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-docc-plugin-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-docc-symbolkit",
+    "source": "https://github.com/swiftlang/swift-docc-symbolkit",
+    "version": "1.0.0",
+    "revision": "b45d1f2ed151d057b54504d653e0da5552844e34",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-docc-symbolkit-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-homomorphic-encryption",
+    "source": "https://github.com/apple/swift-homomorphic-encryption",
+    "version": "release/1.1",
+    "revision": "992cbe5a62938ca171e2e93a996c1e0d37f89a39",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-homomorphic-encryption-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-homomorphic-encryption-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-http-structured-headers",
+    "source": "https://github.com/apple/swift-http-structured-headers.git",
+    "version": "1.4.0",
+    "revision": "1625f271afb04375bf48737a5572613248d0e7a0",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-http-structured-headers-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-http-types",
+    "source": "https://github.com/apple/swift-http-types.git",
+    "version": "1.4.0",
+    "revision": "a0a57e949a8903563aba4615869310c0ebf14c03",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-http-types-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-http-types-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-log",
+    "source": "https://github.com/apple/swift-log.git",
+    "version": "1.6.4",
+    "revision": "ce592ae52f982c847a4efc0dd881cc9eb32d29f2",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-log-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-log-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-metrics",
+    "source": "https://github.com/apple/swift-metrics.git",
+    "version": "2.7.1",
+    "revision": "0743a9364382629da3bf5677b46a2c4b1ce5d2a6",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-metrics-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-metrics-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-nio",
+    "source": "https://github.com/apple/swift-nio.git",
+    "version": "2.86.2",
+    "revision": "a18bddb0acf7a40d982b2f128ce73ce4ee31f352",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-nio-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-nio-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-nio-extras",
+    "source": "https://github.com/apple/swift-nio-extras.git",
+    "version": "1.29.0",
+    "revision": "a55c3dd3a81d035af8a20ce5718889c0dcab073d",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-nio-extras-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-nio-extras-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-nio-http2",
+    "source": "https://github.com/apple/swift-nio-http2.git",
+    "version": "1.38.0",
+    "revision": "5e9e99ec96c53bc2c18ddd10c1e25a3cd97c55e5",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-nio-http2-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-nio-http2-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-nio-ssl",
+    "source": "https://github.com/apple/swift-nio-ssl.git",
+    "version": "2.34.1",
+    "revision": "b2b043a8810ab6d51b3ff4df17f057d87ef1ec7c",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-nio-ssl-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-nio-ssl-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-nio-transport-services",
+    "source": "https://github.com/apple/swift-nio-transport-services.git",
+    "version": "1.25.1",
+    "revision": "e645014baea2ec1c2db564410c51a656cf47c923",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-nio-transport-services-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-numerics",
+    "source": "https://github.com/apple/swift-numerics",
+    "version": "1.1.1",
+    "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-numerics-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-protobuf",
+    "source": "https://github.com/apple/swift-protobuf",
+    "version": "1.38.1",
+    "revision": "55d7a1cc5666b85c13464aea1c4b4a90feccb4c8",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-protobuf-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-service-context",
+    "source": "https://github.com/apple/swift-service-context.git",
+    "version": "1.2.1",
+    "revision": "1983448fefc717a2bc2ebde5490fe99873c5b8a6",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-service-context-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-service-context-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-service-lifecycle",
+    "source": "https://github.com/swift-server/swift-service-lifecycle.git",
+    "version": "2.8.0",
+    "revision": "e7187309187695115033536e8fc9b2eb87fd956d",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-service-lifecycle-NOTICE.txt",
+      "LICENSES/PIRDependencies/swift-service-lifecycle-LICENSE.txt"
+    ]
+  },
+  {
+    "identity": "swift-system",
+    "source": "https://github.com/apple/swift-system.git",
+    "version": "1.6.3",
+    "revision": "395a77f0aa927f0ff73941d7ac35f2b46d47c9db",
+    "license_files": [
+      "LICENSES/PIRDependencies/swift-system-LICENSE.txt"
+    ]
+  }
+]

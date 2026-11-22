@@ -1,0 +1,25 @@
+# Rendered by scripts/render-dns.sh; __NODE_IPV4__ is substituted.
+# Answers only the intercepted media hosts (pbs/video.twimg.com and any
+# name under cdninstagram.com or fbcdn.net):
+#   A            -> this node's tailnet IPv4
+#   other types  -> NOERROR, no records (no AAAA, so clients use IPv4)
+# Every other name -> NXDOMAIN. No recursion, no upstream forwarding.
+
+.:53 {
+    bind __NODE_IPV4__
+    template IN A {
+        match "^((pbs|video)\.twimg\.com|([a-z0-9-]+\.)+(cdninstagram\.com|fbcdn\.net))\.$"
+        answer "{{ .Name }} 60 IN A __NODE_IPV4__"
+        fallthrough
+    }
+    template ANY ANY {
+        match "^((pbs|video)\.twimg\.com|([a-z0-9-]+\.)+(cdninstagram\.com|fbcdn\.net))\.$"
+        rcode NOERROR
+        fallthrough
+    }
+    template ANY ANY {
+        rcode NXDOMAIN
+    }
+    errors
+    log . "{remote} {type} {name} {rcode}"
+}

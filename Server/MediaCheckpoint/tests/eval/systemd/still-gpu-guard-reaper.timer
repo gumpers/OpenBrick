@@ -1,0 +1,10 @@
+[Unit]
+Description=Every minute: reap unguarded GPU eval containers
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=60
+AccuracySec=5
+
+[Install]
+WantedBy=timers.target

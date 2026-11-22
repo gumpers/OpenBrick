@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: Also run the macOS build job (10x minutes)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .build
+          key: swiftpm-linux-6.2-${{ hashFiles('Package.swift', 'Package.resolved') }}-${{ github.sha }}
+          restore-keys: |
+            swiftpm-linux-6.2-${{ hashFiles('Package.swift', 'Package.resolved') }}-
+            swiftpm-linux-6.2-
+      - name: Swift tests
+        run: docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/w" -w /w swift:6.2 swift test
+      - name: Portable core tests
+        run: scripts/test-portable-core.sh
+      - name: Certificate OpenSSL tests
+        run: scripts/test-certificates-openssl.sh
+      - name: Signed data OpenSSL tests
+        run: scripts/test-data-openssl.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Landing page build and waitlist handler tests
+        working-directory: Site
+        run: |
+          node build.mjs
+          node --test test/build.test.mjs
+          node --test waitlist-worker/test/worker.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CI Python dependencies
+        run: python3 -m pip install -r .github/requirements-ci.txt
+      - name: Python checkpoint tests
+        run: python3 -m pytest -q Server/MediaCheckpoint/tests
+      # Builds the real checkpoint image and runs it against a fake CDN and
+      # classifier on an internal Docker network (no ports, no internet for
+      # the test containers). Catches image packaging and request-path
+      # regressions that the unit tests above cannot see.
+      - name: Checkpoint end-to-end tests (Docker)
+        run: Server/MediaCheckpoint/tests/integration/run.sh
+      - name: Setup and signing tests
+        run: |
+          python3 scripts/test-setup-local.py
+          python3 scripts/test-signing-preflight.py
+          python3 scripts/check-app-icon.py
+          python3 scripts/check-app-group-keys.py
+          python3 scripts/check-export-compliance.py
+          python3 scripts/check-url-manifest.py --self-test
+          python3 scripts/check-url-manifest.py
+      - name: Xcode source membership checks
+        run: |
+          python3 scripts/check-xcode-source-membership.py --self-test
+          python3 scripts/check-xcode-source-membership.py
+          python3 scripts/check-xcode-project-generated.py
+          python3 scripts/check-privacy-manifests.py --self-test
+          python3 scripts/check-privacy-manifests.py
+          python3 scripts/check-version-sources.py --self-test
+          python3 scripts/check-version-sources.py
+          python3 scripts/check-bundle-versions.py --self-test
+      - name: Interface source checks
+        run: python3 scripts/check-ui-copy.py
+      - name: Brand art is generated and passes contrast
+        run: python3 Native/Design/brand/build_brand.py --check
+      - name: Shell syntax
+        run: |
+          set -e
+          while IFS= read -r script; do
+            bash -n "$script"
+            if head -n 1 "$script" | grep -q '^#!/bin/sh$'; then sh -n "$script"; fi
+          done < <(git ls-files '*.sh')
+      - name: Property list syntax
+        run: |
+          python3 -c 'import pathlib, plistlib; files = sorted([*pathlib.Path("Native").rglob("*.plist"), *pathlib.Path("Native").rglob("*.entitlements")]); assert files; [(plistlib.loads(p.read_bytes()), print(p)) for p in files]'
+
+  # Manual because macOS minutes count 10x against the private repository's free
+  # allowance; enabling per-push runs needs the maintainer's OK for the spend.
+  macos:
+    if: github.event_name == 'workflow_dispatch' && inputs.macos
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: The brick-wall drawing compiles on its own
+        run: scripts/check-brick-wall-standalone.sh
+      - name: Build Still for iOS Simulator unsigned
+        run: xcodebuild -project Native/Still.xcodeproj -scheme Still -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/sim CODE_SIGNING_ALLOWED=NO build
+      - name: Build StillPhoneProtection for iOS unsigned
+        run: xcodebuild -project Native/Still.xcodeproj -scheme StillPhoneProtection -configuration Debug -destination 'generic/platform=iOS' -derivedDataPath .build/phone CODE_SIGNING_ALLOWED=NO build

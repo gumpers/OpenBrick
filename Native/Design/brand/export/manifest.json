@@ -1,0 +1,74 @@
+{
+  "Native/Assets.xcassets/CrossedAppIcon.appiconset/OpenBrick-1024-dark.png": {
+    "source": "directions/icon-a-dark.svg",
+    "size": "1024x1024",
+    "source_sha256": "f3155957b7182141d703e4529e761ec4066c1f1dc081dcd30ba766ec3ab168f6",
+    "sha256": "2f6bbea3cfcb24b61ed0c4f945746fa4135b9d31954a44fd5eb7aa422fa79a05"
+  },
+  "Native/Assets.xcassets/CrossedAppIcon.appiconset/OpenBrick-1024-tinted.png": {
+    "source": "directions/icon-a-tinted.svg",
+    "size": "1024x1024",
+    "source_sha256": "501d7ab875169d9c1ca67edf58337a248c286a0f2e1084383d1d07a39dd7b069",
+    "sha256": "0434281ee491f36555a455db9d221820558286da76c4453b1ae948db7e3388d7"
+  },
+  "Native/Assets.xcassets/CrossedAppIcon.appiconset/OpenBrick-1024.png": {
+    "source": "directions/icon-a-light.svg",
+    "size": "1024x1024",
+    "source_sha256": "b1df92d7ca99934dea9c33139848e09469cc31ff28dcff4f3813e11f8addb185",
+    "sha256": "e41002b2216ff973f20a13fa1b769887b49f0c6758b7e3dc6d1d0cef7eff4938"
+  },
+  "Native/Assets.xcassets/ShieldAppIcon.appiconset/OpenBrick-1024-dark.png": {
+    "source": "directions/icon-a-dark.svg",
+    "size": "1024x1024",
+    "source_sha256": "f3155957b7182141d703e4529e761ec4066c1f1dc081dcd30ba766ec3ab168f6",
+    "sha256": "2f6bbea3cfcb24b61ed0c4f945746fa4135b9d31954a44fd5eb7aa422fa79a05"
+  },
+  "Native/Assets.xcassets/ShieldAppIcon.appiconset/OpenBrick-1024-tinted.png": {
+    "source": "directions/icon-a-tinted.svg",
+    "size": "1024x1024",
+    "source_sha256": "501d7ab875169d9c1ca67edf58337a248c286a0f2e1084383d1d07a39dd7b069",
+    "sha256": "0434281ee491f36555a455db9d221820558286da76c4453b1ae948db7e3388d7"
+  },
+  "Native/Assets.xcassets/ShieldAppIcon.appiconset/OpenBrick-1024.png": {
+    "source": "directions/icon-a-light.svg",
+    "size": "1024x1024",
+    "source_sha256": "b1df92d7ca99934dea9c33139848e09469cc31ff28dcff4f3813e11f8addb185",
+    "sha256": "e41002b2216ff973f20a13fa1b769887b49f0c6758b7e3dc6d1d0cef7eff4938"
+  },
+  "Native/Design/brand/export/og-1200x630.png": {
+    "source": "directions/og-a.svg",
+    "size": "1200x630",
+    "source_sha256": "93249b1c1fea66b8a59a45b491aec87b724c434ef123e602412a64f801040646",
+    "sha256": "14b43bcb6d9e84d27052f995f70495c98441a6ad785553d3680ef15c3dab2077"
+  },
+  "Native/Design/brand/export/x-header-1500x500.png": {
+    "source": "directions/x-header-a.svg",
+    "size": "1500x500",
+    "source_sha256": "28ffb7ce16e8549c0bb3a9e954fa4ba674eecd7fbb6b6e372c3976b7b151d80d",
+    "sha256": "ea0b65504403e2211fb210105eda5ac16874afe871d52d1b4d1c88ae6207137a"
+  },
+  "Native/Design/brand/export/x-profile-400.png": {
+    "source": "directions/x-profile-a.svg",
+    "size": "400x400",
+    "source_sha256": "759faf5c13a26d488a4f98c334c00a027aa007bf8f83185a0cb0ad0502890f67",
+    "sha256": "8fbb6723599b507b39eb41fd0133ae76d749ea70562ff6f3755671b4c275c3c9"
+  },
+  "Site/src/assets/apple-touch-icon.png": {
+    "source": "directions/icon-a-light.svg",
+    "size": "180x180",
+    "source_sha256": "b1df92d7ca99934dea9c33139848e09469cc31ff28dcff4f3813e11f8addb185",
+    "sha256": "955d0ef990c886088b986cfae5fa066ed8d0b6d26f92b1205a90f1d27efc5398"
+  },
+  "Site/src/assets/og-launch.png": {
+    "source": "directions/og-a.svg",
+    "size": "1200x630",
+    "source_sha256": "93249b1c1fea66b8a59a45b491aec87b724c434ef123e602412a64f801040646",
+    "sha256": "14b43bcb6d9e84d27052f995f70495c98441a6ad785553d3680ef15c3dab2077"
+  },
+  "Site/src/assets/og.png": {
+    "source": "directions/og-a.svg",
+    "size": "1200x630",
+    "source_sha256": "93249b1c1fea66b8a59a45b491aec87b724c434ef123e602412a64f801040646",
+    "sha256": "14b43bcb6d9e84d27052f995f70495c98441a6ad785553d3680ef15c3dab2077"
+  }
+}

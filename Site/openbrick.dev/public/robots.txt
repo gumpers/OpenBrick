@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /k/
+Allow: /
+
+Sitemap: https://openbrick.dev/sitemap.txt

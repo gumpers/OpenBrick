@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly 7-day retention for the Still X evaluation capture
+
+[Timer]
+OnCalendar=hourly
+# Catch up after the PC or WSL was off.
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

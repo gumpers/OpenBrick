@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openbrick · variant B · brick stack</title>
+<style>
+/* Variant B, "brick stack". Tokens from docs/design/DIRECTION.md. Self-contained: no fonts, images or network. */
+:root{
+  --canvas:#FBFAF7;--card:#FFFFFF;--ink:#1A1917;--ink2:#4C4943;--ink3:#6B675F;--hair:#E7E3DB;--pill:#EFECE5;
+  --brick:#B0432A;--btn:#A8401F;--btnText:#FFFFFF;
+  --on:#1C7347;--att:#8A5608;--off:#B12A1F;
+  --butter:#FFEFB8;--peach:#FFDCC8;--lilac:#E6DEFF;--mint:#D4F1DF;--sky:#D8E7FF;
+  --sc-sky:#D8E7FF;--sc-hill:#BFE3C9;--sc-hill2:#D4F1DF;--sun:#F2B33D;--mortar:#FBFAF7;
+  --sc-night:#1B2440;--sc-nhill:#22344A;--sc-nhill2:#1C2B3E;--star:#F7E7B0;
+  --dim:rgba(26,25,23,.38);--page:#F1EEE7;--sw-off:#DCD8CF;
+  --sans:-apple-system,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+}
+body.dark{
+  --canvas:#121214;--card:#1D1D21;--ink:#F2EFE9;--ink2:#BDB8AE;--ink3:#938E85;--hair:#2C2C31;--pill:#26262B;
+  --brick:#F0896B;--btn:#F08A6C;--btnText:#1A0D08;
+  --on:#5FD39A;--att:#F2B65A;--off:#FF8A80;
+  --butter:#3A3218;--peach:#3D2619;--lilac:#2B2542;--mint:#183326;--sky:#1B2A44;
+  --sc-sky:#1B2A44;--sc-hill:#1F3A2E;--sc-hill2:#183326;--sun:#F2B65A;--mortar:#1D1D21;
+  --dim:rgba(0,0,0,.55);--page:#0A0A0B;--sw-off:#3A3A40;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;transition:background .2s ease-out}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+header.top{max-width:1320px;margin:0 auto;padding:40px 32px 8px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+header.top h1{font-size:34px;font-weight:700;letter-spacing:-.03em;margin:0 0 8px}
+header.top p{margin:0;max-width:720px;font-size:17px;line-height:1.45;color:var(--ink2)}
+.toggle{font:500 15px var(--sans);min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--pill);color:var(--ink);cursor:pointer}
+main{max-width:1320px;margin:0 auto;padding:0 32px 80px}
+section>h2{font-size:24px;font-weight:700;letter-spacing:-.03em;margin:48px 0 20px;padding-top:16px;border-top:1px solid var(--hair)}
+.grid{display:flex;flex-wrap:wrap;gap:40px 32px}
+figure{margin:0;width:390px}
+figcaption{font-size:15px;color:var(--ink2);margin:0 0 10px}
+figcaption b{color:var(--ink);font-weight:600}
+.capnote{font-size:13px;line-height:1.45;color:var(--ink3);margin-top:10px}
+
+/* phone */
+.phone{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;border:1px solid var(--hair);background:var(--canvas);color:var(--ink)}
+.sb{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:600 16px var(--sans)}
+.sb svg{width:66px;height:12px;color:var(--ink)}
+.scr{padding:4px 20px 0;display:flex;flex-direction:column;gap:12px}
+.nav{height:52px;display:flex;align-items:center;justify-content:space-between}
+.iconbtn{width:44px;height:44px;border-radius:999px;background:var(--pill);display:grid;place-items:center;color:var(--ink)}
+.iconbtn svg{width:20px;height:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.03em}
+.brand svg{width:30px;height:30px}
+
+/* type */
+.h1{font-size:32px;line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:0}
+.h2{font-size:24px;line-height:1.12;font-weight:700;letter-spacing:-.03em;margin:0}
+.t{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0}
+.lead{font-size:17px;line-height:1.4;color:var(--ink2);margin:0}
+.note{font-size:15px;line-height:1.4;color:var(--ink2);margin:0}
+.small{font-size:13px;line-height:1.4;color:var(--ink3);margin:0}
+.lbl{font-size:13px;font-weight:500;color:var(--ink3);margin:6px 0 -4px 4px}
+.fig{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500}
+
+/* cards and tiles: the bricks */
+.card{background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:16px}
+.card.flush{padding:0 16px}
+.tile{border-radius:20px;padding:16px;position:relative;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tile .t{font-size:17px}
+.tile .note{font-size:15px}
+.k{background:var(--butter)}.p{background:var(--peach)}.l{background:var(--lilac)}.m{background:var(--mint)}.s{background:var(--sky)}
+.stack{display:flex;flex-direction:column;gap:8px}
+.course{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.course.wide{grid-template-columns:1.35fr 1fr}
+.course.narrow{grid-template-columns:1fr 1.35fr}
+.ti{width:22px;height:22px;color:var(--ink)}
+.tile .go{position:absolute;right:14px;top:14px;width:20px;height:20px;color:var(--ink2)}
+
+/* rows */
+.row{min-height:48px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--hair);font-size:17px}
+.row:first-child{border-top:0}
+.row .v{margin-left:auto;color:var(--ink2);font-size:15px;text-align:right;display:flex;align-items:center;gap:6px}
+.row .chev{width:16px;height:16px;color:var(--ink3);flex:none}
+.row .kg{width:16px;height:16px;color:var(--ink3)}
+.row.tall{min-height:60px}
+.row .sub{display:block;font-size:13px;color:var(--ink3);margin-top:2px}
+
+/* buttons */
+.btn{min-height:50px;border-radius:999px;background:var(--btn);color:var(--btnText);font:500 17px var(--sans);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 22px;border:0;width:100%}
+.btn2{min-height:50px;border-radius:999px;background:var(--pill);color:var(--ink);font:500 17px var(--sans);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 22px;width:100%}
+.btn2.sm{min-height:44px;width:auto;font-size:15px;padding:0 18px}
+.btn3{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font:500 17px var(--sans);color:var(--ink)}
+.btn3 svg,.btn svg,.btn2 svg{width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;background:var(--pill);display:flex;align-items:center;font-size:15px;font-weight:500}
+.chip.sel{background:var(--ink);color:var(--canvas)}
+.sw{width:51px;height:31px;border-radius:999px;background:var(--sw-off);position:relative;flex:none;margin-left:auto}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:999px;background:#fff}
+.sw.on{background:var(--btn)}
+.sw.on::after{left:22px}
+
+/* status */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 10px 5px 8px;border-radius:999px;background:var(--pill);align-self:flex-start}
+.st svg{width:12px;height:12px}
+.on-c{color:var(--on)}.ink-c{color:var(--ink)}.att-c{color:var(--att)}.off-c{color:var(--off)}.q-c{color:var(--ink3)}
+.statuscard{display:grid;grid-template-columns:1fr 112px;gap:12px;align-items:start}
+.statuscard .scene{width:112px;height:68px;border-radius:14px;overflow:hidden}
+.statuscard .txt{display:flex;flex-direction:column;gap:8px}
+
+/* pixel and figures */
+.px{shape-rendering:crispEdges}
+.pbar{display:flex;gap:4px;align-items:center}
+.pb{width:24px;height:12px;border:2px solid var(--brick)}
+.pb.f{background:var(--brick)}
+.pbar span{margin-left:8px;font-size:13px;font-weight:500;color:var(--ink3)}
+.hero{border-radius:24px;display:grid;place-items:center}
+
+/* sheets */
+.dim{position:absolute;inset:0;background:var(--dim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--canvas);border-radius:28px 28px 0 0;padding:10px 20px 34px;display:flex;flex-direction:column;gap:12px}
+.grab{width:36px;height:5px;border-radius:999px;background:var(--hair);margin:0 auto 6px}
+.opt{min-height:56px;border-radius:16px;background:var(--card);border:1px solid var(--hair);display:flex;align-items:center;gap:12px;padding:0 16px;font-size:17px}
+.opt .r{width:22px;height:22px;border-radius:999px;border:2px solid var(--ink3);margin-left:auto;flex:none}
+.opt.sel{border:2px solid var(--ink)}
+.opt.sel .r{border:7px solid var(--ink)}
+.opt .sub{display:block;font-size:13px;color:var(--ink3)}
+
+/* shield */
+.shield{position:absolute;inset:50px 0 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:150px 32px 40px}
+.shield .icon{width:84px;height:84px;margin-bottom:28px}
+.shield .title{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 12px}
+.shield .subtitle{font-size:17px;line-height:1.4;color:var(--ink2);margin:0}
+.shield .btn{position:absolute;left:24px;right:24px;bottom:48px;width:auto}
+
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:999px;background:var(--ink);opacity:.85}
+.bottom{position:absolute;left:20px;right:20px;bottom:34px;display:flex;flex-direction:column;gap:4px}
+.reason{font-size:19px;line-height:1.35;min-height:72px;color:var(--ink)}
+.caret{display:inline-block;width:2px;height:22px;background:var(--btn);vertical-align:-4px;margin-left:1px}
+.pv{background:var(--canvas);border:1px solid var(--hair);border-radius:20px;padding:18px 16px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.pv svg{width:40px;height:40px;margin-bottom:4px}
+.pv .pbtn{margin-top:8px;min-height:36px;border-radius:999px;background:var(--btn);color:var(--btnText);font-size:15px;font-weight:500;display:flex;align-items:center;padding:0 28px}
+.alert{background:var(--pill);border-radius:22px;padding:18px 18px 0;text-align:center;font-size:15px;line-height:1.35}
+.alert b{display:block;font-size:17px;margin-bottom:6px}
+.alert .ab{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair);margin:16px -18px 0}
+.alert .ab span{min-height:44px;display:grid;place-items:center;color:var(--ink2)}
+.alert .ab span+span{border-left:1px solid var(--hair);font-weight:600;color:var(--ink)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice .c{border-radius:20px;padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--hair)}
+.choice .c.sel{background:var(--butter);border:2px solid var(--ink)}
+.choice svg{width:28px;height:28px;color:var(--ink)}
+.count{display:flex;align-items:baseline;gap:10px}
+.count .fig{font-size:44px;letter-spacing:-.04em}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days span{min-height:44px;border-radius:999px;display:grid;place-items:center;background:var(--ink);color:var(--canvas);font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+<script>
+  // Initial scheme follows the system; the button flips it.
+  if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.body.classList.add('dark');
+</script>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- the mark: four bricks in a rounded square, two offset courses -->
+    <symbol id="mark" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="8" style="fill:var(--brick)"/>
+      <rect x="0" y="15.25" width="32" height="1.5" style="fill:var(--mortar)"/>
+      <rect x="15.25" y="0" width="1.5" height="16" style="fill:var(--mortar)"/>
+      <rect x="7.25" y="16" width="1.5" height="16" style="fill:var(--mortar)"/>
+      <rect x="23.25" y="16" width="1.5" height="16" style="fill:var(--mortar)"/>
+    </symbol>
+    <!-- status glyphs: shape as well as colour -->
+    <symbol id="g-on" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor"/></symbol>
+    <symbol id="g-att" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 1.5a4.5 4.5 0 0 1 0 9z" fill="currentColor"/></symbol>
+    <symbol id="g-off" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="g-q" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></symbol>
+    <!-- icons -->
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3M21 12v2.5"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" stroke-width="3" stroke-dasharray="3.1 2.8"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.5 1.5L8 6M4 13l1.5 1.5L8 12M4 19l1.5 1.5L8 18M11 7.5h9M11 13.5h9M11 19.5h9"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></g></symbol>
+    <symbol id="i-hour" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 6 8 5 8 9s-8 3-8 9M16 3c0 6-8 5-8 9s8 3 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 8a6 6 0 0 1 0 8M11.5 5.5a9.5 9.5 0 0 1 0 13M15 3a13 13 0 0 1 0 18"/><circle cx="5" cy="12" r="1.2" fill="currentColor"/></g></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></g><path d="M14 14h3v3h-3zM18 18h2.5v2.5H18z" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="sb-right" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M27 4.2a8.5 8.5 0 0 1 11 0l-1.5 1.6a6.4 6.4 0 0 0-8 0zM29.7 7a4.5 4.5 0 0 1 5.6 0L32.5 10z"/><rect x="42.5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="44.5" y="2.5" width="16" height="7" rx="1.6"/><rect x="63.5" y="4" width="1.8" height="4" rx=".9" opacity=".45"/></g></symbol>
+    <!-- the key figure: a round NFC tag on a keyring -->
+    <symbol id="keyfig" viewBox="0 0 120 140">
+      <circle cx="60" cy="24" r="16" fill="none" style="stroke:var(--ink2)" stroke-width="5"/>
+      <rect x="55" y="38" width="10" height="16" rx="3" style="fill:var(--ink2)"/>
+      <rect x="22" y="50" width="76" height="82" rx="30" style="fill:var(--brick)"/>
+      <circle cx="60" cy="64" r="5" style="fill:var(--butter)"/>
+      <g fill="none" style="stroke:var(--butter)" stroke-width="4.5" stroke-linecap="round"><path d="M52 92a10 10 0 0 1 0 16M60 84a20 20 0 0 1 0 32M68 78a30 30 0 0 1 0 44"/></g>
+    </symbol>
+    <!-- pixel keyring, empty and with a key on it -->
+    <symbol id="px-ring" viewBox="0 0 16 20" class="px">
+      <g style="fill:var(--ink2)"><rect x="7" y="0" width="2" height="1"/><rect x="6" y="1" width="4" height="1"/><rect x="5" y="2" width="1" height="4"/><rect x="10" y="2" width="1" height="4"/><rect x="6" y="6" width="4" height="1"/></g>
+    </symbol>
+    <symbol id="px-ring-key" viewBox="0 0 16 20" class="px">
+      <use href="#px-ring"/>
+      <g style="fill:var(--brick)"><rect x="7" y="7" width="2" height="1"/><rect x="6" y="8" width="4" height="1"/><rect x="5" y="9" width="1" height="3"/><rect x="10" y="9" width="1" height="3"/><rect x="6" y="12" width="4" height="1"/><rect x="7" y="13" width="2" height="6"/><rect x="9" y="15" width="2" height="1"/><rect x="9" y="17" width="1" height="1"/></g>
+    </symbol>
+    <!-- scenes: flat layers, no gradients -->
+    <g id="wall-full" style="fill:var(--brick)"><rect x="30" y="50" width="11" height="6"/><rect x="42" y="50" width="11" height="6"/><rect x="54" y="50" width="11" height="6"/><rect x="66" y="50" width="11" height="6"/><rect x="36" y="43" width="11" height="6"/><rect x="48" y="43" width="11" height="6"/><rect x="60" y="43" width="11" height="6"/></g>
+    <symbol id="scene-day" viewBox="0 0 112 68" preserveAspectRatio="xMidYMid slice">
+      <rect width="112" height="68" style="fill:var(--sc-sky)"/><circle cx="92" cy="16" r="7" style="fill:var(--sun)"/>
+      <path d="M0 46Q28 36 56 44T112 40V68H0z" style="fill:var(--sc-hill2)"/><path d="M0 56Q38 48 74 54T112 52V68H0z" style="fill:var(--sc-hill)"/>
+      <use href="#wall-full"/>
+    </symbol>
+    <symbol id="scene-gap" viewBox="0 0 112 68" preserveAspectRatio="xMidYMid slice">
+      <rect width="112" height="68" style="fill:var(--sc-sky)"/><circle cx="92" cy="16" r="7" style="fill:var(--sun)"/>
+      <path d="M0 46Q28 36 56 44T112 40V68H0z" style="fill:var(--sc-hill2)"/><path d="M0 56Q38 48 74 54T112 52V68H0z" style="fill:var(--sc-hill)"/>
+      <g style="fill:var(--brick)"><rect x="30" y="50" width="11" height="6"/><rect x="42" y="50" width="11" height="6"/><rect x="54" y="50" width="11" height="6"/><rect x="66" y="50" width="11" height="6"/><rect x="36" y="43" width="11" height="6"/><rect x="48" y="43" width="11" height="6"/><rect x="86" y="57" width="11" height="6" transform="rotate(-12 91 60)"/></g>
+      <rect x="60" y="43" width="11" height="6" fill="none" style="stroke:var(--brick)" stroke-width="1" stroke-dasharray="2 1.5"/>
+    </symbol>
+    <symbol id="scene-night" viewBox="0 0 112 68" preserveAspectRatio="xMidYMid slice">
+      <rect width="112" height="68" style="fill:var(--sc-night)"/>
+      <g class="px" style="fill:var(--star)"><rect x="14" y="10" width="2" height="2"/><rect x="34" y="20" width="1" height="1"/><rect x="52" y="8" width="2" height="2"/><rect x="74" y="18" width="1" height="1"/><rect x="98" y="26" width="2" height="2"/><rect x="22" y="30" width="1" height="1"/></g>
+      <path d="M92 10a8 8 0 1 0 6 13 6.5 6.5 0 0 1-6-13z" style="fill:var(--star)"/>
+      <path d="M0 46Q28 36 56 44T112 40V68H0z" style="fill:var(--sc-nhill2)"/><path d="M0 56Q38 48 74 54T112 52V68H0z" style="fill:var(--sc-nhill)"/>
+      <use href="#wall-full"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div>
+    <h1>openbrick · variant B · brick stack</h1>
+    <p>tactile and warm. the home is a stack of rounded pastel tiles, one colour per feature, laid like bricks. the key tile is the biggest. primary buttons are brick red, headings are SF Pro Display bold with tight tracking, and figures are mono. pixel touch: a keyring on the key tile.</p>
+  </div>
+  <button class="toggle" type="button" onclick="document.body.classList.toggle('dark')">light / dark</button>
+</header>
+
+<main>
+
+<!-- ============ ONBOARDING ============ -->
+<section>
+<h2>onboarding</h2>
+<div class="grid">
+
+<figure>
+<figcaption><b>welcome</b> · first launch, no account</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <svg style="width:56px;height:56px;margin-top:12px" aria-hidden="true"><use href="#mark"/></svg>
+    <p class="h1">openbrick puts a brick in the way.</p>
+    <p class="lead">you pick what should wait. only a key you keep somewhere else can loosen it.</p>
+    <div class="tile m" style="min-height:0;gap:10px">
+      <p class="t">what it can do</p>
+      <div class="note" style="display:grid;gap:6px">
+        <span>✓&nbsp; lock the apps and sites you pick</span>
+        <span>✓&nbsp; stop them being deleted</span>
+        <span>✓&nbsp; show your own words when you reach for one</span>
+        <span>✓&nbsp; tighten any time, no key needed</span>
+      </div>
+    </div>
+    <div class="tile p" style="min-height:0;gap:10px">
+      <p class="t">what it can't do</p>
+      <div class="note" style="display:grid;gap:6px">
+        <span>see what you look at. nothing leaves this phone.</span>
+        <span>make it impossible. turning off Screen Time access in Settings still drops it. openbrick makes that slow and visible.</span>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="btn">let's set it up</div>
+    <p class="small" style="text-align:center;margin-top:6px">about 4 minutes · no account</p>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>1 · why you're here</b> · reason written, live shield preview</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="pbar" aria-label="step 1 of 4"><i class="pb f"></i><i class="pb"></i><i class="pb"></i><i class="pb"></i><span>step 1 of 4</span></div></div>
+    <p class="h1">why you're here.</p>
+    <p class="lead">write a line to future you. it's optional and stays on this phone.</p>
+    <div class="card">
+      <div class="reason">I want my evenings back.<span class="caret"></span></div>
+      <p class="small" style="border-top:1px solid var(--hair);padding-top:10px">256 characters left · changing it later doesn't need your key</p>
+    </div>
+    <p class="lbl">what you'll see when you reach for a locked app</p>
+    <div class="pv" aria-label="shield preview">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <p class="t">I want my evenings back.</p>
+      <p class="note">blocked because you asked it to be.</p>
+      <div class="pbtn">close</div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="btn">next</div>
+    <div class="btn3">skip, i'll write it later <svg aria-hidden="true"><use href="#i-arrow"/></svg></div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>2 · allow Screen Time</b> · before the system prompt</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="pbar" aria-label="step 2 of 4"><i class="pb f"></i><i class="pb f"></i><i class="pb"></i><i class="pb"></i><span>step 2 of 4</span></div></div>
+    <div class="hero l" style="height:250px;padding:28px">
+      <div class="alert" aria-hidden="true">
+        <b>“OpenBrick” would like to access Screen Time</b>
+        iOS shows its own prompt. this is roughly what it looks like.
+        <div class="ab"><span>don't allow</span><span>continue</span></div>
+      </div>
+    </div>
+    <p class="h1">allow Screen Time.</p>
+    <p class="lead">iOS asks once. openbrick uses it to lock apps. it never sees what you do in them.</p>
+    <p class="note">you can turn this off in Settings any time. that drops the lock, so openbrick tells you if it happens.</p>
+  </div>
+  <div class="bottom">
+    <div class="btn"><svg aria-hidden="true"><use href="#i-hour"/></svg>allow Screen Time</div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>3 · pick what to lock</b> · apps chosen</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="pbar" aria-label="step 3 of 4"><i class="pb f"></i><i class="pb f"></i><i class="pb f"></i><i class="pb"></i><span>step 3 of 4</span></div></div>
+    <p class="h1">pick what should wait.</p>
+    <p class="lead">iOS shows the apps. openbrick only learns how many you chose.</p>
+    <div class="card flush">
+      <div class="row tall"><span>apps and categories<span class="sub">X, Instagram, Reddit · social</span></span><span class="v"><span class="fig">3</span> apps, <span class="fig">1</span> category<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row tall"><span>block adult websites<span class="sub">Safari and in-app browsers</span></span><i class="sw on" role="switch" aria-checked="true"></i></div>
+    </div>
+    <p class="lbl">people often pick</p>
+    <div class="chips"><span class="chip">browsers</span><span class="chip sel">X ✓</span><span class="chip sel">Instagram ✓</span><span class="chip sel">Reddit ✓</span><span class="chip">YouTube</span></div>
+    <p class="note" style="margin-top:4px">adding more is free, any time. taking things off needs your key.</p>
+  </div>
+  <div class="bottom">
+    <div class="btn2">change apps</div>
+    <div class="btn" style="margin-top:8px">next</div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>4 · make your key</b> · NFC tag written, ready to test</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="pbar" aria-label="step 4 of 4"><i class="pb f"></i><i class="pb f"></i><i class="pb f"></i><i class="pb f"></i><span>step 4 of 4</span></div></div>
+    <div class="hero k" style="height:172px"><svg style="width:104px;height:122px" aria-hidden="true"><use href="#keyfig"/></svg></div>
+    <p class="h1">make your key.</p>
+    <p class="lead">your key is a sticker or a printout. keep it somewhere you'd have to walk to.</p>
+    <div class="choice">
+      <div class="c sel"><svg><use href="#i-nfc"/></svg><span><span class="t">NFC tag</span><br><span class="small">any writable sticker</span></span></div>
+      <div class="c"><svg><use href="#i-qr"/></svg><span><span class="t">printed QR</span><br><span class="small">print it, keep it</span></span></div>
+    </div>
+    <p class="lbl">optional</p>
+    <div class="card flush">
+      <div class="row"><span>add a spare key</span><span class="v">not now<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><span>lost-key plan</span><span class="v">72-hour wait · off<svg class="chev"><use href="#i-chev"/></svg></span></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="btn"><svg aria-hidden="true"><use href="#i-key"/></svg>test your key</div>
+    <p class="small" style="text-align:center;margin-top:6px">✓ written to the tag. tap it once to check.</p>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>done</b> · ready to turn on</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="pbar" aria-label="all 4 steps done"><i class="pb f"></i><i class="pb f"></i><i class="pb f"></i><i class="pb f"></i><span>all 4 steps</span></div></div>
+    <div class="hero" style="height:180px;overflow:hidden"><svg style="width:100%;height:180px" aria-hidden="true"><use href="#scene-day"/></svg></div>
+    <p class="h1">you're all set.</p>
+    <p class="lead">here's what openbrick will hold for you.</p>
+    <div class="card flush">
+      <div class="row"><span>what's locked</span><span class="v"><span class="fig">3</span> apps, <span class="fig">1</span> category, adult sites</span></div>
+      <div class="row"><span>your key</span><span class="v"><svg class="ink-c" style="width:12px;height:12px"><use href="#g-on"/></svg>NFC tag · tested</span></div>
+      <div class="row"><span>your reason</span><span class="v">written</span></div>
+      <div class="row"><span>spare key</span><span class="v"><svg class="q-c" style="width:12px;height:12px"><use href="#g-q"/></svg>not now</span></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="btn">turn on protection</div>
+    <p class="small" style="text-align:center;margin-top:6px">free, no key. turning it off will need your key.</p>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+</div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section>
+<h2>home</h2>
+<div class="grid">
+
+<figure>
+<figcaption><b>home</b> · protected</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>openbrick</div><div class="iconbtn" aria-label="settings"><svg><use href="#i-gear"/></svg></div></div>
+    <div class="card statuscard">
+      <div class="txt">
+        <span class="st ink-c"><svg><use href="#g-on"/></svg>locked</span>
+        <p class="h1">all locked.</p>
+        <p class="note">only your key loosens it.</p>
+      </div>
+      <svg class="scene" aria-hidden="true"><use href="#scene-day"/></svg>
+      <p class="small" style="grid-column:1/-1;border-top:1px solid var(--hair);padding-top:10px"><span class="fig">3</span> apps, <span class="fig">1</span> category and adult sites</p>
+    </div>
+    <div class="stack">
+      <div class="tile k" style="min-height:132px">
+        <svg style="position:absolute;right:18px;top:12px;width:56px;height:70px" aria-hidden="true"><use href="#px-ring-key"/></svg>
+        <svg class="ti"><use href="#i-key"/></svg>
+        <div><p class="t">your key</p><p class="note">NFC tag · spare: printed QR</p></div>
+      </div>
+      <div class="course wide">
+        <div class="tile p" style="min-height:120px"><svg class="go"><use href="#i-arrow"/></svg><svg class="ti"><use href="#i-bolt"/></svg><div><p class="t">tighten now</p><p class="note">free, no key</p></div></div>
+        <div class="tile l" style="min-height:120px"><svg class="ti"><use href="#i-moon"/></svg><div><p class="t">strict hours</p><p class="note fig" style="font-size:14px">10:00 pm – 6:00 am</p></div></div>
+      </div>
+      <div class="course narrow">
+        <div class="tile s"><svg class="ti"><use href="#i-cal"/></svg><div><p class="t">look back</p><p class="note">this week</p></div></div>
+        <div class="tile m"><svg class="ti"><use href="#i-list"/></svg><div><p class="t">protection check</p><p class="note"><span class="fig">9</span> of <span class="fig">9</span> gaps closed</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>home</b> · one step left (no key yet)</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>openbrick</div><div class="iconbtn" aria-label="settings"><svg><use href="#i-gear"/></svg></div></div>
+    <div class="card statuscard">
+      <div class="txt">
+        <span class="st att-c"><svg><use href="#g-att"/></svg>needs you</span>
+        <p class="h1">one step left.</p>
+        <p class="note">make your key. it's the only thing that can loosen this.</p>
+      </div>
+      <svg class="scene" aria-hidden="true"><use href="#scene-gap"/></svg>
+      <div class="btn" style="grid-column:1/-1"><svg aria-hidden="true"><use href="#i-key"/></svg>make your key</div>
+    </div>
+    <div class="stack">
+      <div class="tile k" style="min-height:120px">
+        <svg style="position:absolute;right:18px;top:12px;width:56px;height:70px" aria-hidden="true"><use href="#px-ring"/></svg>
+        <svg class="ti"><use href="#i-key"/></svg>
+        <div><p class="t">your key</p><p class="note">no key yet</p></div>
+      </div>
+      <div class="course wide">
+        <div class="tile p" style="min-height:120px"><svg class="go"><use href="#i-arrow"/></svg><svg class="ti"><use href="#i-bolt"/></svg><div><p class="t">tighten now</p><p class="note">free, no key</p></div></div>
+        <div class="tile l" style="min-height:120px"><svg class="ti"><use href="#i-moon"/></svg><div><p class="t">strict hours</p><p class="note">off</p></div></div>
+      </div>
+      <div class="course narrow">
+        <div class="tile s"><svg class="ti"><use href="#i-cal"/></svg><div><p class="t">look back</p><p class="note">after a week</p></div></div>
+        <div class="tile m"><svg class="ti"><use href="#i-list"/></svg><div><p class="t">protection check</p><p class="note"><span class="fig">6</span> of <span class="fig">9</span> gaps closed</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>home</b> · during strict hours (calls only)</figcaption>
+<div class="phone">
+  <div class="sb"><span>11:12</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>openbrick</div><div class="iconbtn" aria-label="settings"><svg><use href="#i-gear"/></svg></div></div>
+    <div class="card statuscard">
+      <div class="txt">
+        <span class="st ink-c"><svg><use href="#g-on"/></svg>strict hours</span>
+        <p class="h1">calls only until 6:00 am.</p>
+        <p class="note">tighten more any time.</p>
+      </div>
+      <svg class="scene" aria-hidden="true"><use href="#scene-night"/></svg>
+      <p class="small" style="grid-column:1/-1;border-top:1px solid var(--hair);padding-top:10px">phone and messages stay open. everything else waits.</p>
+    </div>
+    <div class="stack">
+      <div class="tile l" style="min-height:120px">
+        <svg class="ti"><use href="#i-moon"/></svg>
+        <div><p class="t">strict hours · on now</p><p class="note"><span class="fig">10:00 pm – 6:00 am</span> · ends in <span class="fig">6 h 48 min</span></p></div>
+      </div>
+      <div class="course wide">
+        <div class="tile k" style="min-height:120px">
+          <svg style="position:absolute;right:12px;top:10px;width:40px;height:50px" aria-hidden="true"><use href="#px-ring-key"/></svg>
+          <svg class="ti"><use href="#i-key"/></svg><div><p class="t">your key</p><p class="note">NFC tag</p></div></div>
+        <div class="tile p" style="min-height:120px"><svg class="ti"><use href="#i-bolt"/></svg><div><p class="t">tighten now</p><p class="note">free, no key</p></div></div>
+      </div>
+      <div class="course narrow">
+        <div class="tile s"><svg class="ti"><use href="#i-cal"/></svg><div><p class="t">look back</p><p class="note">this week</p></div></div>
+        <div class="tile m"><svg class="ti"><use href="#i-list"/></svg><div><p class="t">protection check</p><p class="note"><span class="fig">9</span> of <span class="fig">9</span> gaps closed</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+</div>
+</section>
+
+<!-- ============ TIGHTEN AND STRICT HOURS ============ -->
+<section>
+<h2>tighten &amp; strict hours</h2>
+<div class="grid">
+
+<figure>
+<figcaption><b>tighten now</b> · sheet, one tap, no key</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr" aria-hidden="true">
+    <div class="nav"><div class="brand"><svg><use href="#mark"/></svg>openbrick</div></div>
+    <div class="card" style="height:150px"></div>
+    <div class="tile k" style="min-height:130px"></div>
+  </div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <p class="h2">tighten now.</p>
+    <p class="lbl" style="margin-top:0">what should wait?</p>
+    <div class="opt sel"><span>X and Instagram<span class="sub">the ones that start it</span></span><i class="r"></i></div>
+    <div class="opt"><span>browsers<span class="sub">Safari and others</span></span><i class="r"></i></div>
+    <div class="opt"><span>all but essentials<span class="sub">phone, messages, maps stay</span></span><i class="r"></i></div>
+    <div class="opt"><span>calls only<span class="sub">just the phone</span></span><i class="r"></i></div>
+    <p class="lbl">for how long?</p>
+    <div class="chips"><span class="chip sel">1 hour</span><span class="chip">4 hours</span><span class="chip">until morning</span></div>
+    <div class="btn" style="margin-top:6px"><svg aria-hidden="true"><use href="#i-bolt"/></svg>tighten</div>
+    <p class="small" style="text-align:center">free, no key. ending early needs your key.</p>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>strict hours</b> · on, calls only, every night</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="iconbtn" aria-label="back"><svg><use href="#i-back"/></svg></div></div>
+    <p class="h1">strict hours.</p>
+    <p class="lead">a daily window when the tighter set applies on its own.</p>
+    <div class="tile l" style="min-height:118px">
+      <svg class="ti"><use href="#i-moon"/></svg>
+      <div><p class="note">every night</p><p class="fig" style="font-size:30px;letter-spacing:-.03em;margin:2px 0 0">10:00 pm – 6:00 am</p></div>
+    </div>
+    <div class="card flush">
+      <div class="row"><span>from</span><span class="v"><span class="fig">10:00 pm</span><svg class="kg" aria-label="later needs key"><use href="#i-key"/></svg></span></div>
+      <div class="row"><span>to</span><span class="v"><span class="fig">6:00 am</span><svg class="kg" aria-label="earlier needs key"><use href="#i-key"/></svg></span></div>
+      <div class="row"><span>what waits</span><span class="v">calls only<svg class="chev"><use href="#i-chev"/></svg></span></div>
+    </div>
+    <p class="lbl">days</p>
+    <div class="days"><span>m</span><span>t</span><span>w</span><span>t</span><span>f</span><span>s</span><span>s</span></div>
+    <p class="note" style="display:flex;gap:8px;align-items:flex-start"><svg style="width:18px;height:18px;flex:none;margin-top:1px" aria-hidden="true"><use href="#i-key"/></svg><span>adding hours is free. changing or removing them needs your key.</span></p>
+  </div>
+  <div class="bottom">
+    <div class="btn2"><svg aria-hidden="true"><use href="#i-key"/></svg>remove strict hours</div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+</div>
+</section>
+
+<!-- ============ KEY ============ -->
+<section>
+<h2>key</h2>
+<div class="grid">
+
+<figure>
+<figcaption><b>your key</b> · main and spare paired, lost-key plan off</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="iconbtn" aria-label="back"><svg><use href="#i-back"/></svg></div></div>
+    <div class="hero k" style="height:176px;position:relative">
+      <svg style="width:100px;height:118px" aria-hidden="true"><use href="#keyfig"/></svg>
+      <svg style="position:absolute;right:20px;top:16px;width:40px;height:50px" aria-hidden="true"><use href="#px-ring-key"/></svg>
+    </div>
+    <p class="h1">your key.</p>
+    <p class="lead">the only way to loosen protection. tightening never needs it.</p>
+    <div class="card flush">
+      <div class="row tall"><span>main key<span class="sub">NFC tag · paired 12 nov</span></span><span class="v"><svg class="ink-c" style="width:12px;height:12px"><use href="#g-on"/></svg>paired<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row tall"><span>spare key<span class="sub">printed QR · paired 12 nov</span></span><span class="v"><svg class="ink-c" style="width:12px;height:12px"><use href="#g-on"/></svg>paired<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row tall"><span>lost-key plan<span class="sub">if every key is lost: wait 72 hours, then pair a new one</span></span><span class="v">off<svg class="chev"><use href="#i-chev"/></svg></span></div>
+    </div>
+    <p class="small">during the wait protection stays fully on. you can cancel it, and it can't be shortened.</p>
+  </div>
+  <div class="bottom">
+    <div class="btn2"><svg aria-hidden="true"><use href="#i-key"/></svg>delete an app with your key</div>
+    <div class="btn3">test a key <svg aria-hidden="true"><use href="#i-arrow"/></svg></div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>tap your key</b> · asked to end a tighten early</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr" aria-hidden="true">
+    <div class="nav"><div class="brand"><svg><use href="#mark"/></svg>openbrick</div></div>
+    <div class="card" style="height:150px"></div>
+    <div class="tile p" style="min-height:130px"></div>
+  </div>
+  <div class="dim"></div>
+  <div class="sheet" style="padding-top:10px">
+    <div class="grab"></div>
+    <p class="small">to end tighten now early</p>
+    <div class="hero k" style="height:200px"><svg style="width:120px;height:140px" aria-hidden="true"><use href="#keyfig"/></svg></div>
+    <p class="h2">tap your key.</p>
+    <p class="lead">hold the tag near the top of your phone, or scan the QR.</p>
+    <p class="note">Face ID can't stand in for it. that's the point.</p>
+    <div class="btn" style="margin-top:4px"><svg aria-hidden="true"><use href="#i-nfc"/></svg>read NFC tag</div>
+    <div class="btn2"><svg aria-hidden="true"><use href="#i-qr"/></svg>scan QR</div>
+    <div class="btn3">cancel</div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+</div>
+</section>
+
+<!-- ============ PROTECTION CHECK ============ -->
+<section>
+<h2>protection check</h2>
+<div class="grid">
+
+<figure>
+<figcaption><b>protection check</b> · 2 gaps open</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="iconbtn" aria-label="back"><svg><use href="#i-back"/></svg></div></div>
+    <p class="h1">protection check.</p>
+    <div class="tile m" style="min-height:0">
+      <div class="count"><span class="fig">7 of 9</span><span class="t">gaps closed</span></div>
+      <p class="note">2 to go. every way round openbrick this phone lets it see.</p>
+    </div>
+    <p class="lbl">open</p>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <span class="st att-c"><svg><use href="#g-att"/></svg>open</span>
+      <p class="t">Screen Time passcode isn't kept</p>
+      <p class="note">keep it in openbrick, so nobody can change Screen Time without your key.</p>
+      <div class="btn2 sm" style="align-self:flex-start">keep it</div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <span class="st att-c"><svg><use href="#g-att"/></svg>open</span>
+      <p class="t">no spare key</p>
+      <p class="note">a spare in a drawer means losing one isn't a problem.</p>
+      <div class="btn2 sm" style="align-self:flex-start">add a spare</div>
+    </div>
+    <p class="lbl">closed</p>
+    <div class="card flush">
+      <div class="row"><svg class="on-c" style="width:12px;height:12px"><use href="#g-on"/></svg><span>7 closed</span><span class="v">show<svg class="chev" style="transform:rotate(90deg)"><use href="#i-chev"/></svg></span></div>
+    </div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+<figure>
+<figcaption><b>protection check</b> · Screen Time not allowed (one cause, grouped)</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr">
+    <div class="nav"><div class="iconbtn" aria-label="back"><svg><use href="#i-back"/></svg></div></div>
+    <p class="h1">protection check.</p>
+    <div class="tile m" style="min-height:0">
+      <div class="count"><span class="fig">3 of 9</span><span class="t">gaps closed</span></div>
+      <p class="note">6 to go. most of them have one cause.</p>
+    </div>
+    <p class="lbl">open</p>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <span class="st att-c"><svg><use href="#g-att"/></svg>needs you</span>
+      <p class="t">needs Screen Time.</p>
+      <p class="note">allow it once and 4 of these close:</p>
+      <div class="note" style="display:grid;gap:4px;padding-left:4px">
+        <span>· adult websites blocked</span><span>· app deletion blocked</span><span>· date and time locked</span><span>· X and Instagram locked</span>
+      </div>
+      <div class="btn"><svg aria-hidden="true"><use href="#i-hour"/></svg>allow Screen Time</div>
+    </div>
+    <div class="card flush">
+      <div class="row"><svg class="att-c" style="width:12px;height:12px"><use href="#g-att"/></svg><span>Screen Time passcode</span><span class="v">keep it<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><svg class="att-c" style="width:12px;height:12px"><use href="#g-att"/></svg><span>spare key</span><span class="v">add one<svg class="chev"><use href="#i-chev"/></svg></span></div>
+    </div>
+    <p class="lbl">closed</p>
+    <div class="card flush">
+      <div class="row"><svg class="on-c" style="width:12px;height:12px"><use href="#g-on"/></svg><span>3 closed</span><span class="v">show<svg class="chev" style="transform:rotate(90deg)"><use href="#i-chev"/></svg></span></div>
+    </div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+</div>
+</section>
+
+<!-- ============ SHIELD ============ -->
+<section>
+<h2>shield</h2>
+<div class="grid">
+
+<figure>
+<figcaption><b>moment-of-choice shield</b> · a locked app is opened</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="shield">
+    <svg class="icon" aria-hidden="true"><use href="#mark"/></svg>
+    <p class="title">I want my evenings back.</p>
+    <p class="subtitle">blocked because you asked it to be.</p>
+    <div class="btn">close</div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+<p class="capnote">Apple's ShieldConfiguration sets only the background colour or blur, one icon image, the title and subtitle text and colours, and the button labels and colours. No custom font or layout, so the system draws this in SF Pro. The title is the person's reason exactly as typed (or "this can wait." if empty). There's one button, close, and nothing here can unblock.</p>
+</figure>
+
+</div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section>
+<h2>settings</h2>
+<div class="grid">
+
+<figure>
+<figcaption><b>settings</b> · normal build, no developer tools</figcaption>
+<div class="phone">
+  <div class="sb"><span>9:41</span><svg><use href="#sb-right"/></svg></div>
+  <div class="scr" style="gap:10px">
+    <div class="nav"><div class="iconbtn" aria-label="back"><svg><use href="#i-back"/></svg></div></div>
+    <p class="h1">settings.</p>
+    <p class="lbl">protection</p>
+    <div class="card flush">
+      <div class="row"><span>what's locked</span><span class="v"><span class="fig">3</span> apps, <span class="fig">1</span> category<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><span>adult websites</span><span class="v">blocked<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><span>strict hours</span><span class="v fig" style="font-size:14px">10:00 pm – 6:00 am<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><span>X and Instagram media</span><span class="v"><svg class="q-c" style="width:12px;height:12px"><use href="#g-q"/></svg>in testing<svg class="chev"><use href="#i-chev"/></svg></span></div>
+    </div>
+    <p class="lbl">your key</p>
+    <div class="card flush">
+      <div class="row"><span>keys</span><span class="v">main + spare<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><span>lost-key plan</span><span class="v">off<svg class="chev"><use href="#i-chev"/></svg></span></div>
+    </div>
+    <p class="lbl">you</p>
+    <div class="card flush">
+      <div class="row"><span>your reason</span><span class="v">written<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><span>look back</span><span class="v">this week<svg class="chev"><use href="#i-chev"/></svg></span></div>
+    </div>
+    <div class="card flush">
+      <div class="row"><span>privacy</span><span class="v">nothing leaves this phone<svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><span>help · what it can and can't do</span><span class="v"><svg class="chev"><use href="#i-chev"/></svg></span></div>
+      <div class="row"><span>about</span><span class="v">version <span class="fig">0.3</span><svg class="chev"><use href="#i-chev"/></svg></span></div>
+    </div>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</figure>
+
+</div>
+</section>
+
+</main>
+</body>
+</html>

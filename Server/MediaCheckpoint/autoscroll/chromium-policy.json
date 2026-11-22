@@ -1,0 +1,21 @@
+{
+  "PasswordManagerEnabled": false,
+  "PasswordLeakDetectionEnabled": false,
+  "SavingBrowserHistoryDisabled": true,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  "MetricsReportingEnabled": false,
+  "SearchSuggestEnabled": false,
+  "TranslateEnabled": false,
+  "DiskCacheSize": 1048576,
+  "LocalNetworkAccessAllowedForUrls": [
+    "https://x.com",
+    "https://www.instagram.com"
+  ],
+  "InsecurePrivateNetworkRequestsAllowedForUrls": [
+    "https://x.com",
+    "https://www.instagram.com"
+  ]
+}

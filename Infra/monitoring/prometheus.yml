@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+scrape_configs:
+  # AdGuard Home on the PC, via the exporter (internal compose network only).
+  - job_name: adguard
+    static_configs:
+      - targets: ["adguard-exporter:9618"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

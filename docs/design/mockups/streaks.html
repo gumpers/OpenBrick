@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart streaks</title>
+<meta name="description" content="OpenBrick round 2, W6: smart streaks in A2's open-sky style. Design only; see docs/design/SMART-STREAKS.md.">
+<style>
+:root{--canvas:#FFFFFF;--wash:#F5F3EE;--hairline:#E6E2DA;--ink:#16161B;--ink2:#4A4852;--ink3:#6A6772;--brick:#B0432A;--pill:#EEECE6;--on:#1C7347;
+  --sky:#DCE9FF;--meadow:#D6F0DD;--hill:#BFE5CA;--peach:#FFE1CF;--lilac:#E9E1FF;--butter:#FFF0BF;--b1:#C2502F;--b2:#A9432A;--bfade:#E2B7A8}
+:root[data-theme="dark"]{--canvas:#0F1117;--wash:#191C25;--hairline:#262A34;--ink:#F3F1EC;--ink2:#B7B4BF;--ink3:#8E8B97;--brick:#F0896B;--pill:#242833;--on:#5FD39A;
+  --sky:#1C2542;--meadow:#1F3A2E;--hill:#2A4A3A;--peach:#3D2A22;--lilac:#2B2542;--butter:#3A3218;--b1:#D9694A;--b2:#B5513A;--bfade:#5A3A33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--canvas:#0F1117;--wash:#191C25;--hairline:#262A34;--ink:#F3F1EC;--ink2:#B7B4BF;--ink3:#8E8B97;--brick:#F0896B;--pill:#242833;--on:#5FD39A;
+  --sky:#1C2542;--meadow:#1F3A2E;--hill:#2A4A3A;--peach:#3D2A22;--lilac:#2B2542;--butter:#3A3218;--b1:#D9694A;--b2:#B5513A;--bfade:#5A3A33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+header,section{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:32px}
+h1{font:600 30px/1.15 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+h2{font:600 20px/1.2 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;margin:44px 0 4px}
+p.lede{color:var(--ink2);margin:0 0 12px;max-width:72ch}
+p.note{color:var(--ink3);font-size:13px;margin:4px 0 0;max-width:76ch}
+.switch{display:inline-flex;gap:6px;margin:8px 0 0}
+.switch button{font:500 14px/1 -apple-system,system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:var(--wash);color:var(--ink);cursor:pointer;min-height:40px}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--canvas)}
+.row{display:flex;flex-wrap:wrap;gap:28px;margin-top:16px;align-items:flex-start}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figcaption{font-size:13px;color:var(--ink3);max-width:300px}
+figcaption b{color:var(--ink);font-weight:600}
+.phone{width:300px;aspect-ratio:390/844;border-radius:44px;overflow:hidden;position:relative;background:var(--canvas);box-shadow:0 0 0 8px #0B0C10,0 0 0 9px #2A2C33;display:flex;flex-direction:column}
+.status{height:40px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 12px/1 -apple-system,system-ui,sans-serif}
+.scr{flex:1;display:flex;flex-direction:column;padding:0 18px 20px;gap:12px;position:relative}
+.scene{margin:0 -18px;height:150px;flex:none}
+.d{font:600 30px/1.08 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.l{color:var(--ink2);font-size:15px;margin:0}
+.s{color:var(--ink3);font-size:13px;margin:0}
+.fig{font-variant-numeric:tabular-nums}
+.card{background:var(--wash);border-radius:18px;padding:4px 14px}
+.r{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--hairline);font-size:14px}
+.r:last-child{border-bottom:0}
+.r .v{margin-left:auto;color:var(--ink3)}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--wash);border-radius:999px;padding:8px 14px;font:500 14px/1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+.btn{display:flex;justify-content:center;align-items:center;height:48px;border-radius:999px;font:500 16px/1 -apple-system,system-ui,sans-serif}
+.btn.p{background:var(--ink);color:var(--canvas)}
+.btn.q{background:var(--pill);color:var(--ink)}
+.txt{align-self:center;color:var(--ink2);font-size:14px}
+.bottom{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--wash);border-radius:28px 28px 0 0;padding:20px 18px 24px;display:flex;flex-direction:column;gap:12px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--canvas);border-radius:999px;padding:7px 12px;font-size:13px}
+.chips span.on{background:var(--ink);color:var(--canvas)}
+.field{background:var(--canvas);border-radius:14px;padding:12px;color:var(--ink3);font-size:14px;min-height:56px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal i{height:22px;border-radius:4px;background:var(--b1);position:relative}
+.cal i.sr{background:var(--b2);opacity:.75}
+.cal i.sp{background:none;box-shadow:inset 0 0 0 2px var(--bfade)}
+.cal i.gap{background:none}
+.cal i.future{background:none;box-shadow:inset 0 0 0 1px var(--hairline)}
+.cal i.need{background:none;box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.cal i.need::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--ink3)}
+.cal i.open{background:none;box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.cal i.v::after{content:"";position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.9}
+.lockbg{background:linear-gradient(#1B2340,#1B2340);color:#fff}
+.notif{background:rgba(255,255,255,.18);border-radius:18px;padding:10px 12px;font-size:13px;color:#fff;backdrop-filter:blur(8px)}
+.notif b{font-weight:600}
+.card-share{width:220px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:18px;position:relative}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:8px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.tag{font:600 11px/1 -apple-system,system-ui,sans-serif;color:var(--ink3);text-transform:lowercase;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<header>
+  <h1>smart streaks</h1>
+  <p class="lede">A second, personal wall: one brick per clean day. It lays itself, reads at a glance, and the phone vouches for the days it can. Design only. The full spec is <a href="../SMART-STREAKS.md">SMART-STREAKS.md</a>. Frames are 390 pt phones drawn at 300 px.</p>
+  <div class="switch" role="group" aria-label="appearance">
+    <button data-t="light" aria-pressed="true">light</button><button data-t="dark" aria-pressed="false">dark</button>
+  </div>
+  <div class="legend">
+    <span><svg width="22" height="12"><rect width="22" height="12" rx="2" fill="var(--b1)"/><circle cx="18" cy="4" r="2" fill="#fff"/></svg> verified</span>
+    <span><svg width="22" height="12"><rect width="22" height="12" rx="2" fill="var(--b2)" opacity=".75"/></svg> self-reported</span>
+    <span><svg width="22" height="12"><rect x="1" y="1" width="20" height="10" rx="2" fill="none" stroke="var(--bfade)" stroke-width="2"/></svg> spare brick</span>
+    <span><svg width="22" height="12"><rect x=".75" y=".75" width="20.5" height="10.5" rx="2" fill="none" stroke="var(--ink3)" stroke-width="1.5"/></svg> today, open</span>
+    <span><svg width="22" height="12"><rect x=".75" y=".75" width="20.5" height="10.5" rx="2" fill="none" stroke="var(--ink3)" stroke-width="1.5"/><circle cx="11" cy="6" r="1.6" fill="var(--ink3)"/></svg> needs you</span>
+  </div>
+</header>
+
+<section>
+  <h2>1 · the two looks</h2>
+  <p class="note">the maintainer picks one. Both are static: the wall updates by itself each morning, with nothing to tap. Pip is A2's existing pixel bird, in two poses only (awake, asleep).</p>
+  <div class="row">
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <div class="scene" data-scene="day" data-bricks="42" data-pip="awake"></div>
+      <p class="tag">porn</p>
+      <p class="d fig">day 42</p>
+      <p class="s fig">best 61 · 214 clean · 38 of 42 verified</p>
+      <div class="bottom"><span class="txt">i relapsed</span></div>
+    </div></div><figcaption><b>look 1 · pip</b> (recommended). The bird sits on the newest brick. The subject label is shown only inside the app.</figcaption></figure>
+
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <div class="scene" data-scene="day" data-bricks="42"></div>
+      <p class="tag">porn</p>
+      <p class="d fig">day 42</p>
+      <p class="s fig">best 61 · 214 clean · 38 of 42 verified</p>
+      <div class="bottom"><span class="txt">i relapsed</span></div>
+    </div></div><figcaption><b>look 2 · wall only.</b> Calmest, least cute.</figcaption></figure>
+
+    <figure><div class="phone"><div class="status"><span>11:40</span><span>●●●</span></div><div class="scr">
+      <div class="scene" data-scene="night" data-bricks="42" data-pip="asleep"></div>
+      <p class="tag">porn</p>
+      <p class="d fig">day 42</p>
+      <p class="s fig">strict till 6:00 am</p>
+      <div class="bottom"><span class="txt">i relapsed</span></div>
+    </div></div><figcaption><b>pip at night.</b> The second and last pose: asleep under A2's pixel moon during strict hours.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>2 · home and setup</h2>
+  <div class="row">
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <div class="scene" data-scene="day" data-bricks="0" data-home="1"></div>
+      <p class="d">all locked.</p>
+      <p class="l">only your key loosens it.</p>
+      <span class="chip"><svg width="16" height="10"><rect width="16" height="10" rx="2" fill="var(--brick)"/></svg><span class="fig">day 42</span><span style="color:var(--ink3)">+1</span></span>
+      <div class="card"><div class="r">what's locked<span class="v">7 apps</span></div><div class="r">strict hours<span class="v fig">10 pm – 6 am</span></div><div class="r">your key<span class="v">paired</span></div></div>
+      <div class="bottom"><div class="btn q">tighten now · free</div></div>
+    </div></div><figcaption><b>home.</b> The protection scene is unchanged: its wall still means only "protection is on". The streak is one quiet chip. +1 means a second streak.</figcaption></figure>
+
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <p class="d" style="margin-top:20px">what are you leaving behind?</p>
+      <div class="card">
+        <div class="r">porn<span class="v">checked by openbrick</span></div>
+        <div class="r">an app<span class="v">pick one</span></div>
+        <div class="r">a site<span class="v">from your list</span></div>
+        <div class="r">doomscrolling<span class="v">set a limit</span></div>
+        <div class="r">something else<span class="v">your words</span></div>
+      </div>
+      <p class="s">stays on this phone. never on your lock screen.</p>
+      <div class="bottom"><div class="btn p">start</div></div>
+    </div></div><figcaption><b>pick a subject.</b> Several streaks are allowed. A custom name is shown exactly as typed.</figcaption></figure>
+
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <p class="d" style="margin-top:20px">what openbrick can see</p>
+      <div class="card">
+        <div class="r">✓ protection on all day</div>
+        <div class="r">✓ if Screen Time goes off</div>
+        <div class="r">✓ your key loosening it</div>
+        <div class="r">✓ time in a picked app</div>
+      </div>
+      <p class="l">it can't see other devices, or mobile data away from home.</p>
+      <p class="s">days it can vouch for get a tick.</p>
+      <div class="bottom"><div class="btn p">got it</div></div>
+    </div></div><figcaption><b>honest limits,</b> once at setup. For a custom habit: "openbrick can't see this one. it's on your word."</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>3 · when something happens</h2>
+  <div class="row">
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <div class="scene" data-scene="day" data-bricks="42" data-pip="awake" data-open="1"></div>
+      <p class="d">still clean?</p>
+      <p class="l fig">Screen Time was off for 2 h last night.</p>
+      <div class="bottom"><div class="btn p">yes</div><div class="btn q">no, i relapsed</div></div>
+    </div></div><figcaption><b>a tamper signal.</b> Asked once. "yes" makes the day self-reported (no tick). Unanswered for 48 h, a spare brick covers it.</figcaption></figure>
+
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <div class="scene" data-scene="day" data-bricks="42" data-pip="awake"></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <p class="d" style="font-size:24px">thanks for being honest.</p>
+        <p class="l">what happened? just for you.</p>
+        <div class="chips"><span class="on">late night</span><span>bored</span><span>stressed</span><span>alone</span><span>saw something</span></div>
+        <div class="field">a note, if you want</div>
+        <div class="btn p">done</div>
+      </div>
+    </div></div><figcaption><b>relapse.</b> Optional chips and note, kept on this phone. The times feed risky hours only.</figcaption></figure>
+
+    <figure><div class="phone"><div class="status"><span>9:42</span><span>●●●</span></div><div class="scr">
+      <div class="scene" data-scene="dawn" data-bricks="42" data-fade="1" data-pip="awake"></div>
+      <p class="d fig">214 clean days</p>
+      <p class="s fig">day 0 · a new course · best 61</p>
+      <div class="card"><div class="r">tighten for the next hour<span class="v">free</span></div></div>
+      <div class="bottom"><span class="txt">i relapsed</span></div>
+    </div></div><figcaption><b>after.</b> The old bricks stay, faded. Total clean days is the big figure, so it never reads as zero. One offer, never forced.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>4 · milestone and history</h2>
+  <div class="row">
+    <figure><div class="phone"><div class="status"><span>7:02</span><span>●●●</span></div><div class="scr">
+      <div class="scene" data-scene="gold" data-bricks="30" data-pip="awake" data-window="1"></div>
+      <p class="d fig">30 days.</p>
+      <p class="l">a window in the wall.</p>
+      <div class="bottom"><div class="btn p">share</div><span class="txt">done</span></div>
+    </div></div><figcaption><b>the one moment.</b> At 7, 30, 90, 180, 365: one haptic, the new piece fades in over about a second. Flower, window, vine, lantern, roof.</figcaption></figure>
+
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <p class="d" style="margin-top:20px">november</p>
+      <p class="s">m t w t f s s</p>
+      <div class="cal" id="cal"></div>
+      <div class="card"><div class="r">verified<span class="v fig">13</span></div><div class="r">self-reported<span class="v fig">3</span></div><div class="r">spare bricks<span class="v fig">1 used · 1 held</span></div></div>
+      <p class="s">mark a past day as a relapse here. clean days can't be added back.</p>
+    </div></div><figcaption><b>history.</b> An empty day is a relapse (the 1st). Faint outlines are days to come. The dot is a "still clean?" waiting (the 19th). Edits only go towards relapse.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>5 · lock screen and notifications</h2>
+  <p class="note">The streak widget is separate from W3's state widgets, which never show counts. It never names the subject.</p>
+  <div class="row">
+    <figure><div class="phone lockbg"><div class="status" style="color:#fff"><span></span><span>●●●</span></div><div class="scr" style="align-items:center;gap:10px">
+      <div style="font:600 14px/1 -apple-system,system-ui;opacity:.9;margin-top:8px">friday 20 november</div>
+      <div style="font:700 74px/1 ui-rounded,'SF Pro Rounded',system-ui">9:41</div>
+      <div style="display:flex;gap:8px">
+        <div style="width:150px;height:64px;border-radius:16px;background:rgba(255,255,255,.16);padding:8px 10px;display:flex;gap:8px;align-items:center">
+          <svg width="34" height="24" viewBox="0 0 34 24"><g fill="#fff"><rect x="0" y="13" width="10" height="9" rx="1.5"/><rect x="12" y="13" width="10" height="9" rx="1.5"/><rect x="24" y="13" width="10" height="9" rx="1.5"/><rect x="6" y="2" width="10" height="9" rx="1.5"/><rect x="18" y="2" width="10" height="9" rx="1.5" opacity=".5"/></g></svg>
+          <div><div style="font:600 13px/1.2 ui-rounded,system-ui" class="fig">day 42</div><div style="font-size:11px;opacity:.78">verified</div></div>
+        </div>
+        <div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center">
+          <svg width="48" height="48" viewBox="0 0 48 48" id="ring"></svg>
+        </div>
+      </div>
+      <div style="margin-top:auto;width:100%;display:flex;flex-direction:column;gap:8px">
+        <div class="notif"><b>openbrick</b> · now<br>rough hour coming up. want the wall a bit higher?<br><span style="opacity:.8">tighten till 6:00 am</span></div>
+        <div class="notif"><b>openbrick</b> · 7:00 am<br>30 days. a window in the wall.</div>
+      </div>
+    </div></div><figcaption><b>widgets and notes.</b> Rectangular: day and verified. Circular: this week as 7 bricks. A proactive nudge, at most once a day, can only tighten.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>6 · social, opt-in</h2>
+  <p class="note">Phase A share cards need no backend. Phase B (partners, squads) waits on the maintainer's backend choice. Only a nickname, day counts and verified counts ever leave the phone.</p>
+  <div class="row">
+    <figure><div class="card-share" style="background:var(--sky)"><div class="scene" data-scene="day" data-bricks="30" data-pip="awake" data-window="1" style="margin:-18px -18px 0;height:170px"></div><div><p class="d fig" style="font-size:40px">30 days</p><p class="s">verified · openbrick.app</p></div></div><figcaption><b>share card · day.</b> No subject named, unless switched on for this one card.</figcaption></figure>
+    <figure><div class="card-share" style="background:#151B33;color:#F3F1EC"><div class="scene" data-scene="night" data-bricks="30" data-pip="asleep" data-window="1" style="margin:-18px -18px 0;height:170px"></div><div><p class="d fig" style="font-size:40px">30 nights</p><p class="s" style="color:#B7B4BF">openbrick.app</p></div></div><figcaption><b>share card · night.</b></figcaption></figure>
+    <figure><div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div><div class="scr">
+      <p class="d" style="margin-top:20px">your people</p>
+      <div class="card">
+        <div class="r"><b>sam</b><span class="v fig">day 12 · 12 verified</span></div>
+        <div class="r"><b>jo</b><span class="v fig">day 3</span></div>
+      </div>
+      <p class="tag">the sunday squad</p>
+      <div class="scene" data-scene="day" data-bricks="26" data-squad="1" style="height:110px"></div>
+      <p class="s">counts and ticks only. never what anyone's quitting.</p>
+      <div class="bottom"><div class="btn q">send a cheer</div><div class="btn p">invite</div></div>
+    </div></div><figcaption><b>partners and squads</b> (phase B). Preset cheers only, one nudge a day, leave any time silently. Inviting a friend who builds 7 days earns you both a spare brick.</figcaption></figure>
+  </div>
+</section>
+
+<section style="padding-bottom:60px">
+  <h2>motion</h2>
+  <p class="note">Only the milestone moves: one success haptic and a ~1 s fade-in of the new piece. Under Reduce Motion it appears instantly. Ordinary days have no animation; the new brick is simply there in the morning.</p>
+</section>
+
+<script>
+const css=v=>`var(${v})`;
+function wall({bricks,fade,open,window:win,squad}){
+  // up to 30 bricks per course, drawn as a low wall; 8 per row
+  const n=Math.min(bricks,30),W=14,H=8,g=2,perRow=8,x0=110,yBase=124;let s='';
+  const colors=['var(--b1)','#7A5AE0','#2E9E62','#F2B33D'];
+  for(let i=0;i<n;i++){const r=Math.floor(i/perRow),c=i%perRow,off=r%2?W/2:0;
+    const x=x0+c*(W+g)+off-(perRow*(W+g))/2,y=yBase-(r+1)*(H+g);
+    const fill=squad?colors[i%4]:(fade?'var(--bfade)':(i%9==4?'var(--b2)':'var(--b1)'));
+    s+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="1.5" fill="${fill}" ${!squad&&!fade&&i%9==4?'opacity=".75"':''}/>`;
+    if(!fade&&!squad&&i%9!=4)s+=`<circle cx="${x+W-3}" cy="${y+2.6}" r="1.2" fill="#fff" opacity=".85"/>`}
+  if(fade){s+=`<rect x="${x0+70}" y="${yBase-H-g}" width="${W}" height="${H}" rx="1.5" fill="none" stroke="var(--ink3)" stroke-width="1"/>`}
+  if(open){const i=n,r=Math.floor(i/perRow),c=i%perRow,off=r%2?W/2:0;const x=x0+c*(W+g)+off-(perRow*(W+g))/2,y=yBase-(r+1)*(H+g);
+    s+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="1.5" fill="none" stroke="var(--ink3)" stroke-width="1"/><circle cx="${x+W/2}" cy="${y+H/2}" r="1.5" fill="var(--ink3)"/>`}
+  if(win){s+=`<rect x="${x0-6}" y="${yBase-3*(H+g)+1}" width="12" height="${H*2+g-2}" rx="5" fill="var(--butter)" stroke="var(--b2)" stroke-width="1"/>`}
+  return s}
+function topY(bricks){const n=Math.min(bricks,30),rows=Math.ceil(n/8);return 124-rows*10}
+function pip(x,y,pose){// pixel bird, 2px cells
+  const P=2,cells=pose==='asleep'?['.ooo.','ooooo','.ooo.','..y..']:['.oo..','ooeo>','.ooo.','..y..'];let s='';
+  cells.forEach((row,r)=>[...row].forEach((ch,c)=>{const col={o:'#5A6B8C',e:'#fff','>':'#F2B33D',y:'#F2B33D'}[ch];if(col)s+=`<rect x="${x+c*P}" y="${y+r*P}" width="${P}" height="${P}" fill="${col}"/>`}));
+  if(pose==='asleep')s+=`<text x="${x+11}" y="${y-2}" font-size="6" fill="var(--ink3)">z</text>`;
+  return s}
+function scene(el){const d=el.dataset,b=+d.bricks||0,t=d.scene;
+  const sky={day:'var(--sky)',night:'#1C2542',dawn:'var(--peach)',gold:'var(--butter)'}[t];
+  let s=`<svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" aria-hidden="true">
+  <rect width="220" height="150" fill="${sky}"/>`;
+  if(t==='night'){s+=`<g fill="#F3F1EC"><rect x="170" y="22" width="12" height="12"/><rect x="168" y="24" width="2" height="8"/></g><rect x="176" y="22" width="8" height="10" fill="#1C2542"/>`;
+    [[30,20],[60,40],[100,18],[140,34],[200,50]].forEach(([x,y])=>s+=`<rect x="${x}" y="${y}" width="2" height="2" fill="#F3F1EC" opacity=".7"/>`)}
+  else s+=`<circle cx="180" cy="34" r="18" fill="#fff" opacity=".45"/><circle cx="180" cy="34" r="11" fill="#F2B33D"/>`;
+  s+=`<path d="M0 118 Q60 96 120 112 T220 104 V150 H0Z" fill="${t==='night'?'#24364A':'var(--hill)'}"/><path d="M0 128 Q80 112 160 124 T220 122 V150 H0Z" fill="${t==='night'?'#1F3A2E':'var(--meadow)'}"/>`;
+  if(d.home){s+=`<ellipse cx="110" cy="125" rx="40" ry="3" fill="#000" opacity=".08"/>`;for(let r=0;r<2;r++)for(let c=0;c<6;c++)s+=`<rect x="${74+c*12+(r?6:0)}" y="${104+r*-0-r*10+10}" width="11" height="9" rx="1.5" fill="var(--b1)"/>`}
+  else{s+=`<ellipse cx="110" cy="125" rx="72" ry="3" fill="#000" opacity=".08"/>`+wall({bricks:b,fade:d.fade,open:d.open,window:d.window,squad:d.squad});
+    if(d.fade){s+=pip(176,104,'awake')}
+    else if(d.pip){s+=pip(96+((Math.min(b,30)-1)%8)*8,topY(b)-10,d.pip)}
+    if(b>=7&&!d.squad){s+=`<g><rect x="40" y="117" width="2" height="6" fill="#2E9E62"/><rect x="38" y="113" width="6" height="4" fill="#E8578A"/></g>`}}
+  el.innerHTML=s+'</svg>'}
+document.querySelectorAll('.scene').forEach(scene);
+// calendar: Nov 2026 starts on a Sunday (6 blanks in m–s)
+const cal=document.getElementById('cal');let h='';for(let i=0;i<6;i++)h+='<i class="gap"></i>';
+for(let d=1;d<=30;d++){let c='v';if(d==4||d==11||d==17)c='sr';if(d==9)c='sp';if(d==1)c='gap';if(d==19)c='need';if(d==20)c='open';if(d>20)c='future';h+=`<i class="${c}" title="${d}"></i>`}cal.innerHTML=h;
+// circular widget: 7 bricks in a ring, 5 done
+let r='';for(let i=0;i<7;i++){const a=-Math.PI/2+i*2*Math.PI/7,x=24+16*Math.cos(a)-4,y=24+16*Math.sin(a)-3;r+=`<rect x="${x}" y="${y}" width="8" height="6" rx="1" fill="#fff" ${i<5?'':'opacity=".3"'}/>`}document.getElementById('ring').innerHTML=r;
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.t;document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body>

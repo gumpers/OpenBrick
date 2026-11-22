@@ -1,0 +1,52 @@
+# Fly.io, Sydney (docs/PIR-HOSTING.md). Nothing here has been deployed.
+# Set `app` to the name the maintainer creates; deploy.sh refuses to run while it's the placeholder.
+app = "REPLACE-WITH-APP-NAME"
+primary_region = "syd"
+
+# No [build] section: deploy.sh passes the Dockerfile, its ignore file and the repository root as the
+# build context on the command line, because flyctl resolves a [build] dockerfile relative to this
+# file's folder. Check it on the day with: fly deploy --build-only (the same flags).
+
+[env]
+  PIR_REQUIRE_ISSUER_KEY = "1"
+  PIR_ISSUER_PRIVATE_KEY_FILE = "/run/secrets/issuer-key.pem"
+
+# Secrets become files at boot. Values never live in this repository (README.md, "Secrets").
+[[files]]
+  guest_path = "/run/secrets/issuer-key.pem"
+  secret_name = "PIR_ISSUER_KEY_PEM"
+
+[[files]]
+  guest_path = "/run/secrets/service-config.json"
+  secret_name = "PIR_SERVICE_CONFIG_JSON"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # One active machine, always on. The standby is a separate stopped machine (deploy.sh). Fly starts it
+  # when the active machine's host fails, not when the app crashes or fails its health check (Fly
+  # restarts the machine for those). Two active machines need a shared nonce store first.
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 8
+    hard_limit = 16
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/.well-known/private-token-issuer-directory"
+    interval = "15s"
+    timeout = "3s"
+    grace_period = "30s"
+
+# Sized from the PC baseline (README, "Load test"): one full CPU missed p95 < 1.5 s at 3x peak, two
+# full CPUs passed. Fly's shared CPUs guarantee only a fraction of a core and burst above it on credit,
+# so this is a starting point to measure on the trial host, not a result; performance-1x is the next
+# step if the burst runs out. Each stored evaluation key takes about 0.6 MiB. Within the proposal's
+# US$8-30/month, but larger than its shared-cpu-1x 512 MB example: the maintainer's decision.
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

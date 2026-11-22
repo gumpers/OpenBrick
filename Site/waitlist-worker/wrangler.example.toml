@@ -1,0 +1,48 @@
+# Example only. Nothing in this folder is deployed.
+#
+# It is named wrangler.example.toml, and the database id below is a
+# placeholder, so "wrangler deploy" fails here until someone copies it to
+# wrangler.toml and fills it in on purpose. See README.md.
+
+name = "waitlist"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Off by default: no request logs are kept, so no IP address is written
+# anywhere by this worker.
+[observability]
+enabled = false
+
+[vars]
+# The site's origin, with no trailing slash. The only origin allowed to call
+# this worker from a browser.
+SITE_ORIGIN = "https://example.invalid"
+# "resend" to send through Resend, "log" to print the email under "wrangler dev".
+EMAIL_PROVIDER = "resend"
+# Must be on a domain verified with the email provider (SPF and DKIM records).
+FROM_ADDRESS = "waitlist@example.invalid"
+# New addresses accepted per hour, across everyone. Past it the form answers 429.
+MAX_SIGNUPS_PER_HOUR = "60"
+
+# Secrets, set with "wrangler secret put", never written in this file:
+#   TOKEN_SECRET     32 or more random bytes, for example: openssl rand -base64 32
+#   RESEND_API_KEY   from the Resend dashboard, sending access only
+
+[[d1_databases]]
+binding = "DB"
+database_name = "waitlist"
+database_id = "REPLACE-WITH-THE-ID-FROM-wrangler-d1-create"
+
+# Counted in memory at the edge for 60 seconds, keyed by a keyed hash of the
+# caller's address. Not stored.
+[[ratelimits]]
+name = "SIGNUP_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# Every day at 03:17 UTC, delete signups that were never confirmed.
+[triggers]
+crons = ["17 3 * * *"]

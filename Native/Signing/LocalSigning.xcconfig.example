@@ -1,0 +1,11 @@
+// Optional local overrides; shared defaults already select the paid development team.
+// Copy only when overriding identifiers. Never store passwords, tokens or private keys.
+DEVELOPMENT_TEAM = YOURTEAMID
+CODE_SIGN_STYLE = Automatic
+CODE_SIGNING_ALLOWED = YES
+STILL_BUNDLE_ID = dev.openbrick.still
+STILL_PHONE_BUNDLE_ID = $(STILL_BUNDLE_ID).phone-protection
+STILL_APP_GROUP = group.dev.openbrick.still
+// Leave profile specifiers empty for automatic signing.
+// These approved identifiers must match capabilities granted by Apple before signing.
+// Developer ID distribution is a separate, unapproved workflow.

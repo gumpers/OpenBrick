@@ -1,0 +1,15 @@
+[Unit]
+Description=Still GPU eval job %i under gpu_guard.py (yields to the live classifier)
+Requires=still-gpu-guard-reaper.timer
+After=still-gpu-guard-reaper.timer
+
+[Service]
+Type=exec
+# Copy and edit per job: EnvironmentFile holds the job's RUN, DEVICE and EVAL_* settings.
+EnvironmentFile=%h/.config/still/gpu-jobs/%i.env
+WorkingDirectory=%h/OpenBrick/Server/MediaCheckpoint
+ExecStart=/usr/bin/python3 tests/eval/gpu_guard.py run --name %i -- env EVAL_GPU=1 STILL_GPU_APPROVED=yes tests/eval/student/pipeline.sh
+# The guard's own stop path (docker stop -t 120, then kill and reap) needs more than the 90 s default.
+TimeoutStopSec=300
+KillMode=mixed
+Restart=no

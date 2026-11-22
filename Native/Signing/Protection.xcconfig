@@ -1,0 +1,35 @@
+// Shared development signing for every Still target. Local overrides are optional.
+// Build-only verification uses CODE_SIGNING_ALLOWED=NO; no provisioning flags in scripts.
+CODE_SIGNING_ALLOWED = YES
+CODE_SIGN_STYLE = Automatic
+STILL_MAC_SIGN_IDENTITY = Apple Development
+STILL_PHONE_SIGN_IDENTITY = Apple Development
+STILL_MAC_FILTER_ENTITLEMENT = content-filter-provider
+STILL_MAC_HOST_ENTITLEMENTS = Adapters/Mac/StillHost.entitlements
+STILL_MAC_FILTER_ENTITLEMENTS = Adapters/Mac/StillFilter.entitlements
+DEVELOPMENT_TEAM = YOURTEAMID
+STILL_BUNDLE_ID = dev.openbrick.still
+STILL_PHONE_BUNDLE_ID = $(STILL_BUNDLE_ID).phone-protection
+STILL_APP_GROUP = group.dev.openbrick.still
+STILL_MAC_HOST_PROFILE =
+STILL_MAC_FILTER_PROFILE =
+STILL_PHONE_HOST_PROFILE =
+STILL_URL_FILTER_PROFILE =
+STILL_MEDIA_TUNNEL_PROFILE =
+STILL_SHIELD_CONFIGURATION_PROFILE =
+STILL_SHIELD_ACTION_PROFILE =
+STILL_LOCK_SCREEN_PROFILE =
+STILL_CONTROLS_PROFILE =
+// The issuer defaults to the PIR server (a self-issuing service); a hosted deployment overrides it.
+STILL_PIR_ISSUER_URL = $(STILL_PIR_SERVER_URL)
+#include? "LocalSigning.xcconfig"
+
+// One version and build number for every target, so the app and each extension it embeds always
+// match (App Store Connect rejects a mismatch). The archive scripts set both on the command line;
+// scripts/check-version-sources.py fails if a target or Info.plist sets either. They come after the
+// LocalSigning include on purpose, so a local file can't change them.
+MARKETING_VERSION = 0.2.0
+CURRENT_PROJECT_VERSION = 1
+
+// Set STILL_PIR_SERVER_URL and STILL_PIR_ISSUER_URL only in a private release configuration.
+// A local development PIR service issues its own tokens, so there both name the same URL.

@@ -1,0 +1,349 @@
+<!--
+title: {{name}}: block explicit photos and videos inside the X app
+description: {{name}} is an iPhone app that blocks explicit photos and videos inside the official X app. The checking happens on your phone, with no account.
+path: /
+out: index.html
+mode: launch
+-->
+    <svg class="defs" aria-hidden="true" focusable="false">
+      <symbol id="glyph-key" viewBox="0 0 18 12">
+        <circle cx="4" cy="6" r="3.25"/>
+        <path d="M7.25 6H17M13 6v3M16 6v2.25"/>
+      </symbol>
+    </svg>
+
+    <section class="hero wrap" id="get" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="pill">For iPhone · works with the official X app</p>
+        <h1 id="hero-title">Keep X. <span class="hl">Brick</span> the explicit stuff.</h1>
+{{#if comparison.show}}        <p class="lede">Brick sells a {{comparison.brickPrice}} device that locks you out of whole apps. {{name}} does one narrower thing: it blocks explicit photos and videos inside the official X app on your iPhone. Same account, same feed. Your key is a writable NDEF tag.</p>
+{{else}}        <p class="lede">{{name}} does one clear thing: it blocks explicit photos and videos inside the official X app on your iPhone. Same account, same feed. Your key is a writable NDEF tag.</p>
+{{/if}}
+        <p class="actions">
+{{#if launch.appStoreUrl}}          <a class="button" href="{{launch.appStoreUrl}}" rel="noopener">Get {{name}} on the App&nbsp;Store</a>
+{{else}}          <span class="button" role="link" aria-disabled="true">App&nbsp;Store link not set</span>
+{{/if}}          <a href="#how">How it works</a>
+        </p>
+        <p class="fine">Free. No account, no ads.</p>
+      </div>
+
+      <figure class="photo hero-photo">
+        <img src="/assets/photos/nfc-sticker-fingertip.jpg" width="768" height="1024" alt="A clear, round NFC sticker balanced on a fingertip, with its coiled antenna showing through.">
+        <figcaption>All the hardware it needs: a writable NDEF tag such as NTAG213, NTAG215 or NTAG216. <span class="credit">Photo: <a href="https://www.flickr.com/photos/194441145@N04/51993791489" rel="noopener">rezaalmanda</a>, <cite>NFC Tag or Sticker from Ebay</cite>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>.</span></figcaption>
+      </figure>
+
+      <figure class="hero-scene">
+        <picture>
+          <source srcset="/assets/brand/hero-dark.svg" media="(prefers-color-scheme: dark)">
+          <img src="/assets/brand/hero-light.svg" width="1200" height="300" alt="">
+        </picture>
+      </figure>
+
+      <dl class="facts">
+        <div><dt>Works with</dt><dd>The official X app</dd></div>
+        <div><dt>Runs on</dt><dd>Your iPhone</dd></div>
+        <div><dt>Your key</dt><dd>Writable NDEF tag</dd></div>
+        <div><dt>Source</dt><dd>{{#if isDraft}}Intended public, {{launch.sourceLicence}}{{else}}Public, {{launch.sourceLicence}}{{/if}}</dd></div>
+        <div><dt>Account</dt><dd>None</dd></div>
+        <div><dt>Needs</dt><dd>{{launch.minimumIos}} or later</dd></div>
+      </dl>
+    </section>
+
+{{#if comparison.show}}    <section class="section wrap" id="compare" aria-labelledby="compare-title">
+      <p class="label section-label">{{name}} and Brick</p>
+      <div class="section-body">
+        <h2 id="compare-title">Brick sells you the brick. Here you bring your own.</h2>
+        <p class="measure">Brick had the good idea: put the off switch in a physical thing, then put the thing somewhere out of reach. {{name}} uses the same idea for a narrower job, and the thing is a writable NDEF tag such as NTAG213, NTAG215 or NTAG216.</p>
+        <table class="compare" aria-labelledby="compare-title">
+          <thead>
+            <tr><th scope="col">Brick</th><th scope="col">{{name}}</th></tr>
+          </thead>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">What it does</th></tr>
+            <tr><td>Blocks whole apps you choose when you tap your phone on it.</td><td>Keeps X open and blocks the explicit photos and videos inside it.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">The physical part</th></tr>
+            <tr><td>A Brick, which you buy from them.</td><td>A writable NDEF tag such as NTAG213, NTAG215 or NTAG216, or a QR code you print at home.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">What you pay</th></tr>
+            <tr><td>{{comparison.brickPrice}} for a Brick. {{comparison.brickNightPrice}} for Brick Night.</td><td>Nothing. {{name}} is free. Plus a tag, if you don&rsquo;t have one.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">Phones</th></tr>
+            <tr><td>iPhone and Android.</td><td>iPhone only.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">Source</th></tr>
+            <tr><td>Not assessed here.</td><td>{{#if isDraft}}Intended to be public under the {{launch.sourceLicence}} licence.{{else}}Yes. It&rsquo;s public under the {{launch.sourceLicence}} licence.{{/if}}</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">Pick it if</th></tr>
+            <tr><td>You want an app gone for a while.</td><td>You want X, minus the explicit media.</td></tr>
+          </tbody>
+        </table>
+        <p class="aside">Brick&rsquo;s details are from {{comparison.source}}, read on {{comparison.checkedOn}}, and may have changed since. Prices are shown in {{comparison.currency}}. {{name}} isn&rsquo;t affiliated with Brick or Brick LLC, and they don&rsquo;t endorse it.</p>
+      </div>
+    </section>
+{{/if}}
+
+    <section class="section wrap" id="how" aria-labelledby="how-title">
+      <p class="label section-label">How it works</p>
+      <div class="section-body">
+        <h2 id="how-title">Three things happen. You&rsquo;ll notice one.</h2>
+        <ol class="steps steps-punch">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>You open X like always.</h3>
+            <p>No replacement app, no second feed. Your account, your follows, your timeline.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Every photo and video gets a look first.</h3>
+            <p>On your iPhone, before it reaches your screen. Nobody else is in the room.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>The explicit ones get bricked.</h3>
+            <p>A brick sits where the photo or video was. The post, the replies and the argument underneath all stay.</p>
+          </li>
+        </ol>
+        <div class="how-demo">
+          <div class="demo">
+            <figure class="figure hero-figure">
+              <svg class="drawing" viewBox="0 0 300 560" role="img" aria-labelledby="fig1-title fig1-desc">
+                <title id="fig1-title">A drawing of a phone showing a feed</title>
+                <desc id="fig1-desc">Two posts, drawn as plain shapes. The photo in the first post is shown. In the second post a small brick wall marked Bricked covers the photo. With the switch under the drawing off, the wall is gone and a blank tile labelled explicit photo is there instead.</desc>
+                <rect class="d-device" x="1" y="1" width="298" height="558" rx="40"/>
+                <rect class="d-notch" x="110" y="14" width="80" height="20" rx="10"/>
+
+                <g transform="translate(24 60)">
+                  <circle class="d-soft" cx="14" cy="14" r="14"/>
+                  <path class="d-text" d="M44 8h80M44 24h48"/>
+                  <path class="d-text" d="M4 50h244M4 66h170"/>
+                  <rect class="d-photo" y="84" width="252" height="130" rx="12"/>
+                  <circle class="d-soft" cx="196" cy="124" r="14"/>
+                  <path class="d-line" d="M14 190c36-30 72-30 104-8s80 18 120-16"/>
+                </g>
+                <path class="d-rule" d="M1 300h298"/>
+
+                <g transform="translate(24 322)">
+                  <clipPath id="tile-clip"><rect y="84" width="252" height="130" rx="12"/></clipPath>
+                  <circle class="d-soft" cx="14" cy="14" r="14"/>
+                  <path class="d-text" d="M44 8h64M44 24h40"/>
+                  <path class="d-text" d="M4 50h220M4 66h244"/>
+                  <rect class="d-under" y="84" width="252" height="130" rx="12"/>
+                  <path class="d-scribble" d="M60 132c14-18 26 18 40 0s26 18 40 0 26 18 40 0 14 0 14 0"/>
+                  <text class="d-under-label" x="126" y="174" text-anchor="middle">explicit photo</text>
+                  <g class="d-wall" clip-path="url(#tile-clip)">
+                    <rect class="d-wall-back" y="84" width="252" height="130"/>
+                    <g>
+                      <rect class="d-brick" x="0" y="172" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="85" y="172" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="170" y="172" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="0" y="128" width="40" height="42" rx="3"/>
+                      <rect class="d-brick" x="43" y="128" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="128" y="128" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="213" y="128" width="39" height="42" rx="3"/>
+                      <rect class="d-brick" x="0" y="84" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="85" y="84" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="170" y="84" width="82" height="42" rx="3"/>
+                    </g>
+                    <rect class="d-chip" x="82" y="134" width="88" height="30" rx="15"/>
+                    <text class="d-chip-label" x="126" y="154" text-anchor="middle">Bricked</text>
+                  </g>
+                </g>
+              </svg>
+            </figure>
+            <label class="switch">
+              <input type="checkbox" role="switch" checked>
+              <span class="when-on">Filter on</span><span class="when-off">Filter off</span>
+            </label>
+            <p class="demo-note when-on">Go on, switch it off.</p>
+            <p class="demo-note when-off">Easy here. In the app, off takes your key.</p>
+            <p class="demo-note demo-caption">An illustration. It is not a screenshot of X.</p>
+          </div>
+          <dl class="cards">
+          <div><dt>Gets bricked</dt><dd>Explicit photos, videos, video thumbnails and link-preview images in posts.</dd></div>
+          <div><dt>Left alone</dt><dd>Everything else. Profile pictures, banners and emoji aren&rsquo;t checked, and your posts and messages aren&rsquo;t read.</dd></div>
+          <div><dt>The honest bit</dt><dd>No filter is perfect. {{name}} will miss the odd one, and now and then it will brick somebody&rsquo;s perfectly innocent beach photo.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="setup" aria-labelledby="setup-title">
+      <p class="label section-label">Setting up</p>
+      <div class="section-body">
+        <h2 id="setup-title">Three steps. Each one explained before you tap Allow.</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Allow the filter.</h3>
+            <p>iOS calls it a VPN. It is the door iOS gives an app for this job, and the filter behind it runs on your phone. <a href="#vpn">Why a VPN</a>.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Trust the certificate.</h3>
+            <p>{{name}} makes one on your phone so it can open X media and check it. <a href="#certificate">Why a certificate</a>.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Make your key.</h3>
+            <p>Write an NFC tag or print a QR code. You will need it to switch the filter off.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section band" id="key" aria-labelledby="key-title">
+      <div class="wrap">
+      <p class="label section-label">The key</p>
+      <div class="section-body split">
+        <div class="split-text">
+          <h2 id="key-title">Off takes a key. A real one.</h2>
+          <p>You at 1am can be very persuasive. So pausing the filter, turning it off or making it less strict takes a physical key: an NFC tag, or a QR code you print. Face&nbsp;ID won&rsquo;t do it. Neither will your passcode. That&rsquo;s the point.</p>
+          <p>Keep it somewhere annoying. A drawer in another room. Taped inside a book. With a friend who asks questions.</p>
+        </div>
+
+        <figure class="photo key-figure">
+          <img src="/assets/photos/ntag215-clear.jpg" width="1024" height="687" loading="lazy" alt="A see-through NFC tag photographed against black, showing the loop of wire that is its antenna and the small chip inside.">
+          <figcaption>A see-through NFC tag, an NTAG215: a loop of wire and one chip. A QR code you print works as a key too. <span class="credit">Photo: <a href="https://www.flickr.com/photos/99032591@N05/54566122378" rel="noopener">en4rab</a>, <cite>clear ntag 215</cite>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</span></figcaption>
+        </figure>
+
+        <div class="split-wide">
+          <dl class="rows" aria-label="What needs the key">
+            <div><dt>Pause for 15 minutes or 1 hour</dt><dd class="needs-key"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#glyph-key"/></svg>Needs the key</dd></div>
+            <div><dt>Turn the filter off</dt><dd class="needs-key"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#glyph-key"/></svg>Needs the key</dd></div>
+            <div><dt>Make it less strict</dt><dd class="needs-key"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#glyph-key"/></svg>Needs the key</dd></div>
+            <div><dt>Turn the filter on</dt><dd>No key</dd></div>
+            <div><dt>Resume after a pause</dt><dd>No key</dd></div>
+          </dl>
+          <p class="aside">One thing no app can lock: iOS lets anyone switch a VPN off in Settings. So {{name}} closes X, using Screen&nbsp;Time, whenever the filter isn&rsquo;t running. X opens again when the filter is back.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="source" aria-labelledby="source-title">
+      <p class="label section-label">Open source</p>
+      <div class="section-body">
+        <h2 id="source-title">Don&rsquo;t take our word for it. Read the code.</h2>
+{{#if isDraft}}        <p class="measure">{{name}} asks you to allow a VPN and trust a certificate. The source is intended to be public under the {{launch.sourceLicence}} licence before release; the repository is private today, and this review copy provides no public source link.</p>
+{{else}}        <p class="measure">{{name}} asks you to allow a VPN and trust a certificate. The public source under the {{launch.sourceLicence}} licence lets you inspect its documented boundaries and the media paths it touches.</p>
+{{/if}}
+        <p class="actions">
+{{#if isDraft}}          <span class="button button-quiet" role="link" aria-disabled="true">{{launch.sourceUrl}}</span>
+{{else}}          <a class="button button-quiet" href="{{launch.sourceUrl}}" rel="noopener">Read the source</a>
+{{/if}}        </p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="privacy" aria-labelledby="privacy-title">
+      <p class="label section-label">Privacy</p>
+      <div class="section-body">
+        <h2 id="privacy-title">We can&rsquo;t see your feed. We built it that way.</h2>
+        <p class="measure">The checking happens on your iPhone. There is no account, and no service of ours sees what you see.</p>
+        <dl class="cards">
+          <div><dt>Checked on your phone</dt><dd>Photos and videos aren&rsquo;t uploaded to be checked, and they aren&rsquo;t kept.</dd></div>
+          <div><dt>Your words stay yours</dt><dd>Posts and messages aren&rsquo;t read.</dd></div>
+          <div><dt>No account</dt><dd>There is nothing to sign up for.</dd></div>
+          <div><dt>No ads, no analytics</dt><dd>Nobody is building a profile of you.</dd></div>
+          <div><dt>A certificate just for X media</dt><dd>It&rsquo;s made on your phone, and that is all it works for.</dd></div>
+          <div><dt>Your key stays put</dt><dd>It&rsquo;s kept on your phone. No backup, no sync.</dd></div>
+        </dl>
+        <p class="aside">This website keeps to the same rule: no cookies, no analytics, nothing loaded from anyone else. <a href="/privacy/">Read the privacy page</a>.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="price" aria-labelledby="price-title">
+      <p class="label section-label">Price</p>
+      <div class="section-body">
+        <h2 id="price-title">Free. No account, no ads.</h2>
+        <div class="offer">
+          <div class="offer-cell offer-cell-lead">
+            <h3>{{name}} for iPhone</h3>
+            <p class="offer-figure">Free</p>
+            <p>No subscription and no account.</p>
+          </div>
+          <div class="offer-cell">
+            <h3>Open source</h3>
+{{#if isDraft}}            <p>The source is intended to be public under the {{launch.sourceLicence}} licence.</p>
+{{else}}            <p>The source is public under the {{launch.sourceLicence}} licence. <a href="{{launch.sourceUrl}}" rel="noopener">Read the code</a>.</p>
+{{/if}}
+            <p class="quiet">You bring your own writable NFC tag, or a printer for the QR code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="questions" aria-labelledby="questions-title">
+      <p class="label section-label">Questions</p>
+      <div class="section-body">
+        <h2 id="questions-title">Fair questions.</h2>
+        <div class="questions">
+{{#if comparison.show}}          <details>
+            <summary>Is this Brick?</summary>
+            <p>No. Brick is a separate product from Brick LLC: a device you tap your phone on to block whole apps. {{name}} isn&rsquo;t affiliated with it. The two get compared because the physical key is the same idea. <a href="#compare">Here&rsquo;s the comparison</a>.</p>
+          </details>
+{{/if}}
+          <details>
+            <summary>Does it catch everything?</summary>
+            <p>No. It&rsquo;s a small model running on a phone. It will miss some explicit media, and it will hide some that&rsquo;s harmless.</p>
+          </details>
+          <details>
+            <summary>What does it check, exactly?</summary>
+            <p>Photos, videos, video thumbnails and link-preview images in posts in the X app. It skips profile pictures, banners and emoji.</p>
+          </details>
+          <details>
+            <summary>What does it cost?</summary>
+            <p>Nothing. {{name}} is free. You&rsquo;ll need your own NFC tag, or a printer for the QR code.</p>
+          </details>
+          <details id="vpn">
+            <summary>Why does iOS call it a VPN?</summary>
+            <p>Because that&rsquo;s the door iOS gives an app for this. {{name}} uses it to pass X media through a filter that runs on your phone. It doesn&rsquo;t send your traffic to a server of ours.</p>
+          </details>
+          <details id="certificate">
+            <summary>Why does it need a certificate?</summary>
+            <p>X sends photos and videos encrypted. To check one, {{name}} has to open it, so it makes a certificate on your phone and asks you to trust it.</p>
+            <p>The certificate only works for X media, and its private key never leaves your phone.</p>
+          </details>
+          <details data-unsupported>
+            <summary>Does it work with Instagram?</summary>
+            <p>No. {{name}} works with the official X app. Instagram isn&rsquo;t supported.</p>
+          </details>
+          <details>
+            <summary>What do I need?</summary>
+            <p>An iPhone with {{launch.minimumIos}} or later, the official X app, and a writable NDEF tag or a printer for the QR code.</p>
+          </details>
+          <details>
+            <summary>What if I lose the key?</summary>
+            <p>There&rsquo;s no reset button in the app, and that&rsquo;s deliberate. You can make the key as both a tag and a printed code, so keep the second one as a spare, somewhere just as hard to reach.</p>
+          </details>
+          <details>
+            <summary>Who is it for?</summary>
+            <p>Adults who want this for themselves. It isn&rsquo;t a parental control, and it isn&rsquo;t built to watch anyone else&rsquo;s phone.</p>
+          </details>
+          <details>
+            <summary>Is {{name}} connected to X or Apple?</summary>
+            <p>No. It&rsquo;s an independent app that works alongside the official X app. Neither company makes it or endorses it.</p>
+          </details>
+          <details>
+            <summary>Is there an Android version?</summary>
+            <p>No. {{name}} is for iPhone only.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="closing-title">
+      <div class="closing">
+        <h2 id="closing-title">Keep X. Lose the ambush.</h2>
+        <p class="actions">
+{{#if launch.appStoreUrl}}          <a class="button" href="{{launch.appStoreUrl}}" rel="noopener">Get {{name}} on the App&nbsp;Store</a>
+{{else}}          <span class="button" role="link" aria-disabled="true">App&nbsp;Store link not set</span>
+{{/if}}        </p>
+        <p class="fine">Free. No account, no ads.</p>
+      </div>
+    </section>

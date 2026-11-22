@@ -1,0 +1,2 @@
+# Runtime secrets and local state live only on the PC. Never commit.
+state/

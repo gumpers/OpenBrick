@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "appliance": {"name": "still-home", "mode": "tailnet", "upstream_dns": ["1.1.1.1", "9.9.9.9"]},
+  "platforms": {
+    "x": {"hosts": ["pbs.twimg.com", "video.twimg.com"]},
+    "instagram": {"zones": ["cdninstagram.com", "fbcdn.net"]}
+  },
+  "classifier": {
+    "backends": {
+      "vit": {"url": "http://classifier:8090/v1/classify", "timeout_sec": 20},
+      "light": {"url": "http://classifier-light:8090/v1/classify", "timeout_sec": 10}
+    },
+    "order": ["vit", "light"]
+  },
+  "defaults": {
+    "platforms": ["x", "instagram"],
+    "threshold": 0.5,
+    "fail_mode": "closed",
+    "reporting": "counts",
+    "backend": null,
+    "enabled": true
+  },
+  "groups": {
+    "teens": {"threshold": 0.35, "reporting": "keys"}
+  },
+  "devices": [
+    {"id": "iphone-example", "ips": ["100.64.0.10"], "group": "teens"},
+    {"id": "mac-example", "ips": ["100.64.0.11", "192.168.1.10"], "reporting": "none"}
+  ],
+  "admin": {"ips": ["100.64.0.11"], "listen_port": 9090}
+}

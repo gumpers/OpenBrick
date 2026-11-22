@@ -1,0 +1,330 @@
+<!--
+title: {{name}}: keep X, block the explicit photos and videos
+description: {{name}} is an iPhone project in development, designed to block explicit photos and videos inside the official X app. Instagram support follows only if it is verified.
+path: /
+out: index.html
+mode: preview
+-->
+    <svg class="defs" aria-hidden="true" focusable="false">
+      <symbol id="glyph-key" viewBox="0 0 18 12">
+        <circle cx="4" cy="6" r="3.25"/>
+        <path d="M7.25 6H17M13 6v3M16 6v2.25"/>
+      </symbol>
+    </svg>
+
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="pill"><span class="dot" aria-hidden="true"></span>In development · nothing to download yet</p>
+        <h1 id="hero-title">Keep X. <span class="hl">Brick</span> the explicit stuff.</h1>
+        <p class="lede">That&rsquo;s the idea behind {{name}}: an iPhone app that blocks explicit photos and videos inside the official X app. Same account, same feed, same app, with a brick where the explicit stuff would be. The key is meant to be a writable NDEF tag, and the code is meant to be public.</p>
+{{#if comparison.show}}        <p class="lede-note">Brick locks whole apps with a {{comparison.brickPrice}} device. {{name}} is meant to be a narrower, on-device filter.</p>
+{{/if}}
+        <p class="lede-note">It isn&rsquo;t finished yet. The on-device media filter is still being built and has not yet been tested on an iPhone, so there&rsquo;s nothing to download today.</p>
+        <p class="actions">
+{{#if waitlistOpen}}          <a class="button" href="#waitlist">Join the waitlist</a>
+{{else}}          <a class="button" href="#project">Explore the project</a>
+{{/if}}
+          <a href="#how">How it will work</a>
+        </p>
+      </div>
+
+      <figure class="photo hero-photo">
+        <img src="/assets/photos/nfc-sticker-fingertip.jpg" width="768" height="1024" alt="A clear, round NFC sticker balanced on a fingertip, with its coiled antenna showing through.">
+        <figcaption>The only hardware the plan calls for: a writable NDEF tag such as NTAG213, NTAG215 or NTAG216. <span class="credit">Photo: <a href="https://www.flickr.com/photos/194441145@N04/51993791489" rel="noopener">rezaalmanda</a>, <cite>NFC Tag or Sticker from Ebay</cite>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>.</span></figcaption>
+      </figure>
+
+      <figure class="hero-scene">
+        <picture>
+          <source srcset="/assets/brand/hero-dark.svg" media="(prefers-color-scheme: dark)">
+          <img src="/assets/brand/hero-light.svg" width="1200" height="300" alt="">
+        </picture>
+      </figure>
+
+      <dl class="facts">
+        <div><dt>Status</dt><dd>In development</dd></div>
+        <div><dt>Made for</dt><dd>The official X app</dd></div>
+        <div><dt>Price</dt><dd>Free</dd></div>
+        <div><dt>Account</dt><dd>None</dd></div>
+        <div><dt>Goal</dt><dd>On-device</dd></div>
+      </dl>
+    </section>
+
+{{#if comparison.show}}    <section class="section wrap" id="compare" aria-labelledby="compare-title">
+      <p class="label section-label">{{name}} and Brick</p>
+      <div class="section-body">
+        <h2 id="compare-title">Brick sells you the brick. Here you bring your own.</h2>
+        <p class="measure">Brick had the good idea: put the off switch in a physical thing, then put the thing somewhere out of reach. {{name}} is being built around the same idea for a narrower job, and the thing is a writable NDEF tag such as NTAG213, NTAG215 or NTAG216. Brick is a product you can buy today. {{name}} isn&rsquo;t finished.</p>
+        <table class="compare" aria-labelledby="compare-title">
+          <thead>
+            <tr><th scope="col">Brick</th><th scope="col">{{name}}</th></tr>
+          </thead>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">What it does</th></tr>
+            <tr><td>Blocks whole apps you choose when you tap your phone on it.</td><td>Keeps X open and blocks the explicit photos and videos inside it.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">The physical part</th></tr>
+            <tr><td>A Brick, which you buy from them.</td><td>A writable NDEF tag such as NTAG213, NTAG215 or NTAG216, or a QR code you print at home.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">What you pay</th></tr>
+            <tr><td>{{comparison.brickPrice}} for a Brick. {{comparison.brickNightPrice}} for Brick Night.</td><td>Nothing. {{name}} is free. You bring your own writable NDEF tag.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">Phones</th></tr>
+            <tr><td>iPhone and Android.</td><td>iPhone only.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">Source</th></tr>
+            <tr><td>Not assessed here.</td><td>Not public yet. The intention is to publish it before the app is released.</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" scope="rowgroup">Pick it if</th></tr>
+            <tr><td>You want an app gone for a while.</td><td>You want X, minus the explicit media.</td></tr>
+          </tbody>
+        </table>
+        <p class="aside">Brick&rsquo;s details are from {{comparison.source}}, read on {{comparison.checkedOn}}, and may have changed since. Prices are shown in {{comparison.currency}}. {{name}} isn&rsquo;t affiliated with Brick or Brick LLC, and they don&rsquo;t endorse it.</p>
+      </div>
+    </section>
+{{/if}}
+
+    <section class="section wrap project-section" id="project" aria-labelledby="project-title">
+      <p class="label section-label">The project</p>
+      <div class="section-body">
+        <h2 id="project-title">Small, direct, and made for you.</h2>
+        <p class="measure">{{name}} is being made as a simple tool for one person and one phone. There is no account to manage, no advertising business behind it, and no feed sent to a service we run.</p>
+        <dl class="rows rows-wide project-rows">
+          <div><dt>Free</dt><dd>{{name}} is free. There is no account, no ads and no subscription.</dd></div>
+          <div><dt>Keep X</dt><dd>Designed for the official X app, not a replacement feed.</dd></div>
+          <div><dt>Clear about the work left</dt><dd>The on-device filter is unfinished and has not run on an iPhone.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how" aria-labelledby="how-title">
+      <p class="label section-label">How it works</p>
+      <div class="section-body">
+        <h2 id="how-title">Three things should happen. You&rsquo;d notice one.</h2>
+        <ol class="steps steps-punch">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>You open X like always.</h3>
+            <p>The goal is to keep using the official X app and the feed you already know. Instagram support follows only if it is verified.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Every photo and video gets a look first.</h3>
+            <p>The planned filter checks X post media on your iPhone. Performance and accuracy on a real feed are still to be measured.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>The explicit ones get bricked.</h3>
+            <p>The intended result is a brick where the flagged photo or video was, with the rest of the post left alone. Some will be missed, and some innocent beach photos will get bricked.</p>
+          </li>
+        </ol>
+        <div class="how-demo">
+          <div class="demo">
+            <figure class="figure hero-figure">
+              <svg class="drawing" viewBox="0 0 300 560" role="img" aria-labelledby="fig1-title fig1-desc">
+                <title id="fig1-title">A drawing of a phone showing a feed</title>
+                <desc id="fig1-desc">Two posts, drawn as plain shapes. The photo in the first post is shown. In the second post a small brick wall marked Bricked covers the photo. With the switch under the drawing off, the wall is gone and a blank tile labelled explicit photo is there instead.</desc>
+                <rect class="d-device" x="1" y="1" width="298" height="558" rx="40"/>
+                <rect class="d-notch" x="110" y="14" width="80" height="20" rx="10"/>
+
+                <g transform="translate(24 60)">
+                  <circle class="d-soft" cx="14" cy="14" r="14"/>
+                  <path class="d-text" d="M44 8h80M44 24h48"/>
+                  <path class="d-text" d="M4 50h244M4 66h170"/>
+                  <rect class="d-photo" y="84" width="252" height="130" rx="12"/>
+                  <circle class="d-soft" cx="196" cy="124" r="14"/>
+                  <path class="d-line" d="M14 190c36-30 72-30 104-8s80 18 120-16"/>
+                </g>
+                <path class="d-rule" d="M1 300h298"/>
+
+                <g transform="translate(24 322)">
+                  <clipPath id="tile-clip"><rect y="84" width="252" height="130" rx="12"/></clipPath>
+                  <circle class="d-soft" cx="14" cy="14" r="14"/>
+                  <path class="d-text" d="M44 8h64M44 24h40"/>
+                  <path class="d-text" d="M4 50h220M4 66h244"/>
+                  <rect class="d-under" y="84" width="252" height="130" rx="12"/>
+                  <path class="d-scribble" d="M60 132c14-18 26 18 40 0s26 18 40 0 26 18 40 0 14 0 14 0"/>
+                  <text class="d-under-label" x="126" y="174" text-anchor="middle">explicit photo</text>
+                  <g class="d-wall" clip-path="url(#tile-clip)">
+                    <rect class="d-wall-back" y="84" width="252" height="130"/>
+                    <g>
+                      <rect class="d-brick" x="0" y="172" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="85" y="172" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="170" y="172" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="0" y="128" width="40" height="42" rx="3"/>
+                      <rect class="d-brick" x="43" y="128" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="128" y="128" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="213" y="128" width="39" height="42" rx="3"/>
+                      <rect class="d-brick" x="0" y="84" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="85" y="84" width="82" height="42" rx="3"/>
+                      <rect class="d-brick" x="170" y="84" width="82" height="42" rx="3"/>
+                    </g>
+                    <rect class="d-chip" x="82" y="134" width="88" height="30" rx="15"/>
+                    <text class="d-chip-label" x="126" y="154" text-anchor="middle">Bricked</text>
+                  </g>
+                </g>
+              </svg>
+            </figure>
+            <label class="switch">
+              <input type="checkbox" role="switch" checked>
+              <span class="when-on">Filter on</span><span class="when-off">Filter off</span>
+            </label>
+            <p class="demo-note when-on">Go on, switch it off.</p>
+            <p class="demo-note when-off">Easy here. In the app, off takes your key.</p>
+            <p class="demo-note demo-caption">A concept of the intended experience, not a screenshot of a working filter.</p>
+          </div>
+          <p class="aside">The planned setup would ask you to <a href="#vpn">allow a VPN</a> and <a href="#certificate">trust a certificate</a>. Both deserve a plain explanation, and both get one under Questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="key" aria-labelledby="key-title">
+      <div class="wrap">
+      <p class="label section-label">The key</p>
+      <div class="section-body split">
+        <div class="split-text">
+          <h2 id="key-title">Off takes a key. A real one.</h2>
+          <p>You at 1am can be very persuasive. So pausing the filter, turning it off or making it less strict is built to need a physical key: an NFC tag, or a QR code you print. Face&nbsp;ID won&rsquo;t do it. Neither will your passcode. That&rsquo;s the point.</p>
+          <p>Keep it somewhere annoying. A drawer in another room. Taped inside a book. With a friend who asks questions.</p>
+        </div>
+
+        <figure class="photo key-figure">
+          <img src="/assets/photos/ntag215-clear.jpg" width="1024" height="687" loading="lazy" alt="A see-through NFC tag photographed against black, showing the loop of wire that is its antenna and the small chip inside.">
+          <figcaption>A see-through NFC tag, an NTAG215: a loop of wire and one chip. A QR code you print works as a key too. <span class="credit">Photo: <a href="https://www.flickr.com/photos/99032591@N05/54566122378" rel="noopener">en4rab</a>, <cite>clear ntag 215</cite>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</span></figcaption>
+        </figure>
+
+        <div class="split-wide">
+          <dl class="rows" aria-label="What needs the key">
+            <div><dt>Pause for 15 minutes or 1 hour</dt><dd class="needs-key"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#glyph-key"/></svg>Needs the key</dd></div>
+            <div><dt>Turn the filter off</dt><dd class="needs-key"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#glyph-key"/></svg>Needs the key</dd></div>
+            <div><dt>Make it less strict</dt><dd class="needs-key"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#glyph-key"/></svg>Needs the key</dd></div>
+            <div><dt>Stop filtering X</dt><dd class="needs-key"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#glyph-key"/></svg>Needs the key</dd></div>
+            <div><dt>Turn the filter on</dt><dd>No key</dd></div>
+            <div><dt>Resume after a pause</dt><dd>No key</dd></div>
+          </dl>
+          <p class="aside">One thing no app can lock: iOS lets anyone switch a VPN off in Settings. So {{name}} is designed to close X, using Screen&nbsp;Time, whenever the filter isn&rsquo;t running. It opens again when the filter is back.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="source" aria-labelledby="source-title">
+      <p class="label section-label">Open source</p>
+      <div class="section-body">
+        <h2 id="source-title">The code is going public.</h2>
+        <p class="measure">{{name}} would ask you to allow a VPN and trust a certificate. That&rsquo;s a lot to ask of a stranger, so the intention is to publish the source under an open-source licence before the app is released. It isn&rsquo;t public yet: the repository is still private while the filter is being finished.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="privacy" aria-labelledby="privacy-title">
+      <p class="label section-label">Privacy</p>
+      <div class="section-body">
+        <h2 id="privacy-title">Built so we can&rsquo;t see your feed.</h2>
+        <p class="measure">The on-device design keeps media checking on your iPhone, without an account or a remote classifier. This is a design goal, not a claim about a released product.</p>
+        <dl class="cards">
+          <div><dt>Photos and videos</dt><dd>Designed to be checked on your phone, not uploaded for classification.</dd></div>
+          <div><dt>Posts and messages</dt><dd>The design does not read them.</dd></div>
+          <div><dt>Account</dt><dd>None planned.</dd></div>
+          <div><dt>Analytics and ads</dt><dd>None planned.</dd></div>
+          <div><dt>The certificate</dt><dd>Designed to be made on your phone and limited to selected media domains.</dd></div>
+          <div><dt>Your key</dt><dd>Designed to stay on your phone without backup or sync.</dd></div>
+        </dl>
+        <p class="aside">This website keeps to the same rule: no cookies, no analytics, nothing loaded from anyone else. If you join the waitlist, your email address is the one thing kept, and you can delete it whenever you like. <a href="/privacy/">Read the privacy page</a>.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="questions" aria-labelledby="questions-title">
+      <p class="label section-label">Questions</p>
+      <div class="section-body">
+        <h2 id="questions-title">Fair questions.</h2>
+        <div class="questions">
+{{#if comparison.show}}          <details>
+            <summary>Is this Brick?</summary>
+            <p>No. Brick is a separate product from Brick LLC: a device you tap your phone on to block whole apps. {{name}} isn&rsquo;t affiliated with it. The two get compared because the physical key is the same idea. <a href="#compare">Here&rsquo;s the comparison</a>.</p>
+          </details>
+{{/if}}
+          <details>
+            <summary>Can I download it yet?</summary>
+{{#if waitlistOpen}}            <p>No. The on-device filter is still in development, and {{name}} isn&rsquo;t on the App&nbsp;Store. Join the waitlist to hear when there is a version to try.</p>
+{{else}}            <p>No. The on-device filter is still in development, and {{name}} isn&rsquo;t on the App&nbsp;Store. The waitlist isn&rsquo;t open yet.</p>
+{{/if}}
+          </details>
+          <details>
+            <summary>When will it be ready?</summary>
+            <p>There&rsquo;s no date. It has to pass its own tests on a real iPhone first, and then Apple has to approve it. Apple may ask for changes, or turn down part of the design. If that happens, the waitlist hears about it plainly.</p>
+          </details>
+          <details>
+            <summary>What will it cost?</summary>
+            <p>Nothing. {{name}} is free. You&rsquo;ll need your own NFC tag, or a printer for the QR code.</p>
+          </details>
+          <details>
+            <summary>Does it catch everything?</summary>
+            <p>No. It&rsquo;s a small model running on a phone. It will miss some explicit media, and it will hide some that&rsquo;s harmless. It hasn&rsquo;t been measured on real feeds on a phone yet, so there are no numbers to quote here.</p>
+          </details>
+          <details>
+            <summary>What does it check, exactly?</summary>
+            <p>The intended scope is photos, videos, video thumbnails and link-preview images in posts, while skipping profile pictures, banners and emoji. This is not yet verified on an iPhone.</p>
+          </details>
+          <details id="vpn">
+            <summary>Why does iOS call it a VPN?</summary>
+            <p>Because that&rsquo;s the door iOS gives an app for this. The planned design routes selected media through an on-device filter. The tunnel is incomplete, and its behaviour has not been verified on a real iPhone.</p>
+          </details>
+          <details id="certificate">
+            <summary>Why does it need a certificate?</summary>
+            <p>X sends photos and videos encrypted. To check one, {{name}} has to open it, so it makes a certificate on your phone and asks you to trust it.</p>
+            <p>The design limits the certificate to specific media domains and keeps its private key on the phone. Those restrictions still need to be verified on a real iPhone.</p>
+          </details>
+          <details>
+            <summary>Will it work with Instagram?</summary>
+            <p>X comes first, because there is an existing PC-based prototype. Instagram support is separate and will only be named as available after a real device test.</p>
+          </details>
+          <details>
+            <summary>What if I lose the key?</summary>
+            <p>There&rsquo;s no reset button in the app, and that&rsquo;s deliberate. You can make the key as both a tag and a printed code, so keep the second one as a spare, somewhere just as hard to reach.</p>
+          </details>
+          <details>
+            <summary>Who is it for?</summary>
+            <p>Adults who want this for themselves. It isn&rsquo;t a parental control, and it isn&rsquo;t built to watch anyone else&rsquo;s phone.</p>
+          </details>
+          <details>
+            <summary>Is {{name}} connected to X, Instagram or Apple?</summary>
+            <p>No. It&rsquo;s an independent app that works alongside the official ones. None of those companies makes it or endorses it.</p>
+          </details>
+          <details>
+            <summary>Is there an Android version?</summary>
+            <p>No. {{name}} is being built for iPhone only.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="waitlist" aria-labelledby="waitlist-title">
+      <p class="label section-label">Waitlist</p>
+      <div class="section-body">
+{{#if waitlistOpen}}        <h2 id="waitlist-title">Hear when there&rsquo;s a version to try.</h2>
+        <p class="measure">Leave an email address. You&rsquo;ll get one email to confirm it&rsquo;s yours, and after that only news about {{name}}.</p>
+{{else}}        <h2 id="waitlist-title">The waitlist isn&rsquo;t open yet.</h2>
+        <p class="measure">This form is a preview. It doesn&rsquo;t collect or send your email address.</p>
+{{/if}}
+
+        <form class="form" id="waitlist-form" method="post"{{#if waitlistOpen}} action="{{waitlistEndpoint}}/subscribe"{{/if}} data-endpoint="{{waitlistEndpoint}}" data-path="/subscribe">
+          <label class="label" for="waitlist-email">Email address</label>
+          <div class="field">
+            <input id="waitlist-email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="waitlist-status waitlist-note">
+            <button class="button" type="submit"{{#if waitlistOpen}}{{else}} disabled data-needs-script{{/if}}>Join the waitlist</button>
+          </div>
+          <p class="trap" aria-hidden="true">
+            <label for="waitlist-company">Leave this one empty</label>
+            <input id="waitlist-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </p>
+          <p class="form-status" id="waitlist-status" role="status"></p>
+          <p class="form-note quiet" id="waitlist-note">Your address is used for news about {{name}} and nothing else. Every email has a link that deletes it. <a href="/privacy/">How the waitlist handles it</a>.</p>
+{{#if waitlistOpen}}{{else}}          <p class="form-note quiet">This is a preview build. The form isn&rsquo;t connected, so nothing you type is sent or kept.</p>
+          <noscript><p class="form-note quiet">The preview form needs JavaScript to respond.</p></noscript>
+{{/if}}        </form>
+      </div>
+    </section>

@@ -1,0 +1,128 @@
+<!--
+title: Support · {{name}}
+description: How to reach a person, how to set {{name}} up, what to do if you lose your key, and how to turn the filter off.
+path: /support/
+out: support/index.html
+needs: appPages
+mode: launch
+-->
+    <section class="page-head wrap" aria-labelledby="support-page-title">
+      <p class="label">Support</p>
+      <h1 id="support-page-title">Help with the filter and the key.</h1>
+      <p class="lede">Write to <a href="mailto:{{app.supportEmail}}">{{app.supportEmail}}</a>. A person reads it.</p>
+    </section>
+
+    <section class="section wrap" id="setup" aria-labelledby="setup-title">
+      <p class="label section-label">Setting up</p>
+      <div class="section-body">
+        <h2 id="setup-title">Three steps, in the app.</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Allow the filter.</h3>
+            <p>iOS asks to add a VPN configuration. The filter behind it runs on your phone.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Trust the certificate.</h3>
+            <p>{{name}} makes one on your phone and walks you through trusting it in Settings.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Make your key.</h3>
+            <p>Write an NFC tag, print the QR code, or both. Then put it somewhere that takes effort to reach.</p>
+          </li>
+        </ol>
+        <p class="aside">If a step doesn&rsquo;t match what you see, write to us and say which iPhone and which version of iOS you have.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="turn-off" aria-labelledby="turn-off-title">
+      <p class="label section-label">Turning the filter off</p>
+      <div class="section-body">
+        <h2 id="turn-off-title">It takes your key, and nothing else.</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Go and get your key.</h3>
+            <p>The NFC tag or the printed QR code you made in {{name}}. Either one works.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Open {{name}} and choose to pause or turn off.</h3>
+            <p>Tap Cancel if you change your mind. The filter stays on.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Tap the tag or scan the code.</h3>
+            <p>Hold the tag to the top of your iPhone, or point the camera at the QR code.</p>
+          </li>
+        </ol>
+        <p class="aside">To remove {{name}} completely, turn the filter off, delete the app, then remove its VPN configuration and its certificate in Settings.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="lost-key" aria-labelledby="lost-key-title">
+      <p class="label section-label">If you lose your key</p>
+      <div class="section-body prose">
+        <h2 id="lost-key-title">There&rsquo;s always a way out, and it&rsquo;s in Settings.</h2>
+        <p>Open the iPhone&rsquo;s own Settings app, then Screen&nbsp;Time, and turn off {{name}}&rsquo;s access. Then open {{name}} and make a new key.</p>
+        <p>{{name}} can&rsquo;t remake a lost key, and neither can we. Each phone makes its own, and there&rsquo;s no master key.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="questions" aria-labelledby="questions-title">
+      <p class="label section-label">Questions</p>
+      <div class="section-body">
+        <h2 id="questions-title">The ones people ask first.</h2>
+        <div class="questions">
+          <details>
+            <summary>It hid something harmless.</summary>
+            <p>That happens. The filter is a small model running on a phone, and it errs on the side of hiding. You can pause it with your key.</p>
+          </details>
+          <details>
+            <summary>It missed something.</summary>
+            <p>That happens too. No filter catches everything. If it keeps missing the same kind of thing, write to us and describe it. Please don&rsquo;t send the media itself.</p>
+          </details>
+          <details>
+            <summary>X won&rsquo;t open.</summary>
+            <p>{{name}} closes X while the filter isn&rsquo;t running. Open {{name}}, read the first line, and turn the filter back on.</p>
+          </details>
+          <details data-unsupported>
+            <summary>Does it work with Instagram?</summary>
+            <p>No. {{name}} works with the official X app. Instagram isn&rsquo;t supported.</p>
+          </details>
+          <details>
+            <summary>What can be a key?</summary>
+            <p>An NFC tag, a QR code you print, or both. You make it in {{name}}, and it only works with the phone that made it.</p>
+          </details>
+          <details>
+            <summary>Does a photo of the QR code work?</summary>
+            <p>Yes. A photo or a screenshot of the code is a key. If you keep one on your phone, the way out is only as far away as your camera roll.</p>
+          </details>
+          <details>
+            <summary>I have a new iPhone. Does my key still work?</summary>
+            <p>No. The key&rsquo;s code is kept in the Keychain of the phone that made it. Make a new key on the new phone.</p>
+          </details>
+          <details>
+            <summary>Does {{name}} cost anything?</summary>
+            <p>No. {{name}} is free. You&rsquo;ll need your own NFC tag, or a printer for the QR code. For anything else, write to us.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="needs" aria-labelledby="needs-title">
+      <p class="label section-label">What you need</p>
+      <div class="section-body prose">
+        <h2 id="needs-title">An iPhone, the X app, and something to make a key from.</h2>
+        <dl class="rows rows-wide">
+          <div><dt>iPhone</dt><dd>With {{launch.minimumIos}} or later.</dd></div>
+          <div><dt>The official X app</dt><dd>Installed from the App&nbsp;Store.</dd></div>
+          <div><dt>A key</dt><dd>A writable NFC tag such as NTAG213, NTAG215 or NTAG216, or a printer for the QR code.</dd></div>
+          <div><dt>An account</dt><dd>None. There&rsquo;s nothing to sign in to.</dd></div>
+        </dl>
+        <p>The <a href="/privacy/app/">app privacy policy</a> says what stays on your phone.</p>
+        <p>{{name}} is made by {{privacy.operator}}.</p>
+      </div>
+    </section>

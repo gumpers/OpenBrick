@@ -1,0 +1,5 @@
+# Build context for Server/PIRHosting/Dockerfile: only the vendored service and the published dataset.
+**
+!Vendor/ApplePIR/**
+Vendor/ApplePIR/.build
+!Server/PIRHosting/build/dataset/**

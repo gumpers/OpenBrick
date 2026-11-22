@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>openbrick · redesign mockups</title>
+<style>
+:root{--bg:#FBFAF7;--card:#FFFFFF;--ink:#16161B;--ink2:#4A4852;--line:#E6E2DA;--brick:#B0432A}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1117;--card:#191C25;--ink:#F3F1EC;--ink2:#B7B4BF;--line:#262A34;--brick:#F0896B}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,sans-serif;padding:48px 24px}
+main{max-width:860px;margin:0 auto}
+h1{font:600 34px/1.1 ui-rounded,-apple-system,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 10px}
+p{color:var(--ink2);font-size:17px;line-height:1.5;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:28px 0}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;color:inherit;text-decoration:none}
+a.card b{display:block;font:600 22px ui-rounded,-apple-system,system-ui,sans-serif;margin-bottom:6px}
+a.card span{color:var(--brick);font-weight:500}
+ul{color:var(--ink2);line-height:1.6;padding-left:20px}
+</style></head>
+<body><main>
+<h1>openbrick · redesign mockups</h1>
+<p>both are inspired by the friendly, airy, lowercase feel the maintainer liked. Neither copies its name, art, fonts or palette. both share one voice, one information architecture, the same four-step onboarding in Apple's order (Screen Time → apps → key), the same key-gate rules and the same status colours. they differ in layout, type and how much colour they use.</p>
+<div class="grid">
+<a class="card" href="brand-round2.html"><b>brand round 2 · the brick wall (pick a direction)</b><p>the drawing system (mark, wordmark, the wall by day, dusk and night, a gap, the key) and three directions for the app icon, the X profile and header, the Open Graph card and the website hero. recommended: A, open sky.</p><span>open the brand board →</span></a>
+<a class="card" href="ia-2.html"><b>IA round 2 · simpler settings (proposed)</b><p>low-fi structure for W5: one settings level below home, three labelled groups and a closed advanced group, one door per thing. home, settings, strict hours, your key and tighten now.</p><span>open IA round 2 →</span></a>
+<a class="card" href="variant-a2.html"><b>A2 · open sky, second round (current)</b><p>the maintainer chose A. this round cuts the words by about two thirds, gives each state its own sky, and draws every screen in the new layout, with the key screens in light and dark and motion notes.</p><span>open A2 →</span></a>
+<a class="card" href="variant-a.html"><b>A · open sky (chosen)</b><p>calm and scene-led. a white page with a small illustrated sky over a brick wall. the scene carries the state: daylight when locked, a brick missing when a step is left, night with a sleeping pixel moon during strict hours. rounded type, soft wash cards, ink-black pill buttons.</p><span>open variant A →</span></a>
+<a class="card" href="variant-b.html"><b>B · brick stack (not taken)</b><p>tactile and warm. the home is a stack of rounded pastel tiles laid like bricks, one colour per feature, with the key tile biggest and a pixel keyring on it. brick-red pill buttons, bold tight headings, mono figures.</p><span>open variant B →</span></a>
+</div>
+<p>each file is self-contained, at 390 pt phone width, with a light/dark switch. Screens in both:</p>
+<ul><li>onboarding: welcome, why you're here, allow Screen Time, pick what to lock, make your key, done</li>
+<li>home: protected, a step needed, during strict hours</li>
+<li>tighten now, strict hours</li><li>your key, tap your key</li><li>protection check</li><li>the shield (within Apple's limits)</li><li>settings</li></ul>
+<p>the reasoning is in <code>docs/design/DIRECTION.md</code>.</p>
+</main></body></html>

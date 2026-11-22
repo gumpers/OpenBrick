@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="{{csp}}">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151310" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+{{#if page.indexable}}  <link rel="canonical" href="{{page.url}}">
+  <meta property="og:url" content="{{page.url}}">
+{{else}}  <meta name="robots" content="noindex">
+{{/if}}  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{name}}">
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:image" content="{{siteUrl}}/assets/{{#if isLaunch}}og-launch.png{{else}}og.png{{/if}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{name}}. Keep X. Brick the explicit stuff.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+{{#if isDraft}}  <aside class="draft-banner" aria-label="Launch draft notice"><strong>Launch draft for review. Not published.</strong> Nothing on this page is true yet. Items in [brackets] are undecided.</aside>
+{{/if}}
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="wordmark" href="/"{{#if page.isHome}} aria-current="page"{{/if}}>
+        <svg class="mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <rect class="mark-ground" width="24" height="24" rx="6"/>
+          <path class="mark-line" d="M0 12h24M12 0v12M6 12v12M18 12v12"/>
+        </svg>
+        <span>{{name}}</span>
+      </a>
+      <nav class="nav" aria-label="Site">
+        <a class="nav-extra" href="/#how">How it works</a>
+        <a class="nav-extra" href="/#key">The key</a>
+{{#if comparison.show}}        <a class="nav-extra" href="/#compare">Compared with Brick</a>
+{{/if}}
+        <a class="nav-extra" href="/#privacy">Privacy</a>
+{{#if isLaunch}}        <a class="nav-extra" href="/#price">Price</a>
+{{/if}}        <a class="nav-extra" href="/#questions">Questions</a>
+{{#if isLaunch}}        <a class="nav-action" href="/#get">Get the app</a>
+{{else}}{{#if waitlistOpen}}        <a class="nav-action" href="/#waitlist">Join the waitlist</a>
+{{else}}        <a class="nav-action" href="/#project">The project</a>
+{{/if}}{{/if}}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{{content}}
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap colophon-grid">
+      <div>
+        <p class="colophon-name">{{name}}</p>
+        {{#if isLaunch}}<p class="quiet">For iPhone. Works with the official X app.</p>{{else}}<p class="quiet">An iPhone project. In development.</p>{{/if}}
+      </div>
+      <ul class="colophon-links">
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#key">The key</a></li>
+{{#if comparison.show}}        <li><a href="/#compare">Compared with Brick</a></li>
+{{/if}}
+        <li><a href="/#questions">Questions</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+{{#if appPages}}        <li><a href="/privacy/app/">App privacy policy</a></li>
+        <li><a href="/support/">Support</a></li>
+{{/if}}{{#if isLaunch}}{{else}}{{#if waitlistOpen}}        <li><a href="/#waitlist">Join the waitlist</a></li>
+{{else}}        <li><a href="/#waitlist">Waitlist status</a></li>
+{{/if}}{{/if}}
+{{#if privacy.contactEmail}}        <li><a href="mailto:{{privacy.contactEmail}}">{{privacy.contactEmail}}</a></li>
+{{/if}}      </ul>
+      <div class="colophon-notes quiet">
+        <p>This site sets no cookies, runs no analytics and loads nothing from anyone else.</p>
+{{#if isLaunch}}        <p>{{name}} is an independent app. It isn&rsquo;t affiliated with, endorsed by or sponsored by X Corp., Apple or Brick LLC. X, iPhone, App&nbsp;Store, Face&nbsp;ID, Screen&nbsp;Time and Brick are names and trademarks of their owners.</p>
+{{else}}        <p>{{name}} is an independent app. It isn&rsquo;t affiliated with, endorsed by or sponsored by X Corp., Instagram, Meta, Apple or Brick LLC. X, Instagram, iPhone, Face&nbsp;ID, Screen&nbsp;Time and Brick are names and trademarks of their owners.</p>
+{{/if}}
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[Unit]
+Description=Stop GPU eval containers whose gpu_guard.py has gone quiet (fail-safe for the live classifier)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/share/still/gpu_guard.py reap

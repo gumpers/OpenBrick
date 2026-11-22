@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>openbrick IA round 2</title>
+<style>
+:root{--canvas:#FFFFFF;--wash:#F5F3EE;--wash2:#EFECE5;--hairline:#E6E2DA;--ink:#16161B;--ink2:#4A4852;--ink3:#6A6772;--pill:#EEECE6;--brick:#B0432A;--att:#8A5608;--off:#B12A1F;--sheet:#FFFFFF;--page:#F2F0EA;--sky:#DCE9FF;--meadow:#D6F0DD;--night:#1C2542;--gold:#FFE1CF;
+--round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;--text:-apple-system,"SF Pro Text",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--canvas:#0F1117;--wash:#191C25;--wash2:#20242E;--hairline:#262A34;--ink:#F3F1EC;--ink2:#B7B4BF;--ink3:#8E8B97;--pill:#242833;--brick:#F0896B;--att:#F2B65A;--off:#FF8A80;--sheet:#191C25;--page:#08090C;--sky:#1C2542;--meadow:#1F3A2E;--night:#111932;--gold:#3D2A22}}
+:root[data-theme="dark"]{--canvas:#0F1117;--wash:#191C25;--wash2:#20242E;--hairline:#262A34;--ink:#F3F1EC;--ink2:#B7B4BF;--ink3:#8E8B97;--pill:#242833;--brick:#F0896B;--att:#F2B65A;--off:#FF8A80;--sheet:#191C25;--page:#08090C;--sky:#1C2542;--meadow:#1F3A2E;--night:#111932;--gold:#3D2A22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 var(--text)}
+header{max-width:1200px;margin:0 auto;padding:24px 16px 8px}
+header h1{font:600 26px/1.2 var(--round);margin:0 0 6px}
+header p{margin:0 0 6px;color:var(--ink2);max-width:760px}
+.toggle{font:500 14px var(--text);border:0;background:var(--pill);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.grid{max-width:1200px;margin:0 auto;padding:16px;display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+figure{margin:0;width:min(390px,100%)}
+figcaption{font-size:13px;color:var(--ink2);padding:10px 4px 0}
+figcaption b{color:var(--ink)}
+.phone{background:var(--canvas);border-radius:44px;border:1px solid var(--hairline);min-height:780px;padding:58px 20px 28px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.phone.sheetbg{background:var(--page)}
+.bar{display:flex;align-items:center;gap:8px;min-height:44px}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--brick)}
+.word{font:600 19px var(--round)}
+.icon{margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--pill);display:grid;place-items:center;font-size:18px}
+.back{width:44px;height:44px;border-radius:50%;background:var(--pill);display:grid;place-items:center}
+.navtitle{flex:1;text-align:center;font:600 17px var(--text);margin-right:44px}
+.navtitle.withinfo{margin-right:0}
+.scene{height:170px;border-radius:26px;background:var(--sky);border-bottom:44px solid var(--meadow);position:relative}
+.scene.night{background:var(--night)}
+.scene.small{height:110px}
+.scene::after{content:"brick wall (W4 art)";position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font:500 12px var(--text);color:var(--ink3);border:1px dashed var(--ink3);border-radius:8px;padding:6px 10px;background:var(--canvas)}
+.chip{align-self:flex-start;font:500 13px var(--round);background:var(--wash);border-radius:999px;padding:4px 10px;display:flex;gap:6px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--ink);display:inline-block}
+h2{font:600 34px/1.1 var(--round);letter-spacing:-.02em;margin:2px 0 0}
+.lede{color:var(--ink2);font-size:17px;margin:0}
+.primary{background:var(--ink);color:var(--canvas);border-radius:999px;min-height:54px;display:grid;place-items:center;font:600 17px var(--text)}
+.secondary{background:var(--pill);color:var(--ink);border-radius:999px;min-height:50px;display:grid;place-items:center;font:500 16px var(--text)}
+.link{color:var(--ink2);font:500 15px var(--text);min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+.card{background:var(--wash);border-radius:18px}
+.row{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px;border-top:1px solid var(--hairline)}
+.card .row:first-child{border-top:0}
+.badge{width:32px;height:32px;border-radius:9px;background:var(--wash2);flex:none}
+.row .l{flex:1}
+.row .v{color:var(--ink3)}
+.row .v.att{color:var(--att);font-weight:600}
+.chev::after{content:"›";color:var(--ink3);font-size:20px;margin-left:2px}
+.key::before{content:"🔑";font-size:13px;filter:grayscale(1);opacity:.7}
+.switch{width:50px;height:30px;border-radius:999px;background:var(--ink);position:relative;flex:none}
+.switch::after{content:"";position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--canvas)}
+.switch.offsw{background:var(--hairline)}
+.switch.offsw::after{left:3px;right:auto}
+.label{font:500 13px var(--round);color:var(--ink3);margin:8px 4px -4px}
+.foot{font-size:13px;color:var(--ink3);margin:-4px 4px 0}
+.future{border:1.5px dashed var(--ink3);border-radius:14px;color:var(--ink3);font-size:13px;padding:8px 12px}
+.choice{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-radius:14px;background:var(--wash)}
+.choice i{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink3);flex:none}
+.choice.sel{outline:2px solid var(--ink);background:var(--wash2)}
+.choice.sel i{border:7px solid var(--ink)}
+.choice .v{margin-left:auto;color:var(--ink3);font-size:13px}
+.chips{display:flex;gap:8px}
+.chips span{flex:1;min-height:44px;display:grid;place-items:center;background:var(--pill);border-radius:999px;font-weight:500}
+.chips span.sel{background:var(--ink);color:var(--canvas)}
+.sheet{margin-top:auto;background:var(--sheet);border-radius:28px;padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--hairline)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--hairline);align-self:center}
+.dim{opacity:.35;pointer-events:none}
+.spacer{flex:1}
+.tree{max-width:1200px;margin:0 auto;padding:0 16px 32px}
+.tree pre{background:var(--wash);border-radius:18px;padding:16px;overflow-x:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+</style></head>
+<body>
+<header>
+<h1>openbrick, simpler settings (IA round 2)</h1>
+<p>Low-fi mockups for <code>docs/design/IA-2.md</code>. They show structure and words, not art: the dashed box is where W4's brick drawing goes. One settings level below home, one door per thing, one primary per screen, rare things under <b>advanced</b>.</p>
+<p>Word counts are the visible words in each frame.</p>
+<button class="toggle" id="theme" type="button">switch light / dark</button>
+</header>
+
+<div class="grid">
+
+<figure>
+<div class="phone">
+ <div class="bar"><span class="mark"></span><span class="word">openbrick</span><span class="icon" aria-label="settings">⚙︎</span></div>
+ <div class="scene"></div>
+ <span class="chip"><i></i>locked</span>
+ <h2>all locked.</h2>
+ <div class="primary">tighten now</div>
+ <div class="link"><span>loosen for a while</span><span class="key"></span></div>
+ <div class="card">
+  <div class="row"><span class="badge"></span><span class="l">strict hours</span><span class="v">10 pm–6 am</span><span class="chev"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">your key</span><span class="v">tag + spare</span><span class="chev"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">protection check</span><span class="v att">7 of 9</span><span class="chev"></span></div>
+ </div>
+</div>
+<figcaption><b>home · locked</b> (24 words; was 19). Row labels now match settings. W2's timed loosen is a quiet key link; when it shows is W2's call.</figcaption>
+</figure>
+
+<figure>
+<div class="phone">
+ <div class="bar"><span class="back">‹</span><span class="navtitle">settings</span></div>
+ <div class="label">protection</div>
+ <div class="card">
+  <div class="row"><span class="badge"></span><span class="l">what's locked</span><span class="v">3 apps, 1 category</span><span class="key"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">adult websites</span><span class="key"></span><span class="switch"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">strict hours</span><span class="v">10 pm–6 am</span><span class="chev"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">your key</span><span class="v">tag + spare</span><span class="chev"></span></div>
+ </div>
+ <div class="foot">turn off with your key to change.</div>
+ <div class="future">W2 · modes › (sits between strict hours and your key when it ships)</div>
+ <div class="label">you</div>
+ <div class="card">
+  <div class="row"><span class="badge"></span><span class="l">your reason</span><span class="v">written</span><span class="chev"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">look back</span><span class="v">last 7 days</span><span class="chev"></span></div>
+ </div>
+ <div class="future">W3 · lock screen › (widget, live activity, notes)</div>
+ <div class="label">more</div>
+ <div class="card">
+  <div class="row"><span class="badge"></span><span class="l">protection check</span><span class="v att">7 of 9</span><span class="chev"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">about</span><span class="v">0.2.0</span><span class="chev"></span></div>
+  <div class="row"><span class="l">advanced</span><span class="chev"></span></div>
+ </div>
+ <div class="link"><span>turn off protection</span><span class="key"></span></div>
+</div>
+<figcaption><b>settings · locked</b> (≈45 words while locked, including the one footer line that shows only when it applies; was 33 on this page plus 23 on the protection page). Three labelled groups, 8 rows, <b>advanced</b> closed. No page goes deeper than this one.</figcaption>
+</figure>
+
+<figure>
+<div class="phone">
+ <div class="bar"><span class="back">‹</span><span class="navtitle">settings</span></div>
+ <div class="dim">
+ <div class="label">more</div>
+ <div class="card">
+  <div class="row"><span class="badge"></span><span class="l">protection check</span><span class="v att">7 of 9</span><span class="chev"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">about</span><span class="v">0.2.0</span><span class="chev"></span></div>
+ </div>
+ </div>
+ <div class="card">
+  <div class="row"><span class="l">advanced</span><span class="v">⌄</span></div>
+  <div class="row"><span class="badge"></span><span class="l">Screen Time passcode</span><span class="v">made</span><span class="chev"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">X and Instagram</span><span class="v">in testing</span><span class="chev"></span></div>
+  <div class="row"><span class="badge"></span><span class="l">delete an app</span><span class="key"></span><span class="chev"></span></div>
+ </div>
+ <div class="future">W2 · rare bypass-resistance options go here (cool-down, block installs while strict)</div>
+ <div class="link"><span>turn off protection</span><span class="key"></span></div>
+ <div class="spacer"></div>
+ <div class="future">Debug builds only: developer · advanced and spikes › (old lock-down, old media settings, diagnostics)</div>
+</div>
+<figcaption><b>settings · advanced open</b> (scrolled). The Screen Time passcode and the media gate move out of the 518-word lock-down page into two small pages. "delete an app" shows while locked, tightened or strict hours are set. The lock-down page itself becomes Debug only, once each thing only it has is moved.</figcaption>
+</figure>
+
+<figure>
+<div class="phone">
+ <div class="bar"><span class="back">‹</span><span class="navtitle withinfo">strict hours</span><span class="icon" aria-label="more about strict hours">ⓘ</span></div>
+ <div class="scene night small"></div>
+ <div class="card">
+  <div class="row"><span class="l">from</span><span class="v">10:00 pm</span></div>
+  <div class="row"><span class="l">to</span><span class="v">6:00 am</span></div>
+ </div>
+ <div class="label">what waits</div>
+ <div class="choice sel"><i></i>X and Instagram</div>
+ <div class="choice"><i></i>browsers</div>
+ <div class="choice"><i></i>all but essentials<span class="v">phone stays</span></div>
+ <div class="choice"><i></i>calls only<span class="v">phone stays</span></div>
+ <div class="spacer"></div>
+ <div class="primary">turn on strict hours</div>
+ <div class="link">every day · free</div>
+ <div class="card"><div class="row"><span class="l">more</span><span class="v">other browsers, apps left open</span><span class="chev"></span></div></div>
+</div>
+<figcaption><b>strict hours · new</b> (33 words; was 113). The three paragraphs move behind ⓘ. "other browsers" and "apps left open" sit in a closed <b>more</b> group. Once saved: <b>save</b> (key glyph when it loosens) and a quiet <b>remove strict hours 🔑</b>. "calls only" fills the form as now.</figcaption>
+</figure>
+
+<figure>
+<div class="phone sheetbg">
+ <div class="dim">
+ <div class="bar"><span class="back">‹</span><span class="navtitle withinfo">strict hours</span><span class="icon">ⓘ</span></div>
+ </div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <h2 style="font-size:24px">about strict hours.</h2>
+  <p class="lede" style="font-size:15px">adding hours, or making them longer or stricter, is free. moving, shortening, weakening or removing them needs your key.</p>
+  <p class="lede" style="font-size:15px">while set, apps can't be deleted without your key and the time stays automatic.</p>
+  <p class="lede" style="font-size:15px">iOS always keeps Phone and emergency calls.</p>
+  <div class="primary">done</div>
+ </div>
+</div>
+<figcaption><b>strict hours · ⓘ sheet</b> (≈45 words, read once). Progressive disclosure: the rules are one tap away and never in the way. The key-gate sentence is kept word for word.</figcaption>
+</figure>
+
+<figure>
+<div class="phone">
+ <div class="bar"><span class="back">‹</span><span class="navtitle">your key</span></div>
+ <div class="scene small" style="background:var(--gold)"></div>
+ <h2>your key.</h2>
+ <p class="lede">only your key loosens protection.</p>
+ <div class="card">
+  <div class="row"><span class="badge"></span><span class="l">main key</span><span class="v">NFC tag</span></div>
+  <div class="row"><span class="badge"></span><span class="l">spare</span><span class="v">printed QR</span></div>
+  <div class="row"><span class="badge"></span><span class="l">lost key plan</span><span class="v">off</span><span class="chev"></span></div>
+ </div>
+ <div class="future">W1 · photo key appears as a key kind ("photo") here and in "make a key"</div>
+ <div class="spacer"></div>
+ <div class="secondary">manage keys <span class="key"></span></div>
+</div>
+<figcaption><b>your key · with spare</b> (22 words; was 34). The lost key plan is a sheet, not a page. Make a new key, remove the spare and "use the spare as the main key" are in one key-gated sheet, each with its confirmation.</figcaption>
+</figure>
+
+<figure>
+<div class="phone sheetbg">
+ <div class="dim">
+  <div class="bar"><span class="mark"></span><span class="word">openbrick</span></div>
+  <div class="scene"></div>
+ </div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <h2 style="font-size:24px">tighten now</h2>
+  <span class="chip">free</span>
+  <div class="choice sel"><i></i>X and Instagram</div>
+  <div class="choice"><i></i>browsers</div>
+  <div class="choice"><i></i>all but essentials<span class="v">phone stays</span></div>
+  <div class="choice"><i></i>calls only<span class="v">phone stays</span></div>
+  <div class="chips"><span class="sel">1 h</span><span>4 h</span><span>till 6 am</span></div>
+  <div class="primary">tighten</div>
+  <div class="link">ending early needs your key.</div>
+ </div>
+</div>
+<figcaption><b>tighten now · sheet</b> (≈30 words, unchanged). It's the model for every settings page: choices, one action and one line on cost. W2's "loosen for a while" sheet uses the same shape.</figcaption>
+</figure>
+
+</div>
+
+<section class="tree">
+<pre>home
+├─ [sheet] tighten now                 free
+├─ [sheet] loosen for a while 🔑        W2 decides when it shows
+├─ strict hours › · your key › · protection check ›   (same pages as settings)
+└─ settings ›
+   protection   what's locked (picker) · adult websites (switch) · strict hours › · ┄ modes › (W2) · your key ›
+   you          your reason (sheet) · look back › · ┄ lock screen › (W3)
+   more         protection check › · about › · ▸ advanced
+                  advanced: Screen Time passcode › · X and Instagram › · delete an app 🔑
+   turn off protection 🔑
+   [Debug] developer ›</pre>
+</section>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  try{var saved=localStorage.getItem('ia2-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next=dark?'light':'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('ia2-theme',next);}catch(e){}
+  });
+})();
+</script>
+</body></html>

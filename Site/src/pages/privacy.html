@@ -1,0 +1,91 @@
+<!--
+title: Privacy · {{name}}
+description: What this website keeps about you, how to delete it, and how the {{name}} app keeps everything on your phone.
+path: /privacy/
+out: privacy/index.html
+-->
+    <section class="page-head wrap" aria-labelledby="privacy-page-title">
+      <p class="label">Privacy</p>
+      <h1 id="privacy-page-title">What&rsquo;s kept, and what isn&rsquo;t.</h1>
+{{#if isLaunch}}      <p class="lede">This website keeps nothing about you{{#if waitlistOpen}} unless you joined the waitlist. Then it keeps your email address, and you can delete it at any time{{/if}}. The app keeps everything on your phone.</p>
+{{else}}      <p class="lede">This website keeps nothing about you unless you join the waitlist. Then it keeps your email address, and you can delete it at any time. The app is designed to keep everything on your phone.</p>
+{{/if}}
+      <p class="quiet mono">Last updated {{privacy.lastUpdated}}</p>
+    </section>
+
+    <section class="section wrap" id="website" aria-labelledby="website-title">
+      <p class="label section-label">This website</p>
+      <div class="section-body prose">
+        <h2 id="website-title">No cookies, no analytics, nothing from anyone else.</h2>
+        <p>The pages are plain files. They set no cookies, run no analytics and load no fonts, scripts or images from other companies. Your browser is told not to pass this site&rsquo;s address on when you follow a link out.</p>
+        <p>{{#if privacy.siteHost}}{{privacy.siteHost}}, which hosts the site,{{else}}The company that hosts the site{{/if}} receives what any web server needs to deliver a page: your IP address, the page you asked for and your browser type. That is the host&rsquo;s own delivery record. {{name}} adds nothing to it and doesn&rsquo;t use it to follow anyone.</p>
+      </div>
+    </section>
+
+{{#if waitlistSection}}    <section class="section wrap" id="waitlist" aria-labelledby="waitlist-title">
+      <p class="label section-label">The waitlist</p>
+      <div class="section-body prose">
+        <h2 id="waitlist-title">One email address, kept until you delete it.</h2>
+{{#if waitlistOpen}}{{else}}        <p class="notice"><span class="dot" aria-hidden="true"></span>The waitlist isn&rsquo;t open yet, and on this preview build the form sends nothing. This is how it will work once it opens.</p>
+{{/if}}        <dl class="rows rows-wide">
+          <div><dt>What&rsquo;s kept</dt><dd>Your email address and 3 times: when you joined, when the confirmation email was sent, and when you confirmed.</dd></div>
+          <div><dt>What isn&rsquo;t</dt><dd>Your name, your IP address, your browser or anything about your device.</dd></div>
+          <div><dt>What it&rsquo;s for</dt><dd>Telling you when there&rsquo;s a version of {{name}} to try, and when it&rsquo;s released.</dd></div>
+          <div><dt>Who sees it</dt><dd>{{#if privacyNamed}}{{privacy.operator}}, {{privacy.waitlistHost}} (which stores the list) and {{privacy.emailProvider}} (which delivers the emails).{{else}}The person who makes {{name}}, the company that stores the list and the company that delivers the emails. All 3 will be named here before the waitlist opens.{{/if}}</dd></div>
+          <div><dt>How long</dt><dd>Until you delete it, or until the list isn&rsquo;t needed any more. Then all of it is deleted.</dd></div>
+        </dl>
+        <p>Joining is your choice, and that consent is the only reason the address is held. It isn&rsquo;t sold, shared, matched against anything or used for advertising.</p>
+        <p>After you join, one email asks you to confirm the address is yours. If you don&rsquo;t confirm within 7 days, the address is deleted automatically and no more email is sent to it.</p>
+        <p>Your IP address is used for about a minute, in memory, to stop one computer adding hundreds of addresses. It&rsquo;s never written to the list or to a log.</p>
+
+        <h3 id="delete">Deleting your address</h3>
+        <p>Every email from the waitlist has a link that deletes your address. Or enter it here. It&rsquo;s deleted straight away, and no copy is kept.</p>
+
+        <form class="form" id="delete-form" method="post"{{#if waitlistOpen}} action="{{waitlistEndpoint}}/delete-by-email"{{/if}} data-endpoint="{{waitlistEndpoint}}" data-path="/delete-by-email">
+          <label class="label" for="delete-email">Email address to delete</label>
+          <div class="field">
+            <input id="delete-email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="delete-status">
+            <button class="button" type="submit"{{#if waitlistOpen}}{{else}} disabled data-needs-script{{/if}}>Delete it</button>
+          </div>
+          <p class="trap" aria-hidden="true">
+            <label for="delete-company">Leave this one empty</label>
+            <input id="delete-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </p>
+          <p class="form-status" id="delete-status" role="status"></p>
+{{#if waitlistOpen}}{{else}}          <p class="form-note quiet">This is a preview build. The form isn&rsquo;t connected, so nothing you type is sent or kept.</p>
+          <noscript><p class="form-note quiet">The preview form needs JavaScript to respond.</p></noscript>
+{{/if}}        </form>
+      </div>
+    </section>
+
+{{/if}}    <section class="section wrap" id="app" aria-labelledby="app-title">
+      <p class="label section-label">The app</p>
+      <div class="section-body prose">
+        <h2 id="app-title">Everything stays on your phone.</h2>
+{{#if isLaunch}}        <p>{{name}} checks photos and videos from X on your phone. They aren&rsquo;t sent to us, and {{name}} doesn&rsquo;t keep them. It remembers its answer for each one by a fingerprint, not the image.</p>
+        <p>It counts what it hid today and keeps a short log of when protection was switched on, paused or switched off. Both stay on your phone.</p>
+        <p>The certificate is made on your phone and never leaves it. It only works for X media. Your key is stored in your phone&rsquo;s Keychain. It isn&rsquo;t backed up or synced.</p>
+        <p>There are no accounts, no analytics and no advertising in the app. If you&rsquo;ve chosen in iOS to share diagnostics with app developers, Apple passes on crash reports. They hold technical details about the crash, not your photos or your feed.</p>
+{{#if appPages}}        <p>The app has <a href="/privacy/app/">its own privacy policy</a>, which says the same in full.</p>
+{{/if}}{{else}}{{#if appPages}}        <p class="notice"><span class="dot" aria-hidden="true"></span>Version {{app.policyVersion}} of the app locks apps and filters nothing. It has <a href="/privacy/app/">its own privacy policy</a>. What follows describes the media filter, which is still in development.</p>
+{{else}}        <p class="notice"><span class="dot" aria-hidden="true"></span>{{name}} is still in development. This describes how it&rsquo;s designed to work. The page will be updated before the app is released.</p>
+{{/if}}        <p>{{name}} checks photos and videos on your phone. They aren&rsquo;t sent anywhere, and {{name}} doesn&rsquo;t keep them. It remembers its answer for each one by a fingerprint, not the image.</p>
+        <p>It counts what it hid today and keeps a short log of when protection was switched on, paused or switched off. Both stay on your phone.</p>
+        <p>The certificate is made on your phone and never leaves it. It only works for X media. Your key is stored in your phone&rsquo;s Keychain. It isn&rsquo;t backed up or synced.</p>
+        <p>There are no accounts, no analytics and no advertising in the app. If you&rsquo;ve chosen in iOS to share diagnostics with app developers, Apple passes on crash reports. They hold technical details about the crash, not your photos or your feed.</p>
+        <p>One advanced option, off by default, is planned for people who run their own computer for the checking. With it on, media goes from your phone to that computer and nowhere else.</p>
+{{/if}}      </div>
+    </section>
+
+    <section class="section wrap" id="rights" aria-labelledby="rights-title">
+      <p class="label section-label">Your rights</p>
+      <div class="section-body prose">
+        <h2 id="rights-title">Ask, correct, delete, complain.</h2>
+{{#if waitlistSection}}        <p>Wherever you live, you can ask for a copy of what&rsquo;s held about you. It will be your email address and those 3 times. You can have it corrected or deleted, and you can withdraw your consent at any time by deleting your address.</p>
+{{else}}        <p>Wherever you live, you can ask what&rsquo;s held about you. This website and the app hold nothing, so the answer will be short, but you can still ask.</p>
+{{/if}}{{#if isLaunch}}{{#if privacy.contactEmail}}        <p>{{name}} is made by {{privacy.operator}}, in Australia, who is responsible for this information. Write to <a href="mailto:{{privacy.contactEmail}}">{{privacy.contactEmail}}</a>.</p>
+{{/if}}{{else}}        <p>{{#if privacyNamed}}{{name}} is made by {{privacy.operator}}, in Australia, who is responsible for this information. Write to <a href="mailto:{{privacy.contactEmail}}">{{privacy.contactEmail}}</a>.{{else}}The name and contact address of the person responsible for {{name}} will be listed here before the waitlist opens.{{/if}}</p>
+{{/if}}        <p>If the answer doesn&rsquo;t satisfy you, you can complain to your privacy regulator. In Australia that&rsquo;s the Office of the Australian Information Commissioner.</p>
+        <p>If this page changes in a way that matters, the date at the top changes{{#if waitlistSection}} and everyone on the waitlist is told{{/if}}.</p>
+      </div>
+    </section>

@@ -1,0 +1,68 @@
+name: still-monitoring
+
+# Optional operator example. Supply pinned images, a private bind address, and local secrets.
+# This file does not configure DNS or modify a running service.
+
+services:
+  adguard-exporter:
+    image: ${STILL_ADGUARD_EXPORTER_IMAGE:?Set a pinned exporter image}
+    container_name: still-adguard-exporter
+    env_file:
+      - ./state/exporter.env
+    environment:
+      BIND_ADDR: ":9618"
+    restart: unless-stopped
+    networks: [mon]
+    # Not published: Prometheus scrapes it over the internal network only.
+
+  prometheus:
+    image: ${STILL_PROMETHEUS_IMAGE:?Set a pinned Prometheus image}
+    container_name: still-prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=90d
+      - --web.listen-address=0.0.0.0:9090
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom-data:/prometheus
+    ports:
+      - "${STILL_MONITOR_BIND_ADDR:-127.0.0.1}:9090:9090"
+    restart: unless-stopped
+    networks: [mon]
+
+  grafana:
+    image: ${STILL_GRAFANA_IMAGE:?Set a pinned Grafana image}
+    container_name: still-grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_ANONYMOUS_ORG_NAME: Main Org.
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin
+      GF_SERVER_ROOT_URL: ${STILL_MONITOR_ROOT_URL:-http://127.0.0.1:3001}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    secrets:
+      - grafana_admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "${STILL_MONITOR_BIND_ADDR:-127.0.0.1}:3001:3000"
+    restart: unless-stopped
+    networks: [mon]
+
+secrets:
+  grafana_admin:
+    file: ./state/grafana-admin
+
+volumes:
+  prom-data: {}
+  grafana-data: {}
+
+networks:
+  mon: {}

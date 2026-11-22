@@ -1,0 +1,104 @@
+<!--
+title: App privacy policy · {{name}}
+description: The privacy policy for the {{name}} iPhone app. Photos and videos are checked on your phone and sent to no one.
+path: /privacy/app/
+out: privacy/app/index.html
+needs: appPages
+mode: launch
+-->
+    <section class="page-head wrap" aria-labelledby="policy-page-title">
+      <p class="label">App privacy policy</p>
+      <h1 id="policy-page-title">Your feed stays on your phone.</h1>
+      <p class="lede">{{name}} hides explicit photos and videos inside the official X app. The checking happens on your iPhone. This is the whole policy for the app.</p>
+      <p class="quiet mono">Version {{app.policyVersion}} &middot; {{app.policyUpdated}}</p>
+    </section>
+
+    <section class="section wrap" id="not" aria-labelledby="not-title">
+      <p class="label section-label">What {{name}} doesn&rsquo;t do</p>
+      <div class="section-body prose">
+        <h2 id="not-title">No account, no analytics, no ads.</h2>
+        <p>{{name}} has no account, no analytics, no advertising and no crash reporting of its own. It doesn&rsquo;t send your photos, your videos or anything about your feed to us or to anyone else.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="media" aria-labelledby="media-title">
+      <p class="label section-label">Photos and videos</p>
+      <div class="section-body prose">
+        <h2 id="media-title">Checked on your phone, then forgotten.</h2>
+        <dl class="rows rows-wide">
+          <div><dt>What&rsquo;s checked</dt><dd>Photos, videos, video thumbnails and link-preview images in posts in the X app.</dd></div>
+          <div><dt>Where</dt><dd>On your iPhone. The media travels between X and your phone, as it always did, and nowhere else.</dd></div>
+          <div><dt>What&rsquo;s kept</dt><dd>The answer for each item, stored against a fingerprint and not the image. A count of what was hidden today. A short log of when the filter was switched on, paused or switched off.</dd></div>
+          <div><dt>What isn&rsquo;t read</dt><dd>The text of posts, your messages, your account details and anything outside X media.</dd></div>
+        </dl>
+        <p>All of it stays on your phone.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="phone" aria-labelledby="phone-title">
+      <p class="label section-label">The certificate and the key</p>
+      <div class="section-body prose">
+        <h2 id="phone-title">Both are made on your phone, and neither leaves.</h2>
+        <dl class="rows rows-wide">
+          <div><dt>The certificate</dt><dd>Made on this phone so {{name}} can open X media to check it. It only works for X media, and its private key stays in this phone&rsquo;s Keychain.</dd></div>
+          <div><dt>Your key&rsquo;s code</dt><dd>In this phone&rsquo;s Keychain. It isn&rsquo;t synced and it doesn&rsquo;t move to another phone.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" id="asks" aria-labelledby="asks-title">
+      <p class="label section-label">What {{name}} asks iOS for</p>
+      <div class="section-body prose">
+        <h2 id="asks-title">Five permissions, each for one job.</h2>
+        <dl class="rows rows-wide">
+          <div><dt>A VPN configuration</dt><dd>To pass X media through the filter on your phone. It doesn&rsquo;t route your traffic to a server of ours.</dd></div>
+          <div><dt>A trusted certificate</dt><dd>To open X media so it can be checked.</dd></div>
+          <div><dt>Screen&nbsp;Time access</dt><dd>To close X while the filter isn&rsquo;t running. You can turn it off in Settings at any time.</dd></div>
+          <div><dt>NFC</dt><dd>To write and read your key tag.</dd></div>
+          <div><dt>The camera</dt><dd>Only while you scan your QR code. Nothing the camera sees is saved or sent.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" id="apple" aria-labelledby="apple-title">
+      <p class="label section-label">What Apple shares with us</p>
+      <div class="section-body prose">
+        <h2 id="apple-title">Download counts, and crash reports if you&rsquo;ve agreed to share them.</h2>
+        <p>Downloads are handled by Apple. We don&rsquo;t see your Apple Account.</p>
+        <p>Apple tells every developer how many times an app was downloaded. If you&rsquo;ve chosen to share analytics with developers, Apple also passes on crash reports. Those come from Apple, not from the app, and they don&rsquo;t identify you.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="removing" aria-labelledby="removing-title">
+      <p class="label section-label">Removing your data</p>
+      <div class="section-body prose">
+        <h2 id="removing-title">Turn the filter off, then delete {{name}}.</h2>
+        <p>Its settings, its log and its stored answers go with it. iOS may keep the key&rsquo;s code in the Keychain on your phone. It never leaves the phone.</p>
+        <p><a href="/support/#turn-off">Support</a> has the steps, including removing the certificate.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="children" aria-labelledby="children-title">
+      <p class="label section-label">Children</p>
+      <div class="section-body prose">
+        <h2 id="children-title">It&rsquo;s for adults, on their own phone.</h2>
+        <p>{{name}} is for adults managing their own phone. It isn&rsquo;t a parental control.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="changes" aria-labelledby="changes-title">
+      <p class="label section-label">Changes</p>
+      <div class="section-body prose">
+        <h2 id="changes-title">This page changes before the app does.</h2>
+        <p>If a later version handles anything differently, this page will say so before that version ships.</p>
+        <p>This policy covers the app. The website has <a href="/privacy/">its own page</a>.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <p class="label section-label">Contact</p>
+      <div class="section-body prose">
+        <h2 id="contact-title">Write to a person.</h2>
+        <p>{{name}} is made by {{privacy.operator}}. Write to <a href="mailto:{{app.supportEmail}}">{{app.supportEmail}}</a>.</p>
+      </div>
+    </section>

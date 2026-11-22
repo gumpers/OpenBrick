@@ -1,0 +1,45 @@
+{
+  "name": "OpenBrick",
+  "mode": "preview",
+  "siteUrl": "",
+  "waitlistEndpoint": "",
+  "privacy": {
+    "operator": "",
+    "contactEmail": "",
+    "siteHost": "",
+    "waitlistHost": "",
+    "emailProvider": "",
+    "lastUpdated": "11 November 2026"
+  },
+  "app": {
+    "supportEmail": "",
+    "policyVersion": "1.0",
+    "policyUpdated": "11 November 2026"
+  },
+  "comparison": {
+    "show": false,
+    "brickPrice": "US$59.00",
+    "brickNightPrice": "US$129.00",
+    "currency": "USD",
+    "source": "https://getbrick.com",
+    "checkedOn": "2026-11-12"
+  },
+  "launch": {
+    "appStoreUrl": "",
+    "minimumIos": "",
+    "sourceUrl": "",
+    "sourceLicence": "",
+    "sourceRevision": "",
+    "confirmed": {
+      "xFilterVerifiedOnIphone": false,
+      "appStoreListingLive": false,
+      "siteClaimsMatchShippedBuild": false,
+      "sourceRepoPublic": false,
+      "brickFactsChecked": false,
+      "nameCleared": false,
+      "comparisonApproved": false,
+      "by": "",
+      "on": ""
+    }
+  }
+}

@@ -1,0 +1,1555 @@
+/*
+  Tokens follow docs/PROJECT-BRAND.md: off-white, near-black and photographs.
+  Brick red is kept for the one thing the app does (the wall over a hidden
+  photo), the highlighted word and small labels. Buttons, bands and the lead
+  price card are ink on paper, turned round.
+  Type is system faces only, at a medium weight: the platform grotesque for
+  headings, the platform sans for everything else. Nothing is fetched.
+*/
+
+:root {
+  --paper: #f4f2ee;
+  --card: #ffffff;
+  --tint: #e9e6e0;
+  --ink: #181818;
+  --quiet: #5c5853;
+  --rule: #d8d4cc;
+  --brick: #a53d23;
+  --brick-deep: #7c2c18;
+  --onbrick: #ffffff;
+  --on: #2f5d50;
+  --attention: #8f5411;
+  --off: #8c2f2b;
+
+  --display: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --margin: clamp(1.25rem, 5vw, 3rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+  --measure: 36rem;
+  --radius: 0.625rem;
+  --radius-small: 0.5rem;
+  --ease: 180ms ease-out;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141414;
+    --card: #1e1e1e;
+    --tint: #282828;
+    --ink: #f1efea;
+    --quiet: #a6a29b;
+    --rule: #343434;
+    --brick: #ec8a70;
+    --brick-deep: #b3563c;
+    --onbrick: #1d0d07;
+    --on: #7fb7a4;
+    --attention: #e0a458;
+    --off: #e88a82;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brick);
+  color: var(--onbrick);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 1.2rem + 5.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  max-width: 20em;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--quiet);
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.8125em;
+  font-variant-numeric: tabular-nums;
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.label {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--attention);
+  vertical-align: 0.06em;
+}
+
+.dot-on {
+  background: var(--on);
+}
+
+.skip {
+  position: absolute;
+  top: 0.75rem;
+  left: var(--margin);
+  z-index: 2;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-small);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Shown on every page of a launch draft, and only there. */
+
+.draft-banner {
+  padding: 0.75rem var(--margin);
+  border-bottom: 2px dashed var(--attention);
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.draft-banner strong {
+  color: var(--attention);
+}
+
+/* Masthead */
+
+.masthead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.mark {
+  flex: none;
+}
+
+.mark-ground {
+  fill: var(--brick);
+}
+
+.mark-line {
+  fill: none;
+  stroke: var(--onbrick);
+  stroke-width: 1.75;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1.4vw, 1rem);
+  font-size: 0.9375rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  color: var(--quiet);
+  font-weight: 500;
+  text-decoration-color: transparent;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav .nav-action {
+  margin-left: 0.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav .nav-action:hover {
+  border-color: var(--ink);
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 1.0625rem/1.2 var(--display);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .button-quiet:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.button[disabled],
+.button[aria-disabled="true"] {
+  border: 1px dashed var(--quiet);
+  background: transparent;
+  color: var(--quiet);
+  cursor: default;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.actions > a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+
+.fine {
+  max-width: 32rem;
+  margin-top: 1rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+/* Hero */
+
+.hero {
+  display: grid;
+  gap: 3rem;
+  padding-block: clamp(2rem, 6vw, 4.5rem) var(--section);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 1.25rem;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hero h1 {
+  max-width: 9em;
+}
+
+/* The one word in the headline that gets the brick. */
+.hl {
+  color: var(--brick);
+}
+
+.lede {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.lede-note {
+  max-width: 34rem;
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--tint);
+  font-size: 1rem;
+}
+
+/* Figures */
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.d-device {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.d-notch,
+.d-fill {
+  fill: var(--ink);
+}
+
+.d-ink {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.d-line {
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.d-text {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.d-soft {
+  fill: var(--rule);
+}
+
+.d-photo {
+  fill: var(--tint);
+}
+
+.d-rule {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.d-tile {
+  fill: var(--brick);
+}
+
+.d-mortar {
+  fill: none;
+  stroke: var(--onbrick);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.d-chip {
+  fill: var(--onbrick);
+}
+
+.d-chip-label {
+  fill: var(--brick);
+  font: 600 13px var(--sans);
+}
+
+.figure figcaption {
+  max-width: 22rem;
+  margin-top: 1rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* The demo: a drawn phone and a switch that works. */
+
+.demo {
+  width: min(100%, 17rem);
+}
+
+.hero-figure {
+  width: 100%;
+}
+
+/* The brick wall under the sky: the brand's drawing (docs/design/BRAND-SYSTEM.md), decoration only.
+   Light by day, night in dark mode. On a narrow screen it's cropped round the wall, never squashed. */
+.hero-scene {
+  margin: 0;
+}
+
+.hero-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  object-position: 84% 100%;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 40rem) {
+  .hero-scene img {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Photographs. Other people's, credited in the caption. */
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.hero-photo img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.photo figcaption {
+  margin-top: 0.75rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.credit {
+  display: block;
+  font-size: 0.75rem;
+}
+
+/* Brick on the left, this on the right, one question at a time. */
+
+.compare {
+  width: 100%;
+  max-width: 52rem;
+  margin-top: 2.5rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.compare th,
+.compare td {
+  padding: 0 1.25rem 1.25rem 0;
+  vertical-align: top;
+}
+
+.compare thead th {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  font: 500 clamp(1.375rem, 1rem + 1.6vw, 2rem)/1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.compare tbody th {
+  padding-block: 1.25rem 0.375rem;
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.compare tbody:first-of-type th {
+  border-top: 0;
+}
+
+.compare td {
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.4;
+}
+
+.compare td:last-child {
+  font-weight: 600;
+}
+
+.how-demo {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.how-demo .cards {
+  margin-top: 0;
+}
+
+.d-under {
+  fill: var(--tint);
+}
+
+.d-under-label {
+  fill: var(--quiet);
+  font: italic 600 13px var(--sans);
+}
+
+.d-scribble {
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+.d-wall-back {
+  fill: var(--brick-deep);
+}
+
+.d-brick {
+  fill: var(--brick);
+  transform-box: fill-box;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  font: 600 1.0625rem/1.2 var(--display);
+  cursor: pointer;
+}
+
+.switch input {
+  position: relative;
+  flex: none;
+  width: 3.25rem;
+  height: 2rem;
+  margin: 0;
+  border: 1px solid var(--quiet);
+  border-radius: 1rem;
+  background: var(--rule);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+.switch input:checked {
+  border-color: var(--brick);
+  background: var(--brick);
+}
+
+.switch input:checked::after {
+  transform: translateX(1.25rem);
+}
+
+.demo-note {
+  margin-top: 0.25rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.demo-caption {
+  margin-top: 0.625rem;
+  font-size: 0.8125rem;
+}
+
+.when-off {
+  display: none;
+}
+
+.demo:has(.switch input:not(:checked)) .when-on {
+  display: none;
+}
+
+.demo:has(.switch input:not(:checked)) span.when-off {
+  display: inline;
+}
+
+.demo:has(.switch input:not(:checked)) p.when-off {
+  display: block;
+}
+
+.demo:has(.switch input:not(:checked)) .d-wall {
+  opacity: 0;
+}
+
+/* Without :has() the switch couldn't do anything, so it isn't offered. */
+@supports not selector(:has(a)) {
+  .switch,
+  .demo-note {
+    display: none;
+  }
+}
+
+.hero-figure figcaption {
+  text-align: center;
+}
+
+/* Facts under the hero, and the label–value rows used further down */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.facts > div {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  background: var(--card);
+}
+
+.facts dt {
+  color: var(--quiet);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.facts dd {
+  margin-top: 0.125rem;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.rows {
+  padding-inline: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.25rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rows > div:last-child {
+  border-bottom: 0;
+}
+
+.rows dt {
+  font-weight: 600;
+}
+
+.rows dd {
+  color: var(--quiet);
+  text-align: right;
+}
+
+.rows .needs-key {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.glyph {
+  width: 1.125rem;
+  height: 0.75rem;
+  margin-right: 0.5rem;
+  fill: none;
+  stroke: var(--brick);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.rows-wide > div {
+  display: block;
+}
+
+.rows-wide dd {
+  margin-top: 0.125rem;
+  text-align: left;
+}
+
+/* Sections */
+
+.section {
+  padding-block: var(--section);
+  border-top: 1px solid var(--rule);
+}
+
+.section-label {
+  margin-bottom: 0.75rem;
+  color: var(--brick);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.section-body > h2 {
+  margin-bottom: 1.25rem;
+}
+
+.section-body > .rows {
+  margin-top: 2rem;
+}
+
+.aside {
+  max-width: var(--measure);
+  margin-top: 2rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+.aside + .aside {
+  margin-top: 0.75rem;
+}
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.steps li {
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--brick);
+  color: var(--onbrick);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.steps h3 {
+  margin-bottom: 0.5rem;
+}
+
+.steps p {
+  max-width: 30rem;
+  color: var(--quiet);
+  font-size: 1rem;
+}
+
+/* The step that is the whole point gets the brick. */
+.steps-punch li:last-child {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.steps-punch li:last-child p {
+  color: inherit;
+}
+
+.steps-punch li:last-child .step-number {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Short claims as cards: a bold line and one sentence under it. */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.cards > div {
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.cards dt {
+  font: 600 1.25rem/1.2 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.cards dd {
+  margin-top: 0.375rem;
+  color: var(--quiet);
+  font-size: 1rem;
+}
+
+/* A full-width band of brick, for the part people remember. */
+
+.band {
+  border-top: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.band + .section {
+  border-top: 0;
+}
+
+.band .section-label,
+.band .aside,
+.band figcaption {
+  color: inherit;
+}
+
+.band a {
+  text-decoration-color: currentColor;
+}
+
+.band :focus-visible {
+  outline-color: var(--paper);
+}
+
+.band ::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.band .rows {
+  color: var(--ink);
+}
+
+.split {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.split-text p {
+  max-width: var(--measure);
+}
+
+.split-text p + p {
+  margin-top: 1rem;
+}
+
+.split-text h2 {
+  margin-bottom: 1.25rem;
+}
+
+.key-figure {
+  width: min(100%, 26rem);
+}
+
+/* Price: one card, two plain cells, no countdown. */
+
+.offer {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.offer-cell {
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.offer-cell-lead {
+  position: relative;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.offer-cell.offer-cell-lead h3,
+.offer-cell-lead .quiet {
+  color: inherit;
+}
+
+.offer-cell-lead .offer-figure {
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+  line-height: 1;
+}
+
+.stamp {
+  position: absolute;
+  top: 1.125rem;
+  right: 1.125rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 0.8125rem/1.3 var(--sans);
+}
+
+.offer-cell h3 {
+  color: var(--quiet);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.offer-figure {
+  margin-top: 0.375rem;
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.offer-cell p + p {
+  margin-top: 0.5rem;
+}
+
+.offer-cell .button {
+  margin-top: 1.25rem;
+}
+
+/* The closing band */
+
+.closing {
+  padding: clamp(2.5rem, 8vw, 5rem) clamp(1.5rem, 6vw, 3.5rem);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.closing h2 {
+  max-width: 12em;
+  font-size: clamp(2.5rem, 1.4rem + 5vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.closing .button {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .closing .button:hover {
+    background: transparent;
+    color: var(--paper);
+  }
+}
+
+.closing .button[aria-disabled="true"] {
+  border: 1px dashed currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.closing .fine {
+  color: inherit;
+}
+
+.closing a {
+  text-decoration-color: currentColor;
+}
+
+.closing :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* Questions */
+
+.questions {
+  margin-top: 2rem;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.questions details {
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 1.5rem;
+}
+
+.questions details:last-child {
+  border-bottom: 0;
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.5rem;
+  padding-block: 0.875rem;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary::after {
+  content: "+";
+  flex: none;
+  color: var(--brick);
+  font-family: var(--mono);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.questions details[open] summary::after {
+  content: "\2212";
+}
+
+.questions details p {
+  max-width: var(--measure);
+  padding-bottom: 1.125rem;
+}
+
+.questions details p + p {
+  margin-top: -0.25rem;
+}
+
+/* A second group of questions under the first. */
+.questions + h2 {
+  margin-top: 3.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Forms */
+
+.form {
+  max-width: 34rem;
+  margin-top: 2rem;
+}
+
+.form > .label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--quiet);
+  border-radius: var(--radius-small);
+  background: var(--card);
+  color: var(--ink);
+  font: 400 1.0625rem/1.4 var(--sans);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.field input:focus-visible {
+  /* Transparent, so it still shows where the system forces its own colours. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--off);
+  box-shadow: 0 0 0 1px var(--off);
+}
+
+.trap {
+  position: absolute;
+  left: -200vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  min-height: 1.5rem;
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.form-status[data-state="error"] {
+  color: var(--off);
+}
+
+.form-status[data-state="preview"] {
+  color: var(--attention);
+}
+
+.form-status[data-state="done"] {
+  color: var(--on);
+}
+
+.form-note {
+  max-width: var(--measure);
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* Inner pages and 404 */
+
+.page-head,
+.notfound {
+  padding-block: clamp(2rem, 6vw, 4.5rem) var(--section);
+}
+
+.page-head .label,
+.notfound .label {
+  margin-bottom: 1rem;
+  color: var(--brick);
+  font-weight: 600;
+}
+
+.page-head h1,
+.notfound h1 {
+  max-width: 13em;
+  font-size: clamp(2.125rem, 1.5rem + 3vw, 3.5rem);
+}
+
+.page-head .lede + p {
+  margin-top: 1.5rem;
+}
+
+.notfound {
+  min-height: 60vh;
+}
+
+.prose > p {
+  max-width: var(--measure);
+}
+
+.prose > p + p {
+  margin-top: 1rem;
+}
+
+.prose > .rows {
+  margin-block: 2rem;
+}
+
+.prose h3 {
+  margin: 2.5rem 0 0.75rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.notice {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 1.5rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--tint);
+  font-size: 0.9375rem;
+}
+
+/* Colophon */
+
+.colophon {
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.colophon-grid {
+  display: grid;
+  gap: 2rem;
+  padding-block: 3rem 4rem;
+}
+
+.colophon-name {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.colophon-links {
+  display: grid;
+  align-content: start;
+}
+
+.colophon-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  text-decoration-color: transparent;
+  overflow-wrap: anywhere;
+}
+
+.colophon-links a:hover {
+  text-decoration-color: currentColor;
+}
+
+.colophon-notes {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  max-width: 30rem;
+}
+
+/* Wider than a phone */
+
+@media (min-width: 40rem) {
+  .field {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .rows-wide > div {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  .rows-wide dd {
+    margin-top: 0;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .offer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colophon-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .colophon-notes {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 54.999rem) {
+  .nav .nav-extra {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    column-gap: clamp(3rem, 7vw, 6rem);
+    row-gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-photo {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .hero-scene {
+    grid-column: 1 / -1;
+  }
+
+  .how-demo {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: center;
+  }
+
+  .facts {
+    grid-column: 1 / -1;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    column-gap: 4rem;
+    align-items: center;
+  }
+
+  .split-wide {
+    grid-column: 1 / -1;
+  }
+
+  .colophon-grid {
+    grid-template-columns: 14rem 12rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+
+  .colophon-notes {
+    grid-column: auto;
+    justify-self: end;
+  }
+}
+
+/*
+  Motion, only for people who haven't asked for less: colours cross-fade,
+  buttons press, and the wall in the demo is laid a brick at a time, bottom row
+  first. Without motion the wall is simply there or not.
+*/
+
+@keyframes brick-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-34px) rotate(-5deg);
+  }
+}
+
+@keyframes wall-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .button {
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out;
+  }
+
+  .switch input,
+  .switch input::after {
+    transition:
+      transform var(--ease),
+      background-color var(--ease),
+      border-color var(--ease);
+  }
+
+  .d-wall {
+    transition: opacity 140ms ease-in;
+  }
+
+  .d-wall-back {
+    animation: wall-in 500ms 500ms both;
+  }
+
+  .d-brick {
+    animation: brick-drop 360ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+
+  .d-brick:nth-child(1) { animation-delay: 150ms; }
+  .d-brick:nth-child(2) { animation-delay: 210ms; }
+  .d-brick:nth-child(3) { animation-delay: 270ms; }
+  .d-brick:nth-child(4) { animation-delay: 330ms; }
+  .d-brick:nth-child(5) { animation-delay: 390ms; }
+  .d-brick:nth-child(6) { animation-delay: 450ms; }
+  .d-brick:nth-child(7) { animation-delay: 510ms; }
+  .d-brick:nth-child(8) { animation-delay: 570ms; }
+  .d-brick:nth-child(9) { animation-delay: 630ms; }
+  .d-brick:nth-child(10) { animation-delay: 690ms; }
+
+  .d-wall .d-chip,
+  .d-wall .d-chip-label {
+    animation: wall-in 200ms 900ms both;
+  }
+
+  /* Dropping the animation while the switch is off lets it play again. */
+  .demo:has(.switch input:not(:checked)) .d-wall * {
+    animation: none;
+  }
+
+  a,
+  .button,
+  .field input {
+    transition:
+      color var(--ease),
+      background-color var(--ease),
+      border-color var(--ease),
+      text-decoration-color var(--ease);
+  }
+}
+
+@media (forced-colors: active) {
+  .button,
+  .nav .nav-action,
+  .pill,
+  .hl,
+  .stamp {
+    border: 1px solid ButtonText;
+  }
+
+  .switch input {
+    width: auto;
+    height: auto;
+    -webkit-appearance: auto;
+    appearance: auto;
+  }
+
+  .switch input::after {
+    display: none;
+  }
+}
+
+@media print {
+  .masthead .nav,
+  .form,
+  .switch,
+  .demo-note,
+  .draft-banner {
+    display: none;
+  }
+}

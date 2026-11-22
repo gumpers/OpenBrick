@@ -1,0 +1,1 @@
+{"formatVersion":1,"zones":["twimg.com","cdninstagram.com","fbcdn.net"],"platforms":[{"name":"x","hosts":["pbs.twimg.com","video.twimg.com"]},{"name":"instagram","hosts":["*.cdninstagram.com","*.fbcdn.net"]}]}

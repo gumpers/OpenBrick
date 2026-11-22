@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock screen presence</title>
+<meta name="description" content="OpenBrick round 2, W3: lock screen widgets, StandBy, the overnight Live Activity, Dynamic Island, the tighten-now control and the optional strict-hours notes. Design only; see docs/LOCK-SCREEN.md.">
+<style>
+:root{
+  --canvas:#FFFFFF;--wash:#F5F3EE;--hairline:#E6E2DA;--ink:#16161B;--ink2:#4A4852;--ink3:#6A6772;--brick:#B0432A;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--canvas:#0F1117;--wash:#191C25;--hairline:#262A34;--ink:#F3F1EC;--ink2:#B7B4BF;--ink3:#8E8B97;--brick:#F0896B}
+}
+:root[data-theme="dark"]{--canvas:#0F1117;--wash:#191C25;--hairline:#262A34;--ink:#F3F1EC;--ink2:#B7B4BF;--ink3:#8E8B97;--brick:#F0896B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+header,main section{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding-top:32px;padding-bottom:8px}
+h1{font:600 30px/1.15 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+h2{font:600 20px/1.2 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;margin:40px 0 4px}
+p.lede{color:var(--ink2);margin:0 0 12px;max-width:68ch}
+p.note{color:var(--ink3);font-size:13px;margin:4px 0 0;max-width:72ch}
+.switch{display:inline-flex;gap:6px;margin:8px 0 0}
+.switch button{font:500 14px/1 -apple-system,system-ui,sans-serif;border:0;border-radius:999px;padding:10px 16px;background:var(--wash);color:var(--ink);cursor:pointer;min-height:40px}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--canvas)}
+.row{display:flex;flex-wrap:wrap;gap:24px;margin-top:16px;align-items:flex-start}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;flex:0 0 auto;max-width:100%}
+figcaption{font-size:13px;color:var(--ink3)}
+figcaption b{color:var(--ink);font-weight:600}
+
+/* Phone frame: 300 wide; narrower on very small screens. */
+.phone{width:300px;flex:none;aspect-ratio:390/844;border-radius:44px;overflow:hidden;position:relative;background:#1B2340;color:#fff;box-shadow:0 0 0 8px #0B0C10, 0 0 0 9px #2A2C33}
+.phone .wp{position:absolute;inset:0}
+.phone .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:3}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:52px;z-index:2}
+.lock .date{font:600 15px/1 -apple-system,system-ui,sans-serif;opacity:.9;display:flex;gap:6px;align-items:center}
+.lock .clock{font:700 82px/1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:4px 0 8px;opacity:.95}
+.lock .widgets{display:flex;gap:8px;align-items:center}
+.acc{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.acc.rect{width:156px;height:70px;border-radius:16px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.acc.rect .t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.acc.rect .h{font:600 13px/1.15 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+.acc.rect .s{font:400 11px/1.2 -apple-system,system-ui,sans-serif;opacity:.78}
+.acc.circ{width:70px;height:70px;border-radius:50%;display:grid;place-items:center}
+.lock .bottom{position:absolute;bottom:0;left:0;right:0;padding:0 12px 34px;display:flex;flex-direction:column;gap:10px}
+.lock .tools{display:flex;justify-content:space-between;padding:0 30px}
+.lock .tools span{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.28);display:grid;place-items:center}
+.lock .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:4px;border-radius:2px;background:#fff;opacity:.85}
+
+/* Live Activity, Lock Screen presentation */
+.la{border-radius:22px;overflow:hidden;position:relative;color:#fff;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.la .top{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 -apple-system,system-ui,sans-serif;opacity:.88}
+.la .mid{display:flex;gap:12px;align-items:center}
+.la .words{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.la .art{width:118px;height:68px;border-radius:12px;overflow:hidden;flex:none}
+.la .h{font:600 22px/1.1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.la .s{font:400 13px/1.25 -apple-system,system-ui,sans-serif;opacity:.85}
+.la .mono{font-variant-numeric:tabular-nums}
+.la.gold{color:#2A1A12}
+.la.day{color:#16161B}
+:root[data-theme="dark"] .la.gold,:root[data-theme="dark"] .la.day{color:#F3F1EC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .la.gold,:root:not([data-theme="light"]) .la.day{color:#F3F1EC}}
+
+/* Dynamic Island */
+.di-stage{width:300px;max-width:100%;background:#E9EAEE;border-radius:28px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:14px}
+:root[data-theme="dark"] .di-stage{background:#22252D}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .di-stage{background:#22252D}}
+.pill{background:#000;color:#fff;border-radius:22px;display:flex;align-items:center;justify-content:space-between}
+.pill.compact{width:220px;height:36px;padding:0 12px}
+.pill.minimal{width:36px;height:36px;justify-content:center}
+.pill.minimal-pair{display:flex;gap:8px;align-items:center}
+.pill .cam{width:96px;height:28px}
+.pill.expanded{width:100%;border-radius:40px;flex-direction:column;align-items:stretch;padding:14px 18px 16px;gap:10px}
+.pill.expanded .r1{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.pill.expanded .h{font:600 15px/1.15 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;white-space:nowrap}
+.pill.expanded .s{font:400 12.5px/1.25 -apple-system,system-ui,sans-serif;opacity:.7}
+.pill.expanded .time{font-size:12.5px;opacity:.9}
+.time{font:600 14px/1 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* StandBy */
+.standby{width:560px;max-width:100%;aspect-ratio:844/390;border-radius:36px;background:#000;display:flex;gap:14px;padding:22px;box-shadow:0 0 0 8px #0B0C10}
+.standby .w{flex:1;border-radius:26px;overflow:hidden;position:relative;color:#fff;background:#000;display:flex;flex-direction:column}
+.standby .w .art{flex:1;min-height:0;border-radius:20px;overflow:hidden}
+.standby .w .body{padding:10px 6px 4px}
+.standby .w .h{font:600 20px/1.1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+.standby .w .s{font:400 13px/1.2 -apple-system,system-ui,sans-serif;opacity:.78;margin-top:2px}
+.standby .clockw{flex:1;border-radius:26px;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 clamp(36px,10vw,64px)/1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;color:#fff;letter-spacing:-.03em}
+.standby .clockw small{font:500 13px/1 -apple-system,system-ui,sans-serif;opacity:.6;letter-spacing:0}
+.standby.red{filter:sepia(1) saturate(9) hue-rotate(-50deg) brightness(.55)}
+
+/* Small widget on the Home Screen */
+.small{width:158px;height:158px;border-radius:24px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.small .art{flex:1;min-height:0}
+.small .body{padding:7px 12px 10px}
+.small .h{font:600 16px/1.1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+.small .s{font:400 11.5px/1.2 -apple-system,system-ui,sans-serif;opacity:.82}
+
+/* Control Center, notifications */
+.cc{width:300px;max-width:100%;border-radius:34px;padding:18px;background:#2B2F3A;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cc .tile{aspect-ratio:1;border-radius:18px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff}
+.cc .tile.wide{grid-column:span 2;aspect-ratio:auto;height:62px;border-radius:18px;display:flex;align-items:center;gap:10px;padding:0 12px;justify-content:flex-start}
+.cc .tile.wide .h{font:600 13px/1.15 -apple-system,system-ui,sans-serif}
+.cc .tile.wide .s{font:400 11px/1.2 -apple-system,system-ui,sans-serif;opacity:.7}
+.cc .tile.dim{opacity:.45}
+.notif{width:300px;max-width:100%;border-radius:20px;padding:10px 12px;background:rgba(255,255,255,.72);color:#16161B;display:flex;gap:10px;align-items:flex-start;backdrop-filter:blur(10px)}
+:root[data-theme="dark"] .notif{background:rgba(40,42,50,.86);color:#F3F1EC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .notif{background:rgba(40,42,50,.86);color:#F3F1EC}}
+.notif .app{width:38px;height:38px;border-radius:9px;flex:none;overflow:hidden}
+.notif .t{flex:1;min-width:0}
+.notif .h{font:600 13.5px/1.2 -apple-system,system-ui,sans-serif;display:flex;justify-content:space-between}
+.notif .h span{font-weight:400;opacity:.6}
+.notif .b{font:400 13.5px/1.3 -apple-system,system-ui,sans-serif}
+.notif .thumb{width:44px;height:44px;border-radius:8px;overflow:hidden;flex:none}
+
+table{border-collapse:collapse;margin-top:12px;font-size:14px;width:100%;max-width:880px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hairline);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+.wrap{overflow-x:auto}
+footer{max-width:1180px;margin:48px auto 40px;padding:0 16px;color:var(--ink3);font-size:13px}
+@media (max-width:420px){.standby{width:100%}}
+@media (max-width:360px){.phone{width:calc(100vw - 50px)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>lock screen presence</h1>
+  <p class="lede">The open-sky wall, on the lock screen. By day: all locked. In strict hours the sky over the wall turns to night. Nothing here asks for anything or loosens anything. Design only: see <a href="../../LOCK-SCREEN.md">LOCK-SCREEN.md</a> for the constraints and what's untested.</p>
+  <div class="switch" role="group" aria-label="appearance">
+    <button type="button" data-set="auto" aria-pressed="true">auto</button>
+    <button type="button" data-set="light" aria-pressed="false">light</button>
+    <button type="button" data-set="dark" aria-pressed="false">dark</button>
+  </div>
+</header>
+<main>
+<section>
+  <h2>lock screen widgets</h2>
+  <p class="note">Accessory widgets render in iOS's monochrome, vibrant style over the wallpaper, so the wall is drawn as a shape: three courses by day, a moon above it at night, a fourth course while tightened. Rectangular and circular under the clock; inline beside the date.</p>
+  <div class="row">
+    <figure><figcaption><b>day</b> · all locked</figcaption><div class="phone" id="ls-day"></div></figure>
+    <figure><figcaption><b>night</b> · strict hours</figcaption><div class="phone" id="ls-night"></div></figure>
+    <figure><figcaption><b>tightened</b> · afternoon</figcaption><div class="phone" id="ls-tight"></div></figure>
+  </div>
+</section>
+
+<section>
+  <h2>the overnight live activity</h2>
+  <p class="note">Scheduled by the app to start at the strict-hours start (iOS 26 scheduled start), so it appears at 10:30 pm without opening openbrick that evening. Its times and stale date are set once. It shows the window as a range, which stays true even after iOS ends it and leaves it on the Lock Screen. Spans under 8 h (7 h 50 min or less, counted from the activity's own start) carry a quiet line and switch to the stale view on time; longer spans (up to 12 h) show the headline and range only so nothing goes false after hour 8. A window of exactly 8 h, such as 10:00 pm – 6:00 am, is a longer span. No countdown. Nothing on it can be tapped except the whole card, which opens openbrick.</p>
+  <div class="row">
+    <figure><figcaption><b>lock screen</b> · strict hours, 1:12 am</figcaption><div class="phone" id="la-night"></div></figure>
+    <figure><figcaption><b>at the end</b> · stale, 6:02 am, app not opened (untested)</figcaption><div class="phone" id="la-stale"></div></figure>
+    <figure><figcaption><b>tighten now</b> · golden hour</figcaption><div class="phone" id="la-gold"></div></figure>
+  </div>
+</section>
+
+<section>
+  <h2>dynamic island</h2>
+  <p class="note">Compact: the wall mark and the end time. Minimal (another app has an activity too): the wall mark alone. Expanded (touch and hold, and briefly at the start): the scene, the window as a range, and (for spans under 8 h) the one rule that matters. All presentations switch to the stale view at staleDate: compact shows the daylight mark and keeps the end time, minimal shows the daylight mark.</p>
+  <div class="row">
+    <figure><figcaption><b>compact</b> · minimal · expanded</figcaption>
+      <div class="di-stage" id="di"></div>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>standby and the home screen</h2>
+  <p class="note">The small widget is the full-colour scene, drawn as content so StandBy can remove the flat sky behind it. StandBy shows two widgets side by side on black; the second is whatever the person picks. In low light StandBy tints widgets red in its monochrome mode, so the small widget falls back to the monochrome wall and stays legible.</p>
+  <div class="row">
+    <figure><figcaption><b>standby</b> · strict hours</figcaption><div class="standby" id="sb"></div></figure>
+    <figure><figcaption><b>standby</b> · night mode (system red tint)</figcaption><div class="standby red" id="sb-red"></div></figure>
+  </div>
+  <div class="row">
+    <figure><figcaption><b>small widget</b> · day</figcaption><div class="small" id="sm-day"></div></figure>
+    <figure><figcaption><b>small widget</b> · strict hours</figcaption><div class="small" id="sm-night"></div></figure>
+    <figure><figcaption><b>small widget</b> · tightened</figcaption><div class="small" id="sm-tight"></div></figure>
+    <figure><figcaption><b>small widget</b> · off</figcaption><div class="small" id="sm-off"></div></figure>
+    <figure><figcaption><b>small widget</b> · can't read</figcaption><div class="small" id="sm-unknown"></div></figure>
+  </div>
+</section>
+
+<section>
+  <h2>control center and notes</h2>
+  <p class="note">One control: tighten now, free, no key. It opens openbrick on the tighten sheet. There is no control that loosens anything. The two notes are off by default and passive: no sound, no screen wake.</p>
+  <div class="row">
+    <figure><figcaption><b>control center</b> · tighten now</figcaption><div class="cc" id="cc"></div></figure>
+    <figure><figcaption><b>notes</b> · optional, off by default</figcaption>
+      <div style="display:flex;flex-direction:column;gap:10px" id="notes"></div>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>what each surface says</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>state</th><th>rectangular</th><th>inline</th><th>live activity</th></tr></thead>
+    <tbody>
+      <tr><td>strict hours on</td><td><b>strict until 6:00 am</b><br>only your key loosens it</td><td>strict until 6:00 am</td><td><b>strict hours</b> · 10:30 pm – 6:00 am<br>the wall's up till 6:00 am. <i>(spans under 8 h only)</i></td></tr>
+      <tr><td>tightened</td><td><b>tightened until 3:40 pm</b><br>free to add, key to end</td><td>tightened until 3:40 pm</td><td><b>tightened</b> · 2:40 pm – 3:40 pm<br>ending early needs your key. <i>(spans under 8 h only)</i></td></tr>
+      <tr><td>on, strict later</td><td><b>all locked</b><br>strict at 10:30 pm</td><td>all locked</td><td>none</td></tr>
+      <tr><td>on</td><td><b>all locked</b><br>only your key loosens it</td><td>all locked</td><td>none</td></tr>
+      <tr><td>Screen Time access withdrawn</td><td><b>Screen Time is off</b><br>allow it to relock</td><td>Screen Time is off</td><td>none</td></tr>
+      <tr><td>off</td><td><b>protection is off</b><br>tap to turn it on</td><td>protection off</td><td>none</td></tr>
+      <tr><td>can't read</td><td><b>openbrick</b><br>can't read it. tap to check</td><td>openbrick</td><td>none</td></tr>
+      <tr><td>stale (strict)</td><td>n/a</td><td>n/a</td><td><b>strict hours are over.</b> · 10:30 pm – 6:00 am</td></tr>
+      <tr><td>stale (tighten)</td><td>n/a</td><td>n/a</td><td><b>the tighten is over.</b> · 2:40 pm – 3:40 pm</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+<footer>OpenBrick · round 2 · W3 · 19 November 2026. Original art: flat layers, no gradients, the pixel moon is the one playful thing. The art itself will come from W4's shared brick component.</footer>
+
+<script>
+(function(){
+  // Theme switch: auto follows the system; light and dark pin it.
+  const root=document.documentElement;
+  const buttons=[...document.querySelectorAll('.switch button')];
+  function set(v){ if(v==='auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',v);
+    buttons.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.set===v))); render(); }
+  buttons.forEach(b=>b.addEventListener('click',()=>set(b.dataset.set)));
+  const media=window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener && media.addEventListener('change',()=>render());
+  function dark(){ const t=root.getAttribute('data-theme'); return t ? t==='dark' : media.matches; }
+
+  // Scene palettes, from StillDesign.Scene (light, dark).
+  const P={
+    day:{sky:[['#BFD8FF','#1F2F57'],['#D2E4FF','#283B69'],['#E4EFFF','#33497C']],sun:['#FFD27A','#E9C46A'],halo:['#FFF0C9','#3E4E78'],cloud:['#FFFFFF','#46578A'],hills:[['#CBE6D7','#22403A'],['#B4DCC2','#1D3A2E'],['#C9EAD3','#25483A']],grass:['#7DBB93','#3B7055'],bricks:[['#C2502F','#A9472C'],['#B0432A','#964029'],['#CF6243','#B85A3E']],shade:['#8E3520','#6E2A19'],light:['#F0A487','#E58E70']},
+    gold:{sky:[['#FFC7A0','#4A2C36'],['#FFD8BA','#5A3640'],['#FFE8D4','#6B434A']],sun:['#FFAE52','#E9A15A'],halo:['#FFD9AE','#6E4A48'],cloud:['#FFF3E8','#7A5858'],hills:[['#E4E0BC','#3A3B2C'],['#D2DFB2','#323A28'],['#E0EBC4','#3B4630']],grass:['#A3BE80','#66764A'],bricks:[['#C2502F','#A9472C'],['#B0432A','#964029'],['#CF6243','#B85A3E']],shade:['#8E3520','#6E2A19'],light:['#F0A487','#E58E70'],fresh:['#EE9A7C','#C9775B']},
+    night:{sky:[['#111932','#0A0F22'],['#172140','#0F1630'],['#1E2A4D','#141D3C']],hills:[['#1A2D33','#1A2D33'],['#16282A','#16282A'],['#1C3430','#1C3430']],grass:['#2C4E42','#2C4E42'],bricks:[['#7A3E36','#7A3E36'],['#6C362F','#6C362F'],['#864838','#864838']],shade:['#4A2520','#4A2520'],light:['#9C5E4C','#9C5E4C']},
+    grey:{sky:[['#CDD2DA','#1F232B'],['#D9DDE3','#272C35'],['#E5E8EC','#30353F']],cloud:['#F1F2F4','#3C424D'],hills:[['#CFD8D2','#26302B'],['#BCCCC2','#212A25'],['#CCD9D0','#29342E']],grass:['#94A99C','#43574B'],bricks:[['#C2502F','#A9472C'],['#B0432A','#964029'],['#CF6243','#B85A3E']],shade:['#8E3520','#6E2A19'],light:['#F0A487','#E58E70']}
+  };
+  const pick=(pair)=>pair[dark()?1:0];
+
+  // The open-sky scene in a 350 by 190 space. wall: complete | tightened | broken.
+  function scene(mood,wall){
+    const p=P[mood]; let s='';
+    s+=`<rect width="350" height="190" fill="${pick(p.sky[0])}"/><rect y="46" width="350" height="144" fill="${pick(p.sky[1])}"/><rect y="92" width="350" height="98" fill="${pick(p.sky[2])}"/>`;
+    if(mood==='night'){
+      [[30,22,2],[62,48,1.6],[96,16,1.6],[140,34,2],[214,20,1.6],[246,52,2],[300,28,1.6],[326,60,1.6],[180,62,1.4],[118,70,1.4]].forEach(([x,y,r])=>{s+=`<rect x="${x}" y="${y}" width="${r}" height="${r}" fill="#F7E7B0"/>`});
+      // the pixel moon, eyes closed
+      s+=`<g transform="translate(262 22)" shape-rendering="crispEdges">`;
+      const moon=['..XXXX..','.XXXXXX.','XXXXXXXX','XEEXXEEX','XXXXXXXX','XCXXXXCX','.XXXXXX.','..XXXX..'];
+      moon.forEach((row,y)=>[...row].forEach((c,x)=>{ if(c==='.')return; const col=c==='E'?'#8C7A3E':c==='C'?'#EFB8A0':'#F7E7B0'; s+=`<rect x="${x*3.4}" y="${y*3.4}" width="3.5" height="3.5" fill="${col}"/>`;}));
+      s+=`<text x="31" y="2" font-size="9" font-family="ui-rounded,system-ui" fill="#F7E7B0" opacity=".8">z</text><text x="38" y="-5" font-size="7" font-family="ui-rounded,system-ui" fill="#F7E7B0" opacity=".6">z</text></g>`;
+    } else if(p.sun){
+      s+=`<circle cx="276" cy="${mood==='gold'?70:44}" r="26" fill="${pick(p.halo)}"/><circle cx="276" cy="${mood==='gold'?70:44}" r="15" fill="${pick(p.sun)}"/>`;
+    }
+    if(p.cloud && mood!=='night'){ s+=`<g fill="${pick(p.cloud)}"><rect x="46" y="38" width="62" height="14" rx="7"/><rect x="60" y="30" width="30" height="14" rx="7"/><rect x="170" y="60" width="48" height="11" rx="5.5"/></g>`; }
+    s+=`<path d="M0 128 C 60 104 120 108 175 122 S 290 104 350 118 V190 H0Z" fill="${pick(p.hills[0])}"/>`;
+    s+=`<path d="M0 142 C 70 124 150 132 210 140 S 310 128 350 136 V190 H0Z" fill="${pick(p.hills[1])}"/>`;
+    s+=`<path d="M0 156 C 90 144 200 148 350 152 V190 H0Z" fill="${pick(p.hills[2])}"/>`;
+    s+=`<rect y="172" width="350" height="18" fill="${pick(p.grass)}"/>`;
+    // wall: five 28x13 bricks a row, 3 pt mortar, rows 16 apart; drawn 22% larger around its foot.
+    s+=`<g transform="translate(173 150) scale(1.22) translate(-173 -150)"><ellipse cx="173" cy="150" rx="92" ry="4.5" fill="#000" opacity=".18"/>`;
+    const rows=[136,120,104]; if(wall==='tightened') rows.push(88);
+    rows.forEach((top,r)=>{
+      const offset=(r%2)?-15.5:0; const fresh=(wall==='tightened'&&r===3);
+      for(let b=0;b<6;b++){
+        let x=97+offset+b*31, w=28; if(x<97){w-=97-x;x=97;} if(x+w>97+5*31-3){w=97+5*31-3-x;} if(w<=2)continue;
+        if(wall==='broken'&&r===2&&(b===1||b===3))continue;
+        const face=fresh?pick(p.fresh||p.light):pick(p.bricks[(b+r)%3]);
+        s+=`<rect x="${x}" y="${top}" width="${w}" height="13" rx="2" fill="${face}"/><rect x="${x}" y="${top+10}" width="${w}" height="3" rx="1" fill="${pick(p.shade)}" opacity=".55"/><rect x="${x+2}" y="${top+1.5}" width="${Math.max(0,w-4)}" height="1.6" rx=".8" fill="${pick(p.light)}" opacity=".7"/>`;
+      }
+    });
+    if(wall==='broken'){ s+=`<rect x="200" y="160" width="26" height="12" rx="2" transform="rotate(-12 213 166)" fill="${pick(p.bricks[1])}"/>`; }
+    s+=`</g>`;
+    return `<svg viewBox="0 0 350 190" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display:block">${s}</svg>`;
+  }
+
+  // Monochrome accessory glyph: three courses, a moon above at night, a fourth course when tightened.
+  function glyph(kind,size){
+    let s=''; const rows=kind==='tight'?[30,22,14,6]:[30,22,14];
+    // Off: drawn here as the wall's outline. The widget uses W4's off wall (two bricks gone, none in the grass); see LOCK-SCREEN.md.
+    rows.forEach((y,r)=>{ const off=(r%2)?-5:0; for(let b=0;b<4;b++){ let x=4+off+b*10,w=9; if(x<4){w-=4-x;x=4;} if(x+w>44){w=44-x;} if(w<=1)continue; s+= kind==='off' ? `<rect x="${x+.6}" y="${y+.6}" width="${w-1.2}" height="5.8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/>` : `<rect x="${x}" y="${y}" width="${w}" height="7" rx="1.4" fill="currentColor"/>`; } });
+    if(kind==='night'){ s+=`<path d="M38 2.5a5.5 5.5 0 1 0 5.4 6.6 4.4 4.4 0 1 1-5.4-6.6z" fill="currentColor"/>`; }
+    if(kind==='unknown'){ s=`<rect x="4" y="4" width="40" height="40" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><rect x="12" y="15" width="11" height="7" rx="1.4" fill="currentColor"/><rect x="25" y="15" width="11" height="7" rx="1.4" fill="currentColor"/><rect x="12" y="25" width="5" height="7" rx="1.4" fill="currentColor"/><rect x="19" y="25" width="11" height="7" rx="1.4" fill="currentColor"/><rect x="32" y="25" width="4" height="7" rx="1.4" fill="currentColor"/>`; }
+    return `<svg viewBox="0 0 48 40" width="${size}" height="${size*40/48}" aria-hidden="true">${s}</svg>`;
+  }
+  const wallpaper=(a,b)=>`<svg class="wp" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="390" height="844" fill="${a}"/><circle cx="320" cy="640" r="260" fill="${b}"/><circle cx="40" cy="760" r="160" fill="${b}" opacity=".6"/></svg>`;
+  const tools=`<div class="tools"><span>${torch()}</span><span>${cam()}</span></div>`;
+  function torch(){return `<svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M3 1h10v4l-3 4v10H6V9L3 5z" fill="#fff"/></svg>`}
+  function cam(){return `<svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 4h4l2-2h4l2 2h4v11H2z" fill="#fff"/><circle cx="10" cy="9.5" r="3.4" fill="#000" opacity=".5"/></svg>`}
+
+  function lockScreen(id,o){
+    const el=document.getElementById(id); if(!el)return;
+    el.innerHTML=`${wallpaper(o.wp[0],o.wp[1])}<div class="island"></div><div class="lock">
+      <div class="date"><span>${o.date}</span>${o.inline? `<span aria-hidden="true">·</span><span style="display:inline-flex">${glyph(o.kind,14)}</span><span>${o.inline}</span>`:''}</div>
+      <div class="clock">${o.time}</div>
+      ${o.widgets? `<div class="widgets"><div class="acc rect" role="img" aria-label="openbrick, ${o.h}">${glyph(o.kind,30)}<div class="t"><span class="h">${o.h}</span><span class="s">${o.s}</span></div></div><div class="acc circ" role="img" aria-label="openbrick, ${o.h}">${glyph(o.kind,34)}</div></div>`:''}
+      <div class="bottom">${o.la||''}${tools}</div><div class="homebar"></div></div>`;
+  }
+
+  // The card's own colour is the scene's top sky band, so the words sit on a solid field.
+  function liveActivity(o){
+    const top=`<div class="top"><span style="display:inline-flex;gap:5px;align-items:center">${glyph(o.kind,14)} openbrick</span><span class="mono">${o.right||''}</span></div>`;
+    return `<div class="la ${o.cls||''}" style="background:${pick(P[o.mood].sky[0])}" role="img" aria-label="${o.label}">${top}<div class="mid"><div class="words"><span class="h">${o.h}</span><span class="s">${o.s}</span></div><div class="art">${scene(o.mood,o.wall)}</div></div></div>`;
+  }
+
+  function render(){
+    lockScreen('ls-day',{wp:['#7E9BC9','#9DB6DD'],date:'Thu 20',time:'2:14',kind:'day',inline:'all locked',widgets:true,h:'all locked',s:'strict at 10:30 pm'});
+    lockScreen('ls-night',{wp:['#111A33','#1A2547'],date:'Fri 21',time:'1:12',kind:'night',inline:'strict until 6:00 am',widgets:true,h:'strict until 6:00 am',s:'only your key loosens it'});
+    lockScreen('ls-tight',{wp:['#C98C6E','#DCA587'],date:'Thu 20',time:'2:40',kind:'tight',inline:'tightened until 3:40 pm',widgets:true,h:'tightened until 3:40 pm',s:'free to add, key to end'});
+
+    lockScreen('la-night',{wp:['#111A33','#1A2547'],date:'Friday 21 November',time:'1:12',kind:'night',inline:false,widgets:false,
+      la:liveActivity({mood:'night',wall:'complete',kind:'night',h:'strict hours',s:'10:30 pm – 6:00 am<br>the wall’s up till 6:00 am.',right:'',label:'openbrick, strict hours, 10:30 pm to 6:00 am. the wall’s up till 6:00 am.'})});
+    lockScreen('la-stale',{wp:['#5E7AA8','#7C97C2'],date:'Friday 21 November',time:'6:02',kind:'day',inline:false,widgets:false,
+      la:liveActivity({mood:'day',wall:'complete',kind:'day',cls:'day',h:'strict hours are over.',s:'10:30 pm – 6:00 am',right:'',label:'openbrick, strict hours are over'})});
+    lockScreen('la-gold',{wp:['#C98C6E','#DCA587'],date:'Thursday 20 November',time:'2:40',kind:'tight',inline:false,widgets:false,
+      la:liveActivity({mood:'gold',wall:'tightened',kind:'tight',cls:'gold',h:'tightened',s:'2:40 pm – 3:40 pm<br>ending early needs your key.',right:'',label:'openbrick, tightened, 2:40 pm to 3:40 pm. ending early needs your key.'})});
+
+    // Dynamic Island
+    const mark=`<span style="display:inline-flex;color:${dark()?'#F0896B':'#E07A5A'}">${glyph('day',22)}</span>`;
+    const markN=`<span style="display:inline-flex;color:#F0896B">${glyph('night',22)}</span>`;
+    document.getElementById('di').innerHTML=`
+      <div class="pill compact" role="img" aria-label="openbrick, strict until 6:00 am">${markN}<span class="cam"></span><span class="time">6:00</span></div>
+      <div class="pill-row" style="display:flex;gap:8px;align-items:center"><div class="pill" style="width:150px;height:36px"></div><div class="pill minimal" role="img" aria-label="openbrick, strict hours">${markN}</div></div>
+      <div class="pill expanded" role="img" aria-label="openbrick, strict hours, 10:30 pm to 6:00 am. ending early needs your key.">
+        <div class="r1"><span style="display:inline-flex;gap:8px;align-items:center">${markN}<span class="h">strict hours</span></span><span class="time">10:30 pm – 6:00 am</span></div>
+        <div style="border-radius:16px;overflow:hidden;height:84px">${scene('night','complete')}</div>
+        <span class="s">ending early needs your key.</span>
+      </div>`;
+
+    // StandBy: same small widget on black (removable background stripped). Low-light StandBy renders monochrome.
+    const sbClock=`<div class="clockw" aria-hidden="true">1:12<small>another widget</small></div>`;
+    document.getElementById('sb').innerHTML=`<div class="w"><div class="art">${scene('night','complete')}</div><div class="body"><div class="h">strict until 6:00 am</div><div class="s">only your key loosens it</div></div></div>${sbClock}`;
+    document.getElementById('sb-red').innerHTML=`<div class="w"><div class="art" style="display:grid;place-items:center;color:#fff">${glyph('night',96)}</div><div class="body"><div class="h">strict until 6:00 am</div><div class="s">only your key loosens it</div></div></div>${sbClock}`;
+
+    const small=(id,mood,wall,h,s,cls)=>{const el=document.getElementById(id); el.style.background=pick(P[mood].sky[0]); el.innerHTML=`<div class="art">${scene(mood,wall)}</div><div class="body" style="color:${cls}"><div class="h">${h}</div><div class="s">${s}</div></div>`};
+    small('sm-day','day','complete','all locked','only your key loosens it',dark()?'#F3F1EC':'#16161B');
+    small('sm-night','night','complete','strict until 6:00 am','only your key loosens it','#F3F1EC');
+    small('sm-off','grey','broken','protection is off','tap to turn it on',dark()?'#F3F1EC':'#16161B');
+    small('sm-tight','gold','tightened','tightened until 3:40 pm','free to add, key to end',dark()?'#F3F1EC':'#16161B');
+    const unk=document.getElementById('sm-unknown'); unk.style.background=dark()?'#191C25':'#F5F3EE'; unk.innerHTML=`<div class="art" style="display:grid;place-items:center;color:${dark()?'#F3F1EC':'#16161B'}">${glyph('unknown',56)}</div><div class="body" style="color:${dark()?'#F3F1EC':'#16161B'}"><div class="h">openbrick</div><div class="s">can't read it. tap to check</div></div>`;
+
+    // Control Center
+    document.getElementById('cc').innerHTML=`<div class="tile dim">${torch()}</div><div class="tile dim">${cam()}</div>
+      <div class="tile wide" role="img" aria-label="control: tighten now, free, no key"><span style="display:inline-flex;color:#F0896B">${glyph('tight',26)}</span><span><span class="h">tighten now</span><br><span class="s">free, no key</span></span></div>
+      <div class="tile dim"></div><div class="tile dim"></div><div class="tile dim"></div><div class="tile dim"></div>`;
+
+    // Notes
+    const appicon=`<svg viewBox="0 0 28 28" width="38" height="38" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#B0432A"/><g fill="#FFFFFF"><rect x="5" y="8" width="8.5" height="5" rx="1.3"/><rect x="14.5" y="8" width="8.5" height="5" rx="1.3"/><rect x="5" y="15" width="3.75" height="5" rx="1.3"/><rect x="9.75" y="15" width="8.5" height="5" rx="1.3"/><rect x="19.25" y="15" width="3.75" height="5" rx="1.3"/></g></svg>`;
+    document.getElementById('notes').innerHTML=`
+      <div class="notif"><div class="app">${appicon}</div><div class="t"><div class="h">openbrick <span>10:30 pm</span></div><div class="b">strict hours. the wall's up till 6:00 am.</div></div><div class="thumb">${scene('night','complete')}</div></div>
+      <div class="notif"><div class="app">${appicon}</div><div class="t"><div class="h">openbrick <span>6:00 am</span></div><div class="b">strict hours are over.</div></div><div class="thumb">${scene('night','complete')}</div></div>`;
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+# Still media checkpoint (X + Instagram) — dedicated tailnet node `still-media`.
+# Shares one network namespace (tailscale). Does not touch host tailscaled
+# or existing still-pir* containers / tailscale serve on checkpoint-host.
+#
+# Usage (on the PC, from this directory):
+#   ./scripts/generate-ca.sh
+#   ./scripts/up.sh
+
+# STILL_PROJECT defaults to the prototype's names so an existing install
+# keeps its containers; a second stack on one host must set it.
+name: ${STILL_PROJECT:-still-media}
+
+# Bounded logs (20 MB x 3 per container) for the services that log per request: a box that
+# also trains must not fill its disk with logs. Docker applies it when a container is recreated.
+x-bounded-logs: &bounded-logs
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "3"
+
+services:
+  tailscale:
+    image: tailscale/tailscale:v1.80.3
+    container_name: ${STILL_PROJECT:-still-media}-tailscale
+    hostname: ${STILL_HOSTNAME:-still-media}
+    restart: unless-stopped
+    # Custom entrypoint: waits for interactive login with no timeout (the
+    # stock containerboot gives up after 60s and regenerates the URL).
+    # No auth key, no routes, no exit node, no SSH, no serve/Funnel.
+    entrypoint: ["/still/entrypoint.sh"]
+    environment:
+      TS_STATE_DIR: /var/lib/tailscale
+    # The checkpoint shares this network namespace. Do not inherit Tailnet
+    # split DNS here: media names intentionally resolve to this node for
+    # clients, but the proxy's own upstream lookups must resolve real CDN IPs.
+    # This is container-local and does not alter the host, AdGuard or Tailnet
+    # nameserver configuration. Override for a site-owned resolver if needed.
+    dns:
+      - ${STILL_UPSTREAM_DNS_PRIMARY:-1.1.1.1}
+      - ${STILL_UPSTREAM_DNS_SECONDARY:-9.9.9.9}
+    volumes:
+      - ./state/tailscale:/var/lib/tailscale
+      - ./tailscale/entrypoint.sh:/still/entrypoint.sh:ro
+    # Kernel TUN (WSL2 exposes /dev/net/tun).
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+  dns:
+    image: coredns/coredns:1.11.3
+    container_name: ${STILL_PROJECT:-still-media}-dns
+    restart: unless-stopped
+    # Bind :53 in the shared netns (needs root for privileged port).
+    user: "0:0"
+    network_mode: "service:tailscale"
+    depends_on:
+      - tailscale
+    volumes:
+      - ./state/dns/Corefile:/Corefile:ro
+    command: ["-conf", "/Corefile"]
+
+  checkpoint:
+    build:
+      context: ./checkpoint
+    image: still-media-checkpoint:local
+    container_name: ${STILL_PROJECT:-still-media}-checkpoint
+    logging: *bounded-logs
+    restart: unless-stopped
+    # Bind :443 in the shared netns (image entrypoint runs as root).
+    user: "0:0"
+    network_mode: "service:tailscale"
+    depends_on:
+      - tailscale
+    environment:
+      # Stage 1 default: pass-through (TLS intercept, no classifier).
+      CLASSIFY: "${CLASSIFY:-0}"
+      CLASSIFIER_URL: "${CLASSIFIER_URL:-http://classifier:8090/v1/classify}"
+      # Exact names or ".zone" suffixes. Instagram media is served from many
+      # scontent-*/video-* names under these two zones.
+      ALLOWED_HOSTS: "pbs.twimg.com,video.twimg.com,.cdninstagram.com,.fbcdn.net"
+      # iPhone + Mac for stage-1 tests.
+      # the maintainer's phone, the Mac, and the feed scroller (autoscroll/: it runs in this node's network
+      # namespace, so it reaches the checkpoint from the node's own tailnet address).
+      ALLOWED_CLIENT_IPS: "${ALLOWED_CLIENT_IPS:-100.64.0.21,100.64.0.22,100.64.0.23}"
+      # The scroller is a device but never an admin client.
+      ADMIN_CLIENT_IPS: "${ADMIN_CLIENT_IPS:-100.64.0.21,100.64.0.22}"
+      # Capture rows record which client fetched the image (aggregate comparisons only).
+      CAPTURE_CLIENTS: "${CAPTURE_CLIENTS:-100.64.0.21=phone,100.64.0.22=desktop,100.64.0.23=scroller}"
+      FAIL_OPEN: "${FAIL_OPEN:-0}"
+      # Prototype mode only (appliance mode sets it per device): "block"
+      # blanks media no classifier could decode (audio still passes).
+      UNDECODABLE: "${UNDECODABLE:-pass}"
+      # Prototype mode only: block when the classifier's score >= this
+      # (docs/classifier-evaluation.md, recommended device thresholds).
+      DEVICE_THRESHOLD: "${DEVICE_THRESHOLD:-0.5}"
+      VIDEO_CONFIRMATIONS: "${VIDEO_CONFIRMATIONS:-2}"
+      # Videos take a few seconds each on CPU; keep well above that.
+      CLASSIFIER_TIMEOUT_SEC: "${CLASSIFIER_TIMEOUT_SEC:-20}"
+      CACHE_DIR: /state/cache
+      CA_DIR: /state/ca
+      MITMPROXY_CONFDIR: /state/mitmproxy
+      # LISTEN_HOST defaults to the node's tailnet IPv4 from state/node-ipv4
+      # (written by scripts/up.sh), so nothing listens on the Docker bridge.
+      LISTEN_PORT: "443"
+      # Per-device policy (scripts/stilladm.py). Absent: the variables above
+      # define the policy, as in the prototype.
+      APPLIANCE_CONFIG: /state/config/appliance.json
+      STILL_VERSION: "${STILL_VERSION:-dev}"
+    volumes:
+      - ./state/node-ipv4:/state/node-ipv4:ro
+      - ./state/config:/state/config:ro
+      - ./state/ca:/state/ca:ro
+      - ./state/mitmproxy:/state/mitmproxy
+      - ./state/cache:/state/cache
+    # Reaches the classifier by name over the compose network (this
+    # container shares the tailscale container's network, which is on it).
+
+  classifier:
+    build:
+      context: ./classifier
+    image: still-media-classifier:local
+    container_name: ${STILL_PROJECT:-still-media}-classifier
+    logging: *bounded-logs
+    restart: unless-stopped
+    # Compose network only: no published ports, not reachable from the
+    # host or the tailnet.
+    environment:
+      THRESHOLD: "${CLASSIFIER_THRESHOLD:-0.5}"
+      # Members and their operating points (classifier/ensemble.py); empty
+      # means the image's default. See docs/classifier-evaluation.md.
+      MODELS: "${CLASSIFIER_MODELS:-}"
+      VIDEO_MAX_FRAMES: "${VIDEO_MAX_FRAMES:-8}"
+      TORCH_THREADS: "4"
+      MAX_CONCURRENT: "3"
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8090/healthz',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+
+  # CPU `light` backend: AdamCodd at 224 px + its linear head, ONNX int8, no torch. Started by up.sh
+  # when CLASSIFIERS includes it (default on machines without an NVIDIA GPU).
+  classifier-light:
+    build:
+      context: ./classifier
+      dockerfile: Dockerfile.onnx
+    image: still-media-classifier-light:local
+    container_name: ${STILL_PROJECT:-still-media}-classifier-light
+    logging: *bounded-logs
+    restart: unless-stopped
+    environment:
+      THRESHOLD: "${CLASSIFIER_THRESHOLD:-0.5}"
+      MODELS: "${CLASSIFIER_LIGHT_MODELS:-}"
+      VIDEO_MAX_FRAMES: "${VIDEO_MAX_FRAMES:-8}"
+      ORT_THREADS: "${ORT_THREADS:-4}"
+      MAX_CONCURRENT: "2"
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8090/healthz',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s

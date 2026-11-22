@@ -1,0 +1,35 @@
+# Still media classifier, `light` backend: pinned HF ViTs exported to ONNX
+# (with their [CLS] embedding as a second output, for the linear heads) and
+# quantised to int8 in a builder stage; the runtime image has onnxruntime on
+# CPU and no torch. Target: fanless N100-class mini PCs.
+
+ARG MODEL_PINS=Falconsai/nsfw_image_detection@96cb0d0342c7afb80cab76ecc58b265fa44da256,AdamCodd/vit-base-nsfw-detector@8587de998f441aac03fdd57a85d2e4cb808c7d64
+ARG ONNX_MODELS=adamcodd224,falconsai
+
+FROM python:3.12-slim AS export
+ARG MODEL_PINS
+ARG ONNX_MODELS
+RUN pip install --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt onnx==1.17.0 onnxruntime==1.20.1
+COPY download_model.py export_onnx.py /app/
+RUN MODEL_PINS="$MODEL_PINS" python /app/download_model.py \
+    && python /app/export_onnx.py $(echo "$ONNX_MODELS" | tr , ' ') \
+    && find /models -name '*.safetensors' -delete
+
+FROM python:3.12-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements-onnx.txt /app/requirements-onnx.txt
+RUN pip install --no-cache-dir -r /app/requirements-onnx.txt
+# Models: int8 ONNX, configs and pins only (no torch weights).
+COPY --from=export /models /models
+COPY app_onnx.py onnx_backbones.py frames.py lanes.py service.py ensemble.py /app/
+COPY heads /app/heads
+RUN useradd --system --no-create-home classifier
+USER classifier
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 MODELS_DIR=/models HEADS_DIR=/app/heads
+EXPOSE 8090
+CMD ["uvicorn", "app_onnx:app", "--host", "0.0.0.0", "--port", "8090", "--workers", "1", "--no-access-log"]

@@ -1,0 +1,88 @@
+name: URL dataset
+
+# Rebuilds the checked-in URL-filter Bloom binary and manifest weekly and opens a pull request,
+# so the dataset bundled in the app never silently expires. CI (scripts/check-url-manifest.py)
+# fails once fewer than 14 days remain, which catches a missed or failed run.
+# macOS minutes count 10x; one short weekly run is about 6% of a 2,000-minute free allowance.
+on:
+  schedule:
+    - cron: '0 18 * * 0'  # Sunday 18:00 UTC (Monday morning in Sydney)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write  # gh workflow run (dispatch CI on the rebuild branch)
+
+# One run at a time, and a hard timeout, so a hung macOS run can't burn the minutes allowance.
+concurrency:
+  group: url-dataset
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      STILL_PIR_SERVER_URL: ${{ vars.STILL_PIR_SERVER_URL }}
+      STILL_PIR_ISSUER_URL: ${{ vars.STILL_PIR_ISSUER_URL }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild dataset
+        run: scripts/rebuild-url-dataset.sh
+      - name: Verify the rebuilt manifest matches Policy() in every time zone
+        run: swift test --filter 'StillCoreTests.(PolicyFingerprintTimeZoneTests|PIRIssuerURLTests|NativeEnforcementTests)'
+      # Server/PIRHosting/publish-shards.py turns these into the hosted PIR shards. The rows are the
+      # public category lists; nothing about any user. Uploaded only after the manifest checks pass,
+      # so a failed run leaves no artifact to publish.
+      - name: Keep the dataset build for shard publishing
+        uses: actions/upload-artifact@v4
+        with:
+          name: url-dataset
+          path: |
+            .build/url-dataset/input.txtpb
+            .build/url-dataset/url-config.json
+            .build/url-dataset/url-prefilter.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Open or update the pull request
+        run: |
+          set -eu
+          if git diff --quiet -- Native/URLData; then echo "Dataset unchanged."; exit 0; fi
+          # One fixed branch: each run force-pushes it, so an unmerged rebuild is replaced, not duplicated.
+          branch="automation/url-dataset"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add Native/URLData/url-prefilter.json Native/URLData/prefilter.bin
+          expires="$(python3 -c 'import json;print(json.load(open("Native/URLData/url-prefilter.json"))["expiresAt"])')"
+          git commit -m "Rebuild URL-filter dataset (expires $expires)"
+          git push --force origin "$branch"
+          title="Rebuild URL-filter dataset (expires $expires)"
+          body="Automated weekly rebuild by .github/workflows/url-dataset.yml from the bundled category pack and default Policy(). The rebuilt manifest passed scripts/check-url-manifest.py and the fingerprint tests on macOS in run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Pull requests opened with the workflow token don't trigger CI, so CI is dispatched on this branch."
+          existing="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --title "$title" --body "$body"
+          elif ! gh pr create --base main --head "$branch" --title "$title" --body "$body"; then
+            # The repository setting "Allow GitHub Actions to create and approve pull requests" is off.
+            # Don't fail silently: leave the pushed branch and say where it is.
+            compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+            issue_title="URL dataset rebuild ready to merge"
+            issue_body="The weekly rebuild pushed $branch ($title) but could not open a pull request with the workflow token. Open it here: $compare"
+            issue="$(gh issue list --state open --search "in:title \"$issue_title\"" --json number --jq '.[0].number // empty')"
+            if [ -n "$issue" ]; then gh issue comment "$issue" --body "$issue_body"; else gh issue create --title "$issue_title" --body "$issue_body"; fi
+          fi
+          gh workflow run ci.yml --ref "$branch" -f macos=false
+      # A failed rebuild must be loud: the run is red, and an issue says what to do before the
+      # 14-day CI floor in scripts/check-url-manifest.py starts failing every pull request.
+      - name: Open an issue if the rebuild failed
+        if: failure()
+        run: |
+          set -eu
+          title="URL dataset rebuild failed"
+          expires="$(git show HEAD:Native/URLData/url-prefilter.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["expiresAt"])')"
+          body="The weekly URL dataset rebuild failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. The checked-in manifest expires $expires; CI fails once fewer than 14 days remain. Fix the run, or rebuild locally with scripts/rebuild-url-dataset.sh, and merge the result."
+          existing="$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

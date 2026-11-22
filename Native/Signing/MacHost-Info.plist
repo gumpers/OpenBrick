@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array><dict><key>CFBundleURLName</key><string>Still physical unlock</string><key>CFBundleURLSchemes</key><array><string>still</string></array></dict></array>
+	<key>CFBundleDisplayName</key>
+	<string>OpenBrick</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleName</key>
+	<string>OpenBrick</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSCameraUsageDescription</key>
+	<string>OpenBrick scans your offline physical key QR to unlock protection actions.</string>
+	<key>NSSystemExtensionUsageDescription</key>
+	<string>OpenBrick uses a local socket filter to block selected categories. Enable only after reviewing coverage and recovery.</string>
+	<key>StillAppGroupIdentifier</key>
+	<string>$(STILL_APP_GROUP)</string>
+	<key>StillMacFilterEntitlement</key>
+	<string>$(STILL_MAC_FILTER_ENTITLEMENT)</string>
+</dict>
+</plist>

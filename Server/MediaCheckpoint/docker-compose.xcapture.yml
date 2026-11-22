@@ -1,0 +1,18 @@
+# Opt-in X evaluation capture (checkpoint/xcapture.py). Never in COMPOSE_FILE or .env: only
+# scripts/xcapture.sh on adds this file, for the checkpoint alone, and scripts/xcapture.sh off
+# recreates the checkpoint without it. Approved by the maintainer on 17 November 2026 for evaluation and
+# calibration, with 30-day retention (scripts/xcapture_retention.py) and no human review; training
+# was approved separately the same day.
+services:
+  checkpoint:
+    environment:
+      XCAPTURE_DIR: /xcapture
+      XCAPTURE_OWNER: "${XCAPTURE_OWNER:?set by scripts/xcapture.sh}"
+      XCAPTURE_MAX_ITEMS: "20000"
+      XCAPTURE_MAX_BYTES: "10737418240"
+      XCAPTURE_MIN_FREE_BYTES: "53687091200"
+      # Instagram images (feed, stories and DM photos; never video frames): approved by the maintainer
+      # on 17 November 2026 under the X rules. Off again with `scripts/xcapture.sh off`.
+      XCAPTURE_INSTAGRAM: "1"
+    volumes:
+      - "${XCAPTURE_HOST_DIR:?set by scripts/xcapture.sh}:/xcapture"

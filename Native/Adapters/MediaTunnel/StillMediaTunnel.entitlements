@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Development only: the M1 spike extension in the phone-protection app. Not in the App Store
+     (Crossed) build. The App Group doubles as the Keychain access group for the CA key. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.networking.networkextension</key>
+	<array><string>packet-tunnel-provider</string></array>
+	<key>com.apple.security.application-groups</key>
+	<array><string>$(STILL_APP_GROUP)</string></array>
+</dict>
+</plist>

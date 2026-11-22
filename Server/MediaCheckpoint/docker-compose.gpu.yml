@@ -1,0 +1,17 @@
+# GPU override for the classifier. scripts/up.sh adds this file (via
+# COMPOSE_FILE in .env) when Docker reports the `nvidia` runtime; set GPU=0
+# to force CPU. Requires nvidia-container-toolkit on the PC.
+services:
+  classifier:
+    build:
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cu121
+    environment:
+      TORCH_DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

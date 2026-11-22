@@ -1,0 +1,18 @@
+{
+  "appBundleIdentifier" : "dev.openbrick.still.phone-protection",
+  "binaryFilename" : "prefilter.bin",
+  "bitCount" : 4175108,
+  "datasetRevision" : "d83f7df1f24b8641b04574de348e066298893473",
+  "entryCount" : 290390,
+  "expiresAt" : "2026-12-31T22:56:45Z",
+  "format" : "apple-neurlfilter-fnv1a32-murmur3-32-doublehash",
+  "generatedAt" : "2026-11-16T22:56:45Z",
+  "hashCount" : 10,
+  "murmurSeed" : 1398032716,
+  "pirPrivacyPassIssuerURL" : "https:\/\/issuer.configure-before-release.invalid",
+  "pirServerURL" : "https:\/\/configure-before-release.invalid",
+  "pirUsecase" : "dev.openbrick.still.phone-protection.url.filtering",
+  "policyFingerprint" : "6e6fca3b0719fb51d1502a67ccf40930a6d3be725bbf79047618d84881460819",
+  "schemaVersion" : 1,
+  "sha256" : "9f40b71b4c35706fc9626ef45e0b0a98f5cf34617ebb18a0cc4cd1fe15391b95"
+}

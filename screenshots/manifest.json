@@ -1,0 +1,470 @@
+{
+  "physical_device_screenshots": 0,
+  "simulator_screenshots": 16,
+  "captures": [
+    {
+      "path": "screenshots/compact-layout-previews/01-overview.png",
+      "evidence": "Mac compact-layout render; not iPhone",
+      "width": 786,
+      "height": 3200,
+      "encoding": "png",
+      "sha256": "f4f390dca914ab1cb67550e1f31ebd8ddd658a658b75cfd27e802d7396672a20"
+    },
+    {
+      "path": "screenshots/compact-layout-previews/02-categories.png",
+      "evidence": "Mac compact-layout render; not iPhone",
+      "width": 786,
+      "height": 3200,
+      "encoding": "png",
+      "sha256": "860d82b7e494d20d970f6f78f60398f19f808308975f14fcdc98aaad45ed85e9"
+    },
+    {
+      "path": "screenshots/compact-layout-previews/03-exceptions.png",
+      "evidence": "Mac compact-layout render; not iPhone",
+      "width": 786,
+      "height": 3200,
+      "encoding": "png",
+      "sha256": "b5fc0ea97b8d67a46071a96caeb6dc92c1daac0b03848ebd97fe6614d15649a4"
+    },
+    {
+      "path": "screenshots/compact-layout-previews/04-schedule.png",
+      "evidence": "Mac compact-layout render; not iPhone",
+      "width": 786,
+      "height": 3200,
+      "encoding": "png",
+      "sha256": "b30af6e0dba27c072ccdd480e843c28f1fbbc8d7297d1b64dd6fe6ee4598778f"
+    },
+    {
+      "path": "screenshots/compact-layout-previews/05-app-coverage.png",
+      "evidence": "Mac compact-layout render; not iPhone",
+      "width": 786,
+      "height": 3200,
+      "encoding": "png",
+      "sha256": "cbbc33cfbcd948a9104ba287357ff5b3775b50bae64fcef05617efa9293c64c6"
+    },
+    {
+      "path": "screenshots/compact-layout-previews/06-diagnostics.png",
+      "evidence": "Mac compact-layout render; not iPhone",
+      "width": 786,
+      "height": 3200,
+      "encoding": "png",
+      "sha256": "9843da26dd6a9278875177f791c373042663815f419dbde72309ab45bc068aac"
+    },
+    {
+      "path": "screenshots/compact-layout-previews/07-traffic-lab.png",
+      "evidence": "Mac compact-layout render; not iPhone",
+      "width": 786,
+      "height": 3200,
+      "encoding": "png",
+      "sha256": "08b99eea01a55911d0eac61f0b5c8192d7caea89a52ea191b561a74836b153c1"
+    },
+    {
+      "path": "screenshots/compact-layout-previews/08-privacy-&-recovery.png",
+      "evidence": "Mac compact-layout render; not iPhone",
+      "width": 786,
+      "height": 3200,
+      "encoding": "png",
+      "sha256": "4400261b0ae2001a0fd50348eac9247e6410ca4b2fdefad71748343b84c7726d"
+    },
+    {
+      "path": "screenshots/ios-simulator/01-overview.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "101febae0580473fcfab1fc532f5f2e17c29f74f7aae28a58590a3cfdd2caf5c"
+    },
+    {
+      "path": "screenshots/ios-simulator/02-private-browser.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "6d3fd74276422887d258b6d4773d546b9a00002f4d5110fbe2e783b177a747b8"
+    },
+    {
+      "path": "screenshots/ios-simulator/03-categories.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "70b737433c7564f703d726a194ae53c69fa72fbcca4961bbc25a42906cd4825e"
+    },
+    {
+      "path": "screenshots/ios-simulator/04-exceptions.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "f0aef90f0bfbfc6ba04ae17b0aa629315d877521854252ecc056af1fb22c09b2"
+    },
+    {
+      "path": "screenshots/ios-simulator/05-schedule.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "4edd243cf445cc1ed57d64c3c36071a31287d835d3c677d9cd1d440920fb39a4"
+    },
+    {
+      "path": "screenshots/ios-simulator/06-app-coverage.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "4f93a82d461c82f84c1bd2dd7ab7253d0e9fe5907713ef0745f78d4f0d74d98d"
+    },
+    {
+      "path": "screenshots/ios-simulator/07-diagnostics.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "37a3a023c307b97b74e40ec91977b82da30aa56aadf97637c1277eb060c626ca"
+    },
+    {
+      "path": "screenshots/ios-simulator/08-traffic-lab.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "48093cf5b797428df69f1a6270ef90e5311b6411b41460f42150128149757ff9"
+    },
+    {
+      "path": "screenshots/ios-simulator/09-privacy-and-recovery.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "40bfa1d22e88954288a41b5cfd3da7d16c973c958d261342e87537248b02e6da"
+    },
+    {
+      "path": "screenshots/ios-simulator/10-strict.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "486ff0e86e8ae42ca928048f2a1af64a117fa4f6166e9acc37e8791ab4de6d4d"
+    },
+    {
+      "path": "screenshots/ios-simulator/11-exception.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "4166c1ac8dac01f5ef34282426954e66e6c395f3182346ff9398f37b99bd3b63"
+    },
+    {
+      "path": "screenshots/ios-simulator/12-schedule.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "2c83ad12c44601572f13c01b288225350120ceaee41235af35a40131199f053c"
+    },
+    {
+      "path": "screenshots/ios-simulator/13-recovery.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "2574dd99ae0a38bffdd270d5c4b58406573bfca582afbaaf8bdfa15dcb1ffa0a"
+    },
+    {
+      "path": "screenshots/ios-simulator/14-denied.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "e2c3fb70e0d6c1d48fce34fc80b8090c080304e46ee2886af706f500c2c87ac3"
+    },
+    {
+      "path": "screenshots/ios-simulator/15-update-failure.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "cce3bc22df78f9b7bb59c2545babb3403e347506bed06fb598d8433cc9668a06"
+    },
+    {
+      "path": "screenshots/ios-simulator/16-browser-deny.png",
+      "evidence": "actual iOS26.5 simulator app-only capture; fixture state, no filtering activation",
+      "width": 1206,
+      "height": 2622,
+      "encoding": "png",
+      "sha256": "a966e956130441a3e3e55f717623b25f973d5400a6e0d73ec4604b96795de13c"
+    },
+    {
+      "path": "screenshots/mac-enforcement/01-browser-ready.png",
+      "evidence": "actual native Mac enforcement UI capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "png",
+      "sha256": "bdd8e2b6206ff7d368aa1a8c919d128522086348ed74213bc9f9503194b82eac"
+    },
+    {
+      "path": "screenshots/mac-enforcement/02-native-status-not-enabled.png",
+      "evidence": "actual native Mac enforcement UI capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "png",
+      "sha256": "7b07738997edec83eea065c764bc1e14e97ff25a68e9a9233a0268038af5edb3"
+    },
+    {
+      "path": "screenshots/mac-enforcement/03-native-probe-not-passed.png",
+      "evidence": "actual native Mac enforcement UI capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "png",
+      "sha256": "0b3205de4ba3116420f430e402ef3bae4aa93cca1873f52ee0109331c6b2db35"
+    },
+    {
+      "path": "screenshots/mac-live/01-overview.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 1342,
+      "height": 932,
+      "encoding": "jpeg",
+      "sha256": "2531f32b513f8c0147f573e734bacdeb62fc7624696549e29099dabe0cf73709"
+    },
+    {
+      "path": "screenshots/mac-live/02-categories.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "55158d0e01fd7cd4dfc8f78cc0f8f5da51ed711828887539293bb6ecb59f09e3"
+    },
+    {
+      "path": "screenshots/mac-live/03-exceptions-empty.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "d09b616d1b6c19fc353a182605d5bc6e10bc58bcf0dedfbe2ca672f5c472ba63"
+    },
+    {
+      "path": "screenshots/mac-live/04-schedule.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "ac47a245435edb79c83dcb0177c21bfc091b19fa498b3bad2cdcf83109888a13"
+    },
+    {
+      "path": "screenshots/mac-live/05-coverage.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "e136256d5ad1e2e612e66b1b72ddc167229bcd6237e285b0975b3e6bbff6477b"
+    },
+    {
+      "path": "screenshots/mac-live/06-diagnostics.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "83d5c90d16d238f3fe8550484f274ef9929fa084fbc89512c8077563a0e8e08e"
+    },
+    {
+      "path": "screenshots/mac-live/07-traffic-lab-empty.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "9e82c9d3a7a5bce76d466166163aaf98a2183faef91b30a40032b9cdcd26a9e3"
+    },
+    {
+      "path": "screenshots/mac-live/08-privacy-recovery.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "40313abee9fc29b17d3bdecbbfb4dd49a4c59814f373486f721f3ee1989e51a7"
+    },
+    {
+      "path": "screenshots/mac-live/09-recovery-paused.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "9aee090989b815ff39ca46b4ba5f2e74e24d52e5043bd082af2f4c76f998c6a9"
+    },
+    {
+      "path": "screenshots/mac-live/10-lab-results.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "8857f501a812e2e61b28a0f14987d6548161b5a43a9e28312f29cf6ae17bff4b"
+    },
+    {
+      "path": "screenshots/mac-live/11-local-proxy-running.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "f8327e108eae4a7aec1b94453f9b72ae2fa1422c955fcc7d1b6252d7dbe783c3"
+    },
+    {
+      "path": "screenshots/mac-live/12-permission-denied-simulation.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "674bd9bf96bcb88a412f042cf5660f705aabed317516f11b52532dbbbee8bc1d"
+    },
+    {
+      "path": "screenshots/mac-live/13-listener-stopped-verified.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "446918e8debff4b19e57d08b79adfe6a00a40835fbb63504b9c0492ebf6ee86b"
+    },
+    {
+      "path": "screenshots/mac-live/14-exception-saved-host-only.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "ada13558eb8bdef88a3cc3fa62ac3ad1378283aaecd714f0fa2963ab9fec3d7c"
+    },
+    {
+      "path": "screenshots/mac-live/15-strict-mode-warning.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "8840f47b277aebee3bbe86890196827aeeabe6e5c1464dca35f9ae1bcd360057"
+    },
+    {
+      "path": "screenshots/mac-live/16-schedule-enabled.png",
+      "evidence": "earlier actual native Mac app capture",
+      "width": 2360,
+      "height": 1640,
+      "encoding": "jpeg",
+      "sha256": "a89373230099ace35336f2152ddede73fe4f05fb4f99f4960e20795190cfa907"
+    },
+    {
+      "path": "screenshots/native-renders/01-overview.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "e7088729b5cc3b97ac3080e80c77ff400b45e2698b3e4261025470d8c5f7d961"
+    },
+    {
+      "path": "screenshots/native-renders/02-categories.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "11e7318e1b2c283393e397c4fda439bd62709d002fc3a1d583f0fa7bac747022"
+    },
+    {
+      "path": "screenshots/native-renders/03-exceptions.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "bc7e92cab7154d18c74658155fce2cc830dea1715f1a2ed6ff1c4d012872a483"
+    },
+    {
+      "path": "screenshots/native-renders/04-schedule.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "4bc0dfc8c2319a87f9d3be24c031518dedad126264bd5ab20633e1075a6e8267"
+    },
+    {
+      "path": "screenshots/native-renders/05-app-coverage.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "2a43e023c6740204ddf82184376cdb2ca8e02a64e606925eafd1c24670e00044"
+    },
+    {
+      "path": "screenshots/native-renders/06-diagnostics.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "fcf3d0c03a9ebf604ae92eccad799a5d4c6c25de50ebf372dd4bbbe6e0ee9547"
+    },
+    {
+      "path": "screenshots/native-renders/07-traffic-lab.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "303fd524f2817dd0ab5c2eb2a1141b48ac2435427362d853c443f738e6af25a7"
+    },
+    {
+      "path": "screenshots/native-renders/08-privacy-&-recovery.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "5a5fbbbc27a02ee003426659fd9b008f6aa2647bcde0433ded7b6211c0eddf0d"
+    },
+    {
+      "path": "screenshots/native-renders/09-exceptions-populated.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "d396039b15203cba6965c479d3f2c7fe5ad3b0f9ff6eee99dacd2d00c290210c"
+    },
+    {
+      "path": "screenshots/native-renders/10-strict-mode.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "f1f592e65dc7018c160a142b207487093706bcc1165e0a7ce1df357508913e34"
+    },
+    {
+      "path": "screenshots/native-renders/11-schedule-enabled.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "84e17378bbadf78b15a01ba8ae0518038caf54a00bca9db6cf37091652dece72"
+    },
+    {
+      "path": "screenshots/native-renders/12-permission-denied-simulation.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "308347c0afb2e8eab9f2040e52202519caaebc0980728e89723f5d0c86801c0e"
+    },
+    {
+      "path": "screenshots/native-renders/13-update-failure-simulation.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "06cd5316db4c28602c5622fdc6dc24e74a96605d8d049e46df6320b62fe6dab1"
+    },
+    {
+      "path": "screenshots/native-renders/14-recovery-pause.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "683b0f9bb5f88736ca9c5a137fbb90ad7f58a4e71b8d73fd84457233c581e3d7"
+    },
+    {
+      "path": "screenshots/native-renders/15-missing-pack-simulation.png",
+      "evidence": "offscreen Mac SwiftUI fixture render",
+      "width": 2360,
+      "height": 2400,
+      "encoding": "png",
+      "sha256": "14f5224cd0836e4138b28e5a93a5febe4aa3623cfedc03ddcaefa079f2c3b2b4"
+    }
+  ]
+}

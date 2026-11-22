@@ -1,0 +1,6 @@
+[Unit]
+Description=Still X capture: delete items and all per-image data older than 30 days (counts-only log)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/share/still/xcapture_retention.py --dir @DIR@ --days 30

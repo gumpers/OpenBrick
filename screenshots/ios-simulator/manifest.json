@@ -1,0 +1,114 @@
+[
+  {
+    "file": "screenshots/ios-simulator/01-overview.png",
+    "screen": "Overview",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/02-private-browser.png",
+    "screen": "Private browser",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/03-categories.png",
+    "screen": "Categories",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/04-exceptions.png",
+    "screen": "Exceptions",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/05-schedule.png",
+    "screen": "Schedule",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/06-app-coverage.png",
+    "screen": "App coverage",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/07-diagnostics.png",
+    "screen": "Diagnostics",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/08-traffic-lab.png",
+    "screen": "Traffic lab",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/09-privacy-and-recovery.png",
+    "screen": "Privacy & recovery",
+    "state": "default",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/10-strict.png",
+    "screen": "Categories",
+    "state": "strict",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/11-exception.png",
+    "screen": "Exceptions",
+    "state": "exception",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/12-schedule.png",
+    "screen": "Schedule",
+    "state": "schedule",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/13-recovery.png",
+    "screen": "Privacy & recovery",
+    "state": "recovery",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/14-denied.png",
+    "screen": "Diagnostics",
+    "state": "denied",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/15-update-failure.png",
+    "screen": "Diagnostics",
+    "state": "update-failure",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  },
+  {
+    "file": "screenshots/ios-simulator/16-browser-deny.png",
+    "screen": "Private browser",
+    "state": "browser-deny",
+    "type": "actual iOS26.5 simulator app UI; synthetic fixture state, no filter activation",
+    "device": "iPhone 17 Pro (Simulator)"
+  }
+]

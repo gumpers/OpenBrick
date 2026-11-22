@@ -1,0 +1,7 @@
+# Runtime state stays on the PC only (CA key, Tailscale state, caches).
+state/
+.env
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/

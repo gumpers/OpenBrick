@@ -1,0 +1,25 @@
+# Name-constrained CA for the Still media checkpoint.
+# Permitted DNS names: twimg.com (X), cdninstagram.com and fbcdn.net
+# (Instagram media CDNs) and their subdomains only. Nothing else can be issued.
+# Generate on the PC into state/ca/ — never commit keys.
+
+[ req ]
+default_bits       = 4096
+prompt             = no
+default_md         = sha256
+distinguished_name = dn
+x509_extensions    = v3_ca
+
+[ dn ]
+C  = AU
+O  = Still
+OU = Still Media Checkpoint
+CN = Still Media Checkpoint CA (X + Instagram media only)
+
+[ v3_ca ]
+basicConstraints = critical,CA:TRUE,pathlen:0
+keyUsage = critical,keyCertSign,cRLSign
+subjectKeyIdentifier = hash
+# Leading dot = subtree. Anything outside these three zones is rejected by
+# every client that honours name constraints (iOS, macOS, browsers do).
+nameConstraints = critical,permitted;DNS:twimg.com,permitted;DNS:.twimg.com,permitted;DNS:cdninstagram.com,permitted;DNS:.cdninstagram.com,permitted;DNS:fbcdn.net,permitted;DNS:.fbcdn.net

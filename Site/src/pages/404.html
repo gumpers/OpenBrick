@@ -1,0 +1,17 @@
+<!--
+title: Page not found · {{name}}
+description: This page isn't here.
+path: /404.html
+out: 404.html
+index: no
+-->
+    <section class="notfound wrap" aria-labelledby="notfound-title">
+      <p class="label mono">404</p>
+      <h1 id="notfound-title">This page isn&rsquo;t here.</h1>
+      <p class="lede">The address may be mistyped, or the page may have moved.</p>
+      <p class="actions">
+        <a class="button" href="/">Go to the front page</a>
+        <a href="/privacy/">Privacy</a>
+{{#if appPages}}        <a href="/support/">Support</a>
+{{/if}}      </p>
+    </section>

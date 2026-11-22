@@ -1,0 +1,89 @@
+<!--
+title: App privacy policy · {{name}}
+description: The privacy policy for the {{name}} iPhone app. It collects nothing and sends nothing.
+path: /privacy/app/
+out: privacy/app/index.html
+needs: appPages
+mode: preview
+-->
+    <section class="page-head wrap" aria-labelledby="policy-page-title">
+      <p class="label">App privacy policy</p>
+      <h1 id="policy-page-title">It collects nothing and sends nothing.</h1>
+      <p class="lede">{{name}} locks the apps you choose on your own iPhone. This is the whole policy for the app, and it&rsquo;s short because there&rsquo;s little to say.</p>
+      <p class="quiet mono">Version {{app.policyVersion}} &middot; {{app.policyUpdated}}</p>
+    </section>
+
+    <section class="section wrap" id="not" aria-labelledby="not-title">
+      <p class="label section-label">What {{name}} doesn&rsquo;t do</p>
+      <div class="section-body prose">
+        <h2 id="not-title">No account, no analytics, no network.</h2>
+        <p>{{name}} has no account, no analytics, no advertising and no crash reporting of its own. This version doesn&rsquo;t use the network at all.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="phone" aria-labelledby="phone-title">
+      <p class="label section-label">What stays on your phone</p>
+      <div class="section-body prose">
+        <h2 id="phone-title">Four things, and none of them leaves.</h2>
+        <dl class="rows rows-wide">
+          <div><dt>Your choice of apps</dt><dd>iOS gives {{name}} a token for each one, not its name. {{name}} only sees how many there are.</dd></div>
+          <div><dt>Whether the lock is on</dt><dd>Kept on this phone and nowhere else.</dd></div>
+          <div><dt>Your key&rsquo;s code</dt><dd>In this phone&rsquo;s Keychain. It isn&rsquo;t synced and it doesn&rsquo;t move to another phone.</dd></div>
+          <div><dt>Two small settings</dt><dd>Whether you&rsquo;ve finished setting up. Kept in {{name}}&rsquo;s own storage on this phone.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" id="asks" aria-labelledby="asks-title">
+      <p class="label section-label">What {{name}} asks iOS for</p>
+      <div class="section-body prose">
+        <h2 id="asks-title">Three permissions, each for one job.</h2>
+        <dl class="rows rows-wide">
+          <div><dt>Screen&nbsp;Time access</dt><dd>To lock the apps you choose. You can turn it off in Settings at any time. iOS then drops the lock.</dd></div>
+          <div><dt>NFC</dt><dd>To write and read your key tag.</dd></div>
+          <div><dt>The camera</dt><dd>Only while you scan your QR code. Nothing the camera sees is saved or sent.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" id="apple" aria-labelledby="apple-title">
+      <p class="label section-label">What Apple shares with us</p>
+      <div class="section-body prose">
+        <h2 id="apple-title">Download counts, and crash reports if you&rsquo;ve agreed to share them.</h2>
+        <p>Apple tells every developer how many times an app was downloaded. If you&rsquo;ve chosen to share analytics with developers, Apple also passes on crash reports. Those come from Apple, not from the app, and they don&rsquo;t identify you.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="removing" aria-labelledby="removing-title">
+      <p class="label section-label">Removing your data</p>
+      <div class="section-body prose">
+        <h2 id="removing-title">Turn the lock off, then delete {{name}}.</h2>
+        <p>Its settings go with it. iOS may keep the key&rsquo;s code in the Keychain on your phone. It never leaves the phone.</p>
+        <p>The lock has to be off first, because iOS won&rsquo;t delete any app while it&rsquo;s on. <a href="/support/#turn-off">Support</a> has the steps.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="children" aria-labelledby="children-title">
+      <p class="label section-label">Children</p>
+      <div class="section-body prose">
+        <h2 id="children-title">It&rsquo;s for adults, on their own phone.</h2>
+        <p>{{name}} is for adults managing their own phone. It isn&rsquo;t a parental control.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="changes" aria-labelledby="changes-title">
+      <p class="label section-label">Changes</p>
+      <div class="section-body prose">
+        <h2 id="changes-title">This page changes before the app does.</h2>
+        <p>If a later version uses the network, this page will say what it sends before that version ships.</p>
+        <p>This policy covers the app. The website and its waitlist have <a href="/privacy/">their own page</a>.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <p class="label section-label">Contact</p>
+      <div class="section-body prose">
+        <h2 id="contact-title">Write to a person.</h2>
+        <p>{{name}} is made by {{privacy.operator}}. Write to <a href="mailto:{{app.supportEmail}}">{{app.supportEmail}}</a>.</p>
+      </div>
+    </section>

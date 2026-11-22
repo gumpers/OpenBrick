@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["APPLE_TEAM_ID.APP_BUNDLE_ID"],
+        "components": [
+          {
+            "/": "/k/*",
+            "comment": "Key links written to NFC tags and QR codes open the app."
+          }
+        ]
+      }
+    ]
+  }
+}
